@@ -16,7 +16,7 @@ const HeroProfile: React.FC = () => {
             <div className="relative rounded-2xl overflow-hidden shadow-2xl border-[10px] border-white max-w-md mx-auto">
               <img
                 src="https://images.unsplash.com/photo-1559839734-2b71ea86b48e?q=80&w=1000&auto=format&fit=crop"
-                alt="Dr. André Silva, Psicólogo Clínico"
+                alt="Luiz Felipe Braziliano De Oliveira, Psicólogo Clínico"
                 className="w-full h-auto object-cover grayscale hover:grayscale-0 transition-all duration-700"
               />
               <div className="absolute bottom-0 left-0 w-full bg-gradient-to-t from-slate-900/80 to-transparent p-6 pt-20">
@@ -42,7 +42,7 @@ const HeroProfile: React.FC = () => {
             </div>
 
             <div>
-              <h2 className="text-slate-500 font-medium text-lg mb-2">Olá, eu sou o Dr. André Silva</h2>
+              <h2 className="text-slate-500 font-medium text-lg mb-2">Olá, sou Luiz Felipe Braziliano De Oliveira</h2>
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-serif font-bold text-slate-900 leading-tight mb-4">
                 Acolhendo sua jornada de <span className="text-sage-600 italic">autoconhecimento</span>.
               </h1>

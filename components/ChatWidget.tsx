@@ -2,7 +2,7 @@ import React from 'react';
 
 
 const ChatWidget: React.FC = () => {
-  const WP_NUMBER = "5511976168339";
+  const WP_NUMBER = "5511945182364";
   const WP_MESSAGE = encodeURIComponent("Olá Felipe, tudo bem?\nPara qual data possui disponibilidade de agendamento?");
 
   return (

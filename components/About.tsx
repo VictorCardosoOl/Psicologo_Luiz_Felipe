@@ -83,7 +83,7 @@ const About: React.FC = () => {
             <div>
               <h2 className="reveal-text text-xs font-bold text-primary-600 uppercase tracking-[0.2em] mb-4">O Profissional</h2>
               <h3 className="reveal-text text-4xl md:text-5xl font-serif font-medium text-stone-900 mb-2">
-                Luiz Felipe Braziliano
+                Luiz Felipe Braziliano De Oliveira
               </h3>
               <p className="reveal-text text-stone-400 font-serif italic text-xl">Psicólogo Clínico - CRP 06/181948</p>
             </div>
@@ -145,7 +145,7 @@ const About: React.FC = () => {
             <div className="absolute inset-0 bg-stone-100 rounded-[2rem] transform translate-x-4 translate-y-4 -z-10 max-w-md mx-auto h-full"></div>
             <img
               src={aboutImg}
-              alt="Luiz Felipe no escritório"
+              alt="Luiz Felipe Braziliano De Oliveira no escritório"
               className="image-parallax relative rounded-[2rem] shadow-xl w-full max-w-md h-auto object-cover" // Removed grayscale, added max-w-md
             />
           </div>

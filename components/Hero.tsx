@@ -116,7 +116,7 @@ const Hero: React.FC = () => {
           </h1>
 
           <div className="reveal-opacity text-base text-stone-700 max-w-lg leading-relaxed mb-8 font-light space-y-3">
-            <p>Sou <strong>Luiz Felipe Braziliano de Oliveira</strong>, psicólogo clínico (CRP 06/181948).</p>
+            <p>Sou <strong>Luiz Felipe Braziliano De Oliveira</strong>, psicólogo clínico (CRP 06/181948).</p>
             <p>Através da Terapia Cognitivo-Comportamental (TCC), ajudo você a entender seus padrões e construir caminhos mais saudáveis para lidar com os desafios.</p>
             <p className="font-medium text-stone-900 italic text-sm">O primeiro passo para a mudança é a decisão de não ficar como está.</p>
           </div>
@@ -153,7 +153,7 @@ const Hero: React.FC = () => {
         <div ref={imageRef} className="w-full h-[120%] relative -top-[10%]">
           <img
             src={heroImg}
-            alt="Psicólogo Luiz Felipe"
+            alt="Psicólogo Luiz Felipe Braziliano De Oliveira"
             className="w-full h-full object-cover object-top"
           />
           <div className="absolute inset-0 bg-stone-900/10 mix-blend-multiply"></div>

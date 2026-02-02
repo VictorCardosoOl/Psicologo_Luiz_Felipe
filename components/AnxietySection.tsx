@@ -62,7 +62,7 @@ const AnxietySection: React.FC = () => {
         <div className="mt-16 text-center">
           <div className="inline-block p-1 bg-gradient-to-r from-sage-200 to-sand-200 rounded-full hover:scale-105 transition-transform duration-300">
             <a
-              href="https://wa.me/5511976168339?text=Olá%20Felipe%2C%20tudo%20bem%3F%0APara%20qual%20data%20possui%20disponibilidade%20de%20agendamento%3F"
+              href="https://wa.me/5511945182364?text=Olá%20Felipe%2C%20tudo%20bem%3F%0APara%20qual%20data%20possui%20disponibilidade%20de%20agendamento%3F"
               target="_blank"
               rel="noopener noreferrer"
               className="px-8 py-3 bg-white rounded-full text-slate-700 font-medium hover:bg-slate-50 transition-colors flex items-center gap-2"

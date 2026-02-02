@@ -14,7 +14,7 @@ const Header: React.FC<HeaderProps> = ({ onFontSizeChange, currentView, onNaviga
 
   // Filter out unwanted links if necessary or use all from data
   // For Header we might want to use the same as Navbar or a subset
-  const links: NavigationLink[] = navLinks.filter(l => l.label !== 'Transtornos' && l.label !== 'Serviços' && l.label !== 'Início'); 
+  const links: NavigationLink[] = navLinks.filter(l => l.label !== 'Transtornos' && l.label !== 'Serviços' && l.label !== 'Início');
   // Customizing just to show how it can be used, or simply use navLinks:
   // const links = navLinks;
 
@@ -23,8 +23,8 @@ const Header: React.FC<HeaderProps> = ({ onFontSizeChange, currentView, onNaviga
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-20">
           {/* Logo */}
-          <div 
-            className="flex-shrink-0 flex items-center gap-2 cursor-pointer group" 
+          <div
+            className="flex-shrink-0 flex items-center gap-2 cursor-pointer group"
             onClick={() => {
               if (currentView === 'article') onNavigateHome();
               else window.scrollTo(0, 0);
@@ -34,8 +34,8 @@ const Header: React.FC<HeaderProps> = ({ onFontSizeChange, currentView, onNaviga
               <BrainCircuit size={24} />
             </div>
             <div>
-              <h1 className="font-serif text-xl font-bold text-slate-800 tracking-tight">Dr. André Silva</h1>
-              <p className="text-[10px] text-sage-700 tracking-[0.2em] uppercase font-bold">Psicoterapia • CRP 06/12345</p>
+              <h1 className="font-serif text-xl font-bold text-slate-800 tracking-tight">Luiz Felipe Braziliano De Oliveira</h1>
+              <p className="text-[10px] text-sage-700 tracking-[0.2em] uppercase font-bold">Psicoterapia • CRP 06/181948</p>
             </div>
           </div>
 
@@ -52,7 +52,7 @@ const Header: React.FC<HeaderProps> = ({ onFontSizeChange, currentView, onNaviga
                 </a>
               ))}
               <div className="h-6 w-px bg-slate-200 mx-2"></div>
-              <button 
+              <button
                 onClick={onFontSizeChange}
                 className="p-2 text-slate-500 hover:text-sage-700 transition-colors"
                 title="Aumentar Fonte (Acessibilidade)"
@@ -61,31 +61,31 @@ const Header: React.FC<HeaderProps> = ({ onFontSizeChange, currentView, onNaviga
               </button>
             </nav>
           ) : (
-             <nav className="hidden md:flex items-center space-x-8">
-                <button 
-                  onClick={onNavigateHome}
-                  className="flex items-center gap-2 text-sage-700 font-medium hover:underline"
-                >
-                  <ArrowLeft size={16} /> Voltar para o Início
-                </button>
-                <button 
-                  onClick={onFontSizeChange}
-                  className="p-2 text-slate-500 hover:text-sage-700 transition-colors"
-                  title="Aumentar Fonte (Acessibilidade)"
-                >
-                  <Type size={20} />
-                </button>
-             </nav>
+            <nav className="hidden md:flex items-center space-x-8">
+              <button
+                onClick={onNavigateHome}
+                className="flex items-center gap-2 text-sage-700 font-medium hover:underline"
+              >
+                <ArrowLeft size={16} /> Voltar para o Início
+              </button>
+              <button
+                onClick={onFontSizeChange}
+                className="p-2 text-slate-500 hover:text-sage-700 transition-colors"
+                title="Aumentar Fonte (Acessibilidade)"
+              >
+                <Type size={20} />
+              </button>
+            </nav>
           )}
 
           {/* Mobile Menu Button */}
           <div className="md:hidden flex items-center gap-4">
-             <button 
-                onClick={onFontSizeChange}
-                className="p-2 text-slate-500 hover:text-sage-700 transition-colors"
-              >
-                <Type size={24} />
-              </button>
+            <button
+              onClick={onFontSizeChange}
+              className="p-2 text-slate-500 hover:text-sage-700 transition-colors"
+            >
+              <Type size={24} />
+            </button>
             <button
               onClick={() => setIsOpen(!isOpen)}
               className="text-slate-600 hover:text-sage-700 focus:outline-none p-2"
@@ -101,15 +101,15 @@ const Header: React.FC<HeaderProps> = ({ onFontSizeChange, currentView, onNaviga
         <div className="md:hidden bg-white border-t border-sage-100 absolute w-full shadow-lg h-screen">
           <div className="px-4 pt-2 pb-6 space-y-2">
             {currentView === 'article' && (
-               <button
-                  onClick={() => {
-                    onNavigateHome();
-                    setIsOpen(false);
-                  }}
-                  className="block w-full text-left px-3 py-4 border-b border-sage-50 text-base font-bold text-sage-700"
-                >
-                  ← Voltar para Início
-                </button>
+              <button
+                onClick={() => {
+                  onNavigateHome();
+                  setIsOpen(false);
+                }}
+                className="block w-full text-left px-3 py-4 border-b border-sage-50 text-base font-bold text-sage-700"
+              >
+                ← Voltar para Início
+              </button>
             )}
             {navLinks.map((link) => (
               <a
@@ -124,7 +124,7 @@ const Header: React.FC<HeaderProps> = ({ onFontSizeChange, currentView, onNaviga
                 {link.label}
               </a>
             ))}
-            <a 
+            <a
               href="#contact"
               onClick={() => setIsOpen(false)}
               className="mt-8 block text-center py-4 bg-sage-600 text-white rounded-lg font-bold shadow-md"

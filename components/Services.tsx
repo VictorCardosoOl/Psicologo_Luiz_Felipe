@@ -56,7 +56,9 @@ const Services: React.FC = () => {
                     </div>
                     <div className="reveal-header">
                         <a
-                            href="#contact"
+                            href="https://wa.me/5511945182364?text=Ol%C3%A1%20Felipe%2C%20gostaria%20de%20ver%20a%20disponibilidade%20de%20hor%C3%A1rios."
+                            target="_blank"
+                            rel="noopener noreferrer"
                             className="flex items-center gap-3 text-stone-900 text-sm font-bold uppercase tracking-wider hover:text-primary-700 transition-colors group border border-stone-300 px-6 py-3 rounded-full hover:bg-stone-50"
                         >
                             Ver disponibilidade <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
