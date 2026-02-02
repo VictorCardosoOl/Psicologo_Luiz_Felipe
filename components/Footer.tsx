@@ -74,7 +74,14 @@ const Footer: React.FC = () => {
             <a href="#" className="hover:text-stone-300 transition-colors">Termos de Uso</a>
             <span>CRP 06/181948</span>
           </div>
-          <p>&copy; {new Date().getFullYear()} Luiz Felipe Braziliano De Oliveira.</p>
+          <a
+            href="https://victor-cardoso-dev.vercel.app"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-stone-300 transition-colors"
+          >
+            &copy; {new Date().getFullYear()} Victor Cardoso Cunha
+          </a>
         </div>
       </div>
     </footer>
