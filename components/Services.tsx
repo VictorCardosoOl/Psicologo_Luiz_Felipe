@@ -5,6 +5,8 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
 
+import { WHATSAPP_LINK_AVAILABILITY } from '../data';
+
 const Services: React.FC = () => {
     const containerRef = useRef<HTMLElement>(null);
 
@@ -89,7 +91,7 @@ const Services: React.FC = () => {
                             <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-stone-400">
                                 <ShieldCheck size={16} /> Sigilo Garantido
                             </div>
-                            <a href="#contact" className="bg-white text-stone-900 hover:bg-stone-200 px-6 py-3 rounded-full text-xs font-bold uppercase tracking-wider transition-colors">
+                            <a href={WHATSAPP_LINK_AVAILABILITY} target="_blank" rel="noopener noreferrer" className="bg-white text-stone-900 hover:bg-stone-200 px-6 py-3 rounded-full text-xs font-bold uppercase tracking-wider transition-colors">
                                 Agendar Agora
                             </a>
                         </div>
