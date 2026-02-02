@@ -40,7 +40,7 @@ const Services: React.FC = () => {
     }, []);
 
     return (
-        <section ref={containerRef} id="services" className="pt-8 pb-2 md:pb-8 bg-white text-stone-900">
+        <section ref={containerRef} id="services" className="pt-8 pb-0 bg-white text-stone-900">
             <div className="max-w-screen-2xl mx-auto px-6 sm:px-8 lg:px-12">
 
                 {/* Header da Seção */}

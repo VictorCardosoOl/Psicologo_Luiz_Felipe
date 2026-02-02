@@ -28,7 +28,7 @@ const FAQ: React.FC = () => {
   }, []);
 
   return (
-    <section ref={containerRef} className="pt-0 pb-16 md:pb-20 bg-white">
+    <section ref={containerRef} className="-mt-12 md:-mt-16 pt-0 pb-16 md:pb-20 bg-white relative z-10">
       <div className="max-w-3xl mx-auto px-4 sm:px-6">
         <h2 className="text-3xl font-serif font-bold text-center text-slate-900 mb-12">Dúvidas Comuns</h2>
 
