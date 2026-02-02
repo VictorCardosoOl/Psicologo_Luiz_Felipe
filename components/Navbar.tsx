@@ -1,6 +1,6 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { Menu, X, MessageCircle, BrainCircuit } from 'lucide-react';
-import { navLinks } from '../data';
+import { navLinks, WHATSAPP_LINK_DEFAULT } from '../data';
 
 const Navbar: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -8,36 +8,42 @@ const Navbar: React.FC = () => {
   const [isVisible, setIsVisible] = useState(true);
   const lastScrollY = useRef(0);
 
+  // Optimized scroll handler with simple threshold logic
+  const handleScroll = useCallback(() => {
+    const currentScrollY = window.scrollY;
+
+    // Show/Hide logic
+    if (currentScrollY > lastScrollY.current && currentScrollY > 100) {
+      if (isVisible) setIsVisible(false); // Only update if needed
+    } else {
+      if (!isVisible) setIsVisible(true);
+    }
+
+    // Shadow logic
+    if (currentScrollY > 10 && !scrolled) {
+      setScrolled(true);
+    } else if (currentScrollY <= 10 && scrolled) {
+      setScrolled(false);
+    }
+
+    lastScrollY.current = currentScrollY;
+  }, [isVisible, scrolled]);
+
   useEffect(() => {
-    const handleScroll = () => {
-      const currentScrollY = window.scrollY;
-
-      // Logic for visibility (Hide on scroll down, show on scroll up)
-      if (currentScrollY > lastScrollY.current && currentScrollY > 100) {
-        setIsVisible(false);
-      } else {
-        setIsVisible(true);
-      }
-
-      setScrolled(currentScrollY > 10);
-      lastScrollY.current = currentScrollY;
-    };
-
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  }, [handleScroll]);
 
   return (
     <>
       <header
-        className={`fixed w-full z-[100] transition-all duration-300 ease-in-out ${isVisible ? 'translate-y-0' : '-translate-y-full'
+        className={`fixed w-full z-[100] transition-transform duration-300 ease-in-out ${isVisible ? 'translate-y-0' : '-translate-y-full'
           } ${scrolled
             ? 'bg-white border-b border-stone-200 py-3 shadow-md'
             : 'bg-transparent py-6'
           }`}
       >
         <div className="w-full px-4 sm:px-8 lg:px-12 flex justify-between items-center">
-
           {/* Logo */}
           <div
             className="flex items-center gap-3 cursor-pointer group"
@@ -70,7 +76,7 @@ const Navbar: React.FC = () => {
 
             {/* Schedule Button */}
             <a
-              href="https://wa.me/5511945182364?text=Olá%20Felipe%2C%20tudo%20bem%3F%0APara%20qual%20data%20possui%20disponibilidade%20de%20agendamento%3F"
+              href={WHATSAPP_LINK_DEFAULT}
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-2 bg-stone-900 hover:bg-stone-800 text-white px-6 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider shadow-lg shadow-stone-900/10 transition-all hover:-translate-y-0.5 active:translate-y-0"
@@ -85,6 +91,7 @@ const Navbar: React.FC = () => {
             <button
               onClick={() => setIsOpen(true)}
               className="p-2 text-stone-700 hover:bg-stone-100 rounded-full transition-colors"
+              aria-label="Abrir menu"
             >
               <Menu size={24} />
             </button>
@@ -94,12 +101,14 @@ const Navbar: React.FC = () => {
 
       {/* Mobile Menu Overlay */}
       {isOpen && (
-        <div
-          className="fixed inset-0 bg-white z-[60] flex flex-col h-[100dvh] w-full overflow-y-auto"
-        >
+        <div className="fixed inset-0 bg-white z-[60] flex flex-col h-[100dvh] w-full overflow-y-auto">
           <div className="flex justify-between items-center p-6 border-b border-stone-100 sticky top-0 bg-white z-10">
             <span className="font-serif font-bold text-xl text-stone-900">Menu</span>
-            <button onClick={() => setIsOpen(false)} className="p-2 text-stone-500 hover:bg-stone-100 rounded-full">
+            <button
+              onClick={() => setIsOpen(false)}
+              className="p-2 text-stone-500 hover:bg-stone-100 rounded-full"
+              aria-label="Fechar menu"
+            >
               <X size={24} />
             </button>
           </div>
@@ -118,7 +127,9 @@ const Navbar: React.FC = () => {
 
             <div className="mt-auto space-y-4 pt-8 border-t border-stone-100">
               <a
-                href="https://wa.me/5511945182364?text=Olá%20Felipe%2C%20tudo%20bem%3F%0APara%20qual%20data%20possui%20disponibilidade%20de%20agendamento%3F"
+                href={WHATSAPP_LINK_DEFAULT}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="block w-full bg-stone-900 text-white text-center py-5 rounded-2xl font-bold mt-6 text-sm uppercase tracking-wide"
               >
                 Agendar via WhatsApp

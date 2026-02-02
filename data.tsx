@@ -2,6 +2,15 @@ import React from 'react';
 import { CloudRain, Users, Zap, Activity, BrainCircuit, BatteryWarning, HeartPulse, FileText, Brain, Moon, Clock, HeartHandshake, CheckCircle, Utensils, UserMinus, HeartCrack, AlertTriangle, Flame, HelpCircle } from 'lucide-react';
 import { AnxietyType, BlogPost, NavigationLink, SymptomScenario, ServiceItem } from './types';
 
+// ==========================================
+// CONSTANTS & CONFIGURATION
+// ==========================================
+export const WHATSAPP_NUMBER = "5511945182364";
+export const WHATSAPP_DEFAULT_MESSAGE = encodeURIComponent("Olá Felipe, tudo bem?\nPara qual data possui disponibilidade de agendamento?");
+export const WHATSAPP_AVAILABILITY_MESSAGE = encodeURIComponent("Olá Felipe, gostaria de ver a disponibilidade de horários.");
+export const WHATSAPP_LINK_DEFAULT = `https://wa.me/${WHATSAPP_NUMBER}?text=${WHATSAPP_DEFAULT_MESSAGE}`;
+export const WHATSAPP_LINK_AVAILABILITY = `https://wa.me/${WHATSAPP_NUMBER}?text=${WHATSAPP_AVAILABILITY_MESSAGE}`;
+
 // Navegação
 export const navLinks: NavigationLink[] = [
   { label: 'Início', href: '#home' },
@@ -274,7 +283,6 @@ export const blogPosts: BlogPost[] = [
   }
 ];
 
-// FAQs
 // FAQs
 export const faqs = [
   { q: "Como saber se eu realmente preciso de terapia?", a: "Não é preciso estar em uma crise extrema para buscar ajuda. A terapia é indicada quando você sente que suas emoções estão impactando seu dia a dia, quando deseja entender padrões repetitivos, lidar com mudanças ou simplesmente busca autoconhecimento. Se algo dói em você — seja uma angústia, um luto ou uma dificuldade de relacionamento — a terapia é um espaço seguro para você." },
