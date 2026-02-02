@@ -61,11 +61,7 @@ const Footer: React.FC = () => {
               </div>
             </div>
 
-            <div className="flex gap-4">
-              <SocialButton icon={<Instagram size={20} />} href={INSTAGRAM_LINK} label="Instagram" />
-              {/* LinkedIn placeholder as requested kept, user confused linkedin with IG link */}
-              <SocialButton icon={<Linkedin size={20} />} href="#" label="LinkedIn" />
-            </div>
+            {/* Social Icons removed as requested */}
           </div>
         </div>
 
@@ -84,17 +80,5 @@ const Footer: React.FC = () => {
     </footer>
   );
 };
-
-const SocialButton = ({ icon, href, label }: { icon: React.ReactNode, href: string, label: string }) => (
-  <a
-    href={href}
-    target="_blank"
-    rel="noopener noreferrer"
-    aria-label={label}
-    className="w-12 h-12 rounded-full bg-stone-900 border border-stone-800 flex items-center justify-center text-stone-400 hover:bg-primary-900/20 hover:text-primary-400 hover:border-primary-900/30 transition-all"
-  >
-    {icon}
-  </a>
-);
 
 export default Footer;
