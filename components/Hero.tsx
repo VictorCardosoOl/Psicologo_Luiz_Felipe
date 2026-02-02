@@ -93,7 +93,7 @@ const Hero: React.FC = () => {
       </div>
 
       {/* LADO ESQUERDO: Conteúdo Tipográfico */}
-      <div className="w-full lg:w-[55%] h-full flex flex-col justify-center px-6 sm:px-12 lg:pl-24 lg:pr-12 relative z-20 order-2 lg:order-1 pt-28 lg:pt-32">
+      <div className="w-full lg:w-[55%] h-full flex flex-col justify-center px-4 sm:px-8 lg:px-12 relative z-20 order-2 lg:order-1 pt-28 lg:pt-32">
 
         <div ref={textRef} className="relative flex flex-col justify-center h-full max-h-[90vh]">
           {/* Tagline com linha decorativa */}

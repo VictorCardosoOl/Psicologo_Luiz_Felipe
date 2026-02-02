@@ -36,7 +36,7 @@ const Navbar: React.FC = () => {
             : 'bg-transparent py-6'
           }`}
       >
-        <div className="max-w-screen-2xl mx-auto px-6 sm:px-8 lg:px-12 flex justify-between items-center">
+        <div className="w-full px-4 sm:px-8 lg:px-12 flex justify-between items-center">
 
           {/* Logo */}
           <div
