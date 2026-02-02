@@ -1,5 +1,6 @@
 import React from 'react';
-import { Instagram, Linkedin, Mail, ArrowUpRight } from 'lucide-react';
+import { Instagram, Linkedin, ArrowUpRight } from 'lucide-react';
+import { WHATSAPP_LINK_AVAILABILITY, INSTAGRAM_LINK } from '../data';
 
 const Footer: React.FC = () => {
   return (
@@ -28,7 +29,7 @@ const Footer: React.FC = () => {
               <h3 className="text-stone-100 font-serif text-xl mb-6">Canais de Contato</h3>
               <div className="space-y-4">
                 <a
-                  href="https://wa.me/5511945182364?text=Olá%20Felipe%2C%20tudo%20bem%3F%0APara%20qual%20data%20possui%20disponibilidade%20de%20agendamento%3F"
+                  href={WHATSAPP_LINK_AVAILABILITY}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="group flex items-center justify-between p-4 rounded-xl bg-stone-900 border border-stone-800 hover:border-primary-900/50 hover:bg-stone-800 transition-all cursor-pointer"
@@ -42,25 +43,28 @@ const Footer: React.FC = () => {
                   <span className="text-sm text-stone-500">(11) 94518-2364</span>
                 </a>
 
+                {/* Modified to Instagram based on user request to replace Email with Instagram Icon */}
                 <a
-                  href="mailto:contato@psicoluizfelipe.com.br"
-                  className="group flex items-center justify-between p-4 rounded-xl bg-stone-900 border border-stone-800 hover:border-primary-900/50 hover:bg-stone-800 transition-all cursor-pointer"
+                  href={INSTAGRAM_LINK}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex items-center justify-between p-4 rounded-xl bg-stone-900 border border-stone-800 hover:border-pink-500/50 hover:bg-stone-800 transition-all cursor-pointer"
                 >
                   <div className="flex items-center gap-4">
-                    <div className="w-10 h-10 rounded-full bg-primary-500/10 flex items-center justify-center text-primary-400">
-                      <Mail size={20} />
+                    <div className="w-10 h-10 rounded-full bg-pink-500/10 flex items-center justify-center text-pink-500">
+                      <Instagram size={20} />
                     </div>
-                    <span className="text-stone-300 font-medium group-hover:text-white transition-colors">Enviar E-mail</span>
+                    <span className="text-stone-300 font-medium group-hover:text-white transition-colors">Siga no Instagram</span>
                   </div>
-                  <span className="text-sm text-stone-500">contato@psicoluizfelipe.com.br</span>
+                  <span className="text-sm text-stone-500">@psico.luizfelipe</span>
                 </a>
               </div>
             </div>
 
             <div className="flex gap-4">
-              <SocialButton icon={<Instagram size={20} />} href="#" label="Instagram" />
+              <SocialButton icon={<Instagram size={20} />} href={INSTAGRAM_LINK} label="Instagram" />
+              {/* LinkedIn placeholder as requested kept, user confused linkedin with IG link */}
               <SocialButton icon={<Linkedin size={20} />} href="#" label="LinkedIn" />
-              <SocialButton icon={<Mail size={20} />} href="mailto:contato@psicoluizfelipe.com.br" label="Email" />
             </div>
           </div>
         </div>
@@ -84,6 +88,8 @@ const Footer: React.FC = () => {
 const SocialButton = ({ icon, href, label }: { icon: React.ReactNode, href: string, label: string }) => (
   <a
     href={href}
+    target="_blank"
+    rel="noopener noreferrer"
     aria-label={label}
     className="w-12 h-12 rounded-full bg-stone-900 border border-stone-800 flex items-center justify-center text-stone-400 hover:bg-primary-900/20 hover:text-primary-400 hover:border-primary-900/30 transition-all"
   >
