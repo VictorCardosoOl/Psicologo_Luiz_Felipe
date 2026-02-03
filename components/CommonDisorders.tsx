@@ -134,11 +134,11 @@ const CommonDisorders: React.FC = () => {
                   </div>
                 </button>
 
-                {/* Área de Conteúdo Expandido (Gaveta) */}
-                {isOpen && (
-                  <div
-                    className="overflow-hidden animate-fade-in-down"
-                  >
+                {/* Área de Conteúdo Expandido (Gaveta Smooth) */}
+                <div
+                  className={`grid transition-[grid-template-rows] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-50'}`}
+                >
+                  <div className="overflow-hidden">
                     <div className="pb-16 pt-2 pl-0 md:pl-[calc(100px+3rem)] grid grid-cols-1 lg:grid-cols-12 gap-12">
 
                       {/* Conteúdo Textual */}
@@ -193,7 +193,7 @@ const CommonDisorders: React.FC = () => {
 
                     </div>
                   </div>
-                )}
+                </div>
               </div>
             );
           })}

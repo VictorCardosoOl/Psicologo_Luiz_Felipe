@@ -19,7 +19,14 @@ const Hero: React.FC = () => {
       gsap.set(".reveal-text", { y: "110%", rotate: 2 }); // Added slight rotation for organic feel
       gsap.set(".reveal-opacity", { opacity: 0, y: 30 }); // Deeper y for heavier feel
       gsap.set(".line-grow", { scaleX: 0, transformOrigin: "left" });
-      gsap.set(".hero-image-wrapper", { scale: 1.2, filter: "blur(10px)" }); // Initial state for image
+
+      // Hero Image Setup (Masked)
+      gsap.set(".hero-image-wrapper", {
+        clipPath: "inset(100% 0% 0% 0%)",
+        scale: 1.3,
+        filter: "blur(15px)",
+        transformOrigin: "center center"
+      });
 
       // --- 2. ENTRADA (Abertura Coreografada) ---
       const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
@@ -46,15 +53,27 @@ const Hero: React.FC = () => {
           ease: "power2.out"
         }, "-=1.4")
 
-        // Imagem (Cinematic Reveal)
+        // Imagem (Cinematic Mask Reveal)
         .to(".hero-image-wrapper", {
+          clipPath: "inset(0% 0% 0% 0%)",
           scale: 1,
           filter: "blur(0px)",
-          duration: 2.2,
-          ease: "expo.out"
-        }, "-=1.8");
+          duration: 2.4, // Slower, more majestic
+          ease: "power4.inOut" // Dramatic ease
+        }, "-=2.0");
 
-      // --- 3. PARALLAX (Scroll Interaction - Laws of Depth) ---
+      // --- 3. MICRO-MOTION (Breathing) ---
+      // Continuous subtle movement after reveal
+      gsap.to(".hero-image-wrapper img", {
+        scale: 1.05,
+        duration: 8,
+        ease: "sine.inOut",
+        yoyo: true,
+        repeat: -1,
+        delay: 2
+      });
+
+      // --- 4. PARALLAX (Scroll Interaction - Laws of Depth) ---
 
       // Text moves slightly slower/faster to create depth plane
       gsap.to(textRef.current, {
@@ -151,7 +170,7 @@ const Hero: React.FC = () => {
 
       {/* LADO DIREITO: Imagem */}
       <div className="w-full lg:w-[45%] h-[40vh] lg:h-full relative order-1 lg:order-2 bg-stone-200 overflow-hidden">
-        <div ref={imageRef} className="w-full h-[120%] relative -top-[10%] hero-image-wrapper origin-center">
+        <div ref={imageRef} className="w-full h-[120%] relative -top-[10%] hero-image-wrapper origin-center will-change-transform">
           <img
             src={heroImg}
             alt="Psicólogo Luiz Felipe Braziliano De Oliveira"

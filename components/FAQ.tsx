@@ -42,11 +42,13 @@ const FAQ: React.FC = () => {
                 <span className="font-bold text-slate-800">{item.q}</span>
                 {activeIdx === idx ? <ChevronUp className="text-primary-600" /> : <ChevronDown className="text-slate-400" />}
               </button>
-              {activeIdx === idx && (
-                <div className="bg-slate-50 px-6 pb-6 text-slate-600 leading-relaxed border-t border-slate-100 animate-fade-in-down">
-                  <div className="pt-4">{item.a}</div>
+              <div className={`grid transition-[grid-template-rows] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${activeIdx === idx ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}>
+                <div className="overflow-hidden">
+                  <div className="bg-slate-50 px-6 pb-6 text-slate-600 leading-relaxed border-t border-slate-100">
+                    <div className="pt-4">{item.a}</div>
+                  </div>
                 </div>
-              )}
+              </div>
             </div>
           ))}
         </div>
