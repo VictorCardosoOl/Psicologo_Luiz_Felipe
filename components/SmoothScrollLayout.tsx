@@ -13,36 +13,40 @@ const SmoothScrollLayout: React.FC<SmoothScrollLayoutProps> = ({ children }) => 
     const lenisRef = useRef<Lenis | null>(null);
 
     useLayoutEffect(() => {
-        // 1. Initialize Lenis
+        // 1. Initialize Lenis with "Heavy" Physics settings
         const lenis = new Lenis({
-            duration: 1.2,
-            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), // Exponential easing
-            smooth: true,
-            mouseMultiplier: 1,
-            smoothTouch: false, // Coreografia suave apenas em Desktop
+            duration: 1.5, // Increased duration for more "weight"
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+            orientation: 'vertical',
+            gestureOrientation: 'vertical',
+            smoothWheel: true,
+            wheelMultiplier: 1,
             touchMultiplier: 2,
+            infinite: false,
         } as any);
 
         lenisRef.current = lenis;
 
-        // 2. Sync GSAP ScrollTrigger with Lenis
+        // 2. Sync GSAP ScrollTrigger
         lenis.on('scroll', ScrollTrigger.update);
 
+        // 3. RAF Loop - Critical for sync
         gsap.ticker.add((time) => {
             lenis.raf(time * 1000);
         });
 
+        // 4. Disable lag smoothing to prevent jumpiness on heavy load
         gsap.ticker.lagSmoothing(0);
 
-        // 3. Cleanup
         return () => {
-            lenis.destroy();
+            // Cleanup
             gsap.ticker.remove(lenis.raf);
+            lenis.destroy();
         };
     }, []);
 
     return (
-        <div id="smooth-wrapper">
+        <div id="smooth-wrapper" className="w-full overflow-hidden">
             <div id="smooth-content">
                 {children}
             </div>

@@ -2,6 +2,7 @@ import React, { useLayoutEffect, useRef } from 'react';
 import { ArrowRight } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import Magnetic from './Magnetic';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -12,50 +13,52 @@ const Hero: React.FC = () => {
   const textRef = useRef<HTMLDivElement>(null);
   const imageRef = useRef<HTMLDivElement>(null);
 
-
   useLayoutEffect(() => {
     const ctx = gsap.context(() => {
       // --- 1. SETUPS INICIAIS ---
-      gsap.set(".reveal-text", { y: "100%" });
-      gsap.set(".reveal-opacity", { opacity: 0, y: 20 });
+      gsap.set(".reveal-text", { y: "110%", rotate: 2 }); // Added slight rotation for organic feel
+      gsap.set(".reveal-opacity", { opacity: 0, y: 30 }); // Deeper y for heavier feel
       gsap.set(".line-grow", { scaleX: 0, transformOrigin: "left" });
+      gsap.set(".hero-image-wrapper", { scale: 1.2, filter: "blur(10px)" }); // Initial state for image
 
       // --- 2. ENTRADA (Abertura Coreografada) ---
       const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
 
-      // Tagline e Linha
-      tl.to(".line-grow", { scaleX: 1, duration: 1.2, ease: "expo.inOut" })
-        .from(".tagline-text", { opacity: 0, x: -20, duration: 1 }, "<0.2");
+      // Lei da Inércia & Ritmo
+      tl.to(".line-grow", { scaleX: 1, duration: 1.4, ease: "expo.inOut" })
+        .from(".tagline-text", { opacity: 0, x: -30, duration: 1.2, ease: "power2.out" }, "<0.1")
 
-      // Título Principal (Stagger de linhas)
-      tl.to(".reveal-text", {
-        y: "0%",
-        duration: 1.5,
-        stagger: 0.15,
-        ease: "expo.out" // "Lei da Inércia"
-      }, "-=0.8");
+        // Título Principal (Words/Lines Flow)
+        .to(".reveal-text", {
+          y: "0%",
+          rotate: 0,
+          duration: 1.8,
+          stagger: 0.12,
+          ease: "expo.out" // Heavy inertia
+        }, "-=1.0")
 
-      // Descrição e Botões
-      tl.to(".reveal-opacity", {
-        opacity: 1,
-        y: 0,
-        duration: 1,
-        stagger: 0.1
-      }, "-=1.0");
+        // Descrição e Botões (Magnetic Elements)
+        .to(".reveal-opacity", {
+          opacity: 1,
+          y: 0,
+          duration: 1.2,
+          stagger: 0.08,
+          ease: "power2.out"
+        }, "-=1.4")
 
-      // Imagem (Entrada suave)
-      tl.from(imageRef.current, {
-        opacity: 0,
-        scale: 1.1,
-        duration: 1.8,
-        ease: "power2.out"
-      }, "-=1.5");
+        // Imagem (Cinematic Reveal)
+        .to(".hero-image-wrapper", {
+          scale: 1,
+          filter: "blur(0px)",
+          duration: 2.2,
+          ease: "expo.out"
+        }, "-=1.8");
 
+      // --- 3. PARALLAX (Scroll Interaction - Laws of Depth) ---
 
-      // --- 3. PARALLAX (Scroll Interaction) ---
-      // Texto sobe um pouco mais rápido que o scroll (sensação de profundidade)
+      // Text moves slightly slower/faster to create depth plane
       gsap.to(textRef.current, {
-        yPercent: -20, // Move 20% para cima
+        yPercent: -15,
         ease: "none",
         scrollTrigger: {
           trigger: containerRef.current,
@@ -65,9 +68,9 @@ const Hero: React.FC = () => {
         }
       });
 
-      // Imagem move mais devagar/diferente (Parallax)
+      // Background Image Depth (Moves slower than scroll = yPercent > 0)
       gsap.to(imageRef.current, {
-        yPercent: 15, // Move 15% para baixo enqto scrolla
+        yPercent: 20, // Lei da Profundidade
         ease: "none",
         scrollTrigger: {
           trigger: containerRef.current,
@@ -76,8 +79,6 @@ const Hero: React.FC = () => {
           scrub: true
         }
       });
-
-
 
     }, containerRef);
 
@@ -103,54 +104,54 @@ const Hero: React.FC = () => {
           </div>
 
           {/* Título Massivo */}
-          <h1 className="font-serif text-[2rem] sm:text-5xl md:text-6xl lg:text-7xl xl:text-[5.5rem] leading-[1.1] sm:leading-[0.9] text-stone-900 tracking-tight mb-6">
-            <span className="block overflow-hidden pb-1">
-              <span className="reveal-text block">Sua mente</span>
+          <h1 className="font-serif text-[2.5rem] sm:text-5xl md:text-6xl lg:text-7xl xl:text-[5.5rem] leading-[1.05] sm:leading-[0.9] text-stone-900 tracking-tight mb-8">
+            <span className="block overflow-hidden pb-2">
+              <span className="reveal-text block origin-bottom-left">Sua mente</span>
             </span>
-            <span className="block overflow-hidden pb-1">
-              <span className="reveal-text block">merece um lugar</span>
+            <span className="block overflow-hidden pb-2">
+              <span className="reveal-text block origin-bottom-left">merece um lugar</span>
             </span>
             <span className="block overflow-hidden pb-4 -mb-4">
-              <span className="reveal-text block italic font-light text-stone-700 pl-1">seguro.</span>
+              <span className="reveal-text block italic font-light text-stone-700 pl-1 origin-bottom-left">seguro.</span>
             </span>
           </h1>
 
-          <div className="reveal-opacity text-base text-stone-700 max-w-lg leading-relaxed mb-8 font-light space-y-3">
+          <div className="reveal-opacity text-base sm:text-lg text-stone-700 max-w-lg leading-relaxed mb-10 font-light space-y-4">
             <p>Sou <strong>Luiz Felipe Braziliano De Oliveira</strong>, psicólogo clínico (CRP 06/181948).</p>
-            <p>Através da Terapia Cognitivo-Comportamental (TCC), ajudo você a entender seus padrões e construir caminhos mais saudáveis para lidar com os desafios.</p>
-            <p className="font-medium text-stone-900 italic text-sm">O primeiro passo para a mudança é a decisão de não ficar como está.</p>
+            <p>Através da Terapia Cognitivo-Comportamental (TCC), ajudo você a entender seus padrões e construir caminhos mais saudáveis.</p>
           </div>
 
-          <div className="reveal-opacity flex flex-wrap gap-4">
-            <a
-              href="#contact"
-              className="group relative inline-flex items-center justify-center px-8 py-3.5 bg-stone-900 text-white rounded-full overflow-hidden transition-all hover:pr-12 shadow-lg hover:shadow-xl"
-            >
-              <span className="relative z-10 text-xs font-bold uppercase tracking-widest">Agendar Sessão</span>
-              <span className="absolute right-4 opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-x-2 group-hover:translate-x-0 z-10">
-                <ArrowRight size={16} />
-              </span>
-              <div className="absolute inset-0 bg-stone-800 transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-500 ease-out"></div>
-            </a>
+          <div className="reveal-opacity flex flex-wrap gap-4 items-center">
 
-            <a
-              href="#methodology"
-              className="inline-flex items-center justify-center px-8 py-3.5 border border-stone-200 text-stone-600 rounded-full hover:bg-stone-50 hover:border-stone-400 transition-all text-xs font-bold uppercase tracking-widest"
-            >
-              Conhecer Abordagem
-            </a>
+            <Magnetic strength={0.4}>
+              <a
+                href="#contact"
+                className="group relative inline-flex items-center justify-center px-8 py-4 bg-stone-900 text-white rounded-full overflow-hidden transition-all shadow-lg hover:shadow-2xl"
+              >
+                <span className="relative z-10 text-xs font-bold uppercase tracking-widest mr-2">Agendar Sessão</span>
+                <span className="relative z-10 opacity-70 group-hover:opacity-100 transition-all duration-300 transform group-hover:translate-x-1">
+                  <ArrowRight size={16} />
+                </span>
+                <div className="absolute inset-0 bg-stone-800 transform scale-y-0 group-hover:scale-y-100 transition-transform origin-bottom duration-500 ease-in-out"></div>
+              </a>
+            </Magnetic>
+
+            <Magnetic strength={0.2}>
+              <a
+                href="#methodology"
+                className="inline-flex items-center justify-center px-8 py-4 border border-stone-200 text-stone-600 rounded-full hover:bg-stone-50 hover:border-stone-900 transition-all text-xs font-bold uppercase tracking-widest duration-500"
+              >
+                Conhecer Abordagem
+              </a>
+            </Magnetic>
           </div>
         </div>
 
       </div>
 
-
-
-
-
       {/* LADO DIREITO: Imagem */}
       <div className="w-full lg:w-[45%] h-[40vh] lg:h-full relative order-1 lg:order-2 bg-stone-200 overflow-hidden">
-        <div ref={imageRef} className="w-full h-[120%] relative -top-[10%]">
+        <div ref={imageRef} className="w-full h-[120%] relative -top-[10%] hero-image-wrapper origin-center">
           <img
             src={heroImg}
             alt="Psicólogo Luiz Felipe Braziliano De Oliveira"
