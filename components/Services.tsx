@@ -17,7 +17,7 @@ const Services: React.FC = () => {
                 y: 30,
                 opacity: 0,
                 duration: 0.8,
-                ease: "power3.out",
+                ease: "expo.out",
                 scrollTrigger: {
                     trigger: ".header-trigger",
                     start: "top bottom", // Immediate

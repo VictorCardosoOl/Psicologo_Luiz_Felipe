@@ -37,6 +37,7 @@ const FAQ: React.FC = () => {
             <div key={idx} className="faq-item border border-slate-200 rounded-xl overflow-hidden">
               <button
                 onClick={() => setActiveIdx(activeIdx === idx ? null : idx)}
+                onMouseEnter={() => setActiveIdx(idx)}
                 className="w-full flex justify-between items-center p-6 text-left bg-white hover:bg-slate-50 transition-colors"
               >
                 <span className="font-bold text-slate-800">{item.q}</span>

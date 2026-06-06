@@ -16,7 +16,7 @@ const Methodology: React.FC = () => {
         opacity: 0,
         duration: 0.8,
         stagger: 0.05,
-        ease: "power3.out",
+        ease: "expo.out",
         scrollTrigger: {
           trigger: ".intro-trigger",
           start: "top bottom", // Immediate
@@ -28,7 +28,7 @@ const Methodology: React.FC = () => {
         x: 30,
         opacity: 0,
         duration: 1,
-        ease: "power3.out",
+        ease: "expo.out",
         scrollTrigger: {
           trigger: ".intro-trigger",
           start: "top bottom", // Immediate
@@ -84,7 +84,7 @@ const Methodology: React.FC = () => {
               </p>
               <div className="reveal-text flex items-start gap-4 pt-4">
                 <div className="w-1 h-12 bg-primary-300 rounded-full"></div>
-                <p className="text-stone-500 text-sm italic">
+                <p className="text-stone-600 text-sm italic">
                   "O objetivo não é apenas aliviar o sofrimento, mas construir autonomia para que você se torne seu próprio terapeuta."
                 </p>
               </div>
@@ -129,7 +129,7 @@ const Methodology: React.FC = () => {
             <h3 className="text-4xl md:text-5xl font-serif font-medium text-stone-900 mb-6">
               Os 3 Pilares do Processo
             </h3>
-            <p className="text-stone-500 text-lg font-light max-w-2xl mx-auto">
+            <p className="text-stone-600 text-lg font-light max-w-2xl mx-auto">
               A Terapia Cognitivo-Comportamental é prática e colaborativa. Trabalhamos juntos nestas três etapas para transformar sua realidade:
             </p>
           </div>
@@ -164,7 +164,7 @@ const Methodology: React.FC = () => {
                   {item.icon}
                 </div>
                 <h4 className="text-xl font-serif font-medium text-stone-900 mb-4">{item.title}</h4>
-                <p className="text-stone-500 leading-relaxed text-base font-light">
+                <p className="text-stone-600 leading-relaxed text-base font-light">
                   {item.text}
                 </p>
               </div>

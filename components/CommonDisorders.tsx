@@ -19,7 +19,7 @@ const CommonDisorders: React.FC = () => {
         y: 30, // Reduced distance
         opacity: 0,
         duration: 0.6, // Faster
-        ease: "power3.out",
+        ease: "expo.out",
         scrollTrigger: {
           trigger: ".header-trigger",
           start: "top bottom", // Immediate trigger
@@ -108,6 +108,7 @@ const CommonDisorders: React.FC = () => {
                 {/* Botão Gatilho (Trigger) - Sempre visível */}
                 <button
                   onClick={() => toggleOpen(scenario.id)}
+                  onMouseEnter={() => setSelectedId(scenario.id)}
                   className="w-full py-6 flex items-start md:items-center justify-between gap-6 text-left focus:outline-none transition-all duration-300 hover:bg-stone-100/50"
                 >
                   <div className="flex flex-col md:flex-row md:items-center gap-4 md:gap-12 flex-1">

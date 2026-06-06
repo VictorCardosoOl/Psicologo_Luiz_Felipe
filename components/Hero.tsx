@@ -17,7 +17,7 @@ const Hero: React.FC = () => {
     const ctx = gsap.context(() => {
       // --- 1. SETUPS INICIAIS ---
       gsap.set(".reveal-text", { y: "110%", rotate: 2 }); // Added slight rotation for organic feel
-      gsap.set(".reveal-opacity", { opacity: 0, y: 30 }); // Deeper y for heavier feel
+      gsap.set(".reveal-opacity", { opacity: 0, y: 60 }); // Deeper y for heavier feel
       gsap.set(".line-grow", { scaleX: 0, transformOrigin: "left" });
 
       // Hero Image Setup (Masked)
@@ -29,7 +29,7 @@ const Hero: React.FC = () => {
       });
 
       // --- 2. ENTRADA (Abertura Coreografada) ---
-      const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+      const tl = gsap.timeline({ defaults: { ease: "expo.out" } });
 
       // Lei da Inércia & Ritmo
       tl.to(".line-grow", { scaleX: 1, duration: 1.4, ease: "expo.inOut" })
@@ -39,7 +39,7 @@ const Hero: React.FC = () => {
         .to(".reveal-text", {
           y: "0%",
           rotate: 0,
-          duration: 1.8,
+          duration: 1.5,
           stagger: 0.12,
           ease: "expo.out" // Heavy inertia
         }, "-=1.0")
@@ -48,9 +48,9 @@ const Hero: React.FC = () => {
         .to(".reveal-opacity", {
           opacity: 1,
           y: 0,
-          duration: 1.2,
+          duration: 1.5,
           stagger: 0.08,
-          ease: "power2.out"
+          ease: "expo.out"
         }, "-=1.4")
 
         // Imagem (Cinematic Mask Reveal)
@@ -172,7 +172,7 @@ const Hero: React.FC = () => {
       <div className="w-full lg:w-[45%] h-[40vh] lg:h-full relative order-1 lg:order-2 bg-stone-200 overflow-hidden">
         <div ref={imageRef} className="w-full h-[120%] relative -top-[10%] hero-image-wrapper origin-center will-change-transform">
           <img
-            src={heroImg}
+            src={heroImg.src}
             alt="Psicólogo Luiz Felipe Braziliano De Oliveira"
             className="w-full h-full object-cover object-top"
           />

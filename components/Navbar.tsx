@@ -1,38 +1,11 @@
-import React, { useState, useEffect, useRef, useCallback } from 'react';
+import React, { useState } from 'react';
 import { Menu, X, MessageCircle, BrainCircuit } from 'lucide-react';
 import { navLinks, WHATSAPP_LINK_DEFAULT } from '../data';
+import { useScroll } from '../hooks/useScroll';
 
 const Navbar: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const [isVisible, setIsVisible] = useState(true);
-  const lastScrollY = useRef(0);
-
-  // Optimized scroll handler with simple threshold logic
-  const handleScroll = useCallback(() => {
-    const currentScrollY = window.scrollY;
-
-    // Show/Hide logic
-    if (currentScrollY > lastScrollY.current && currentScrollY > 100) {
-      if (isVisible) setIsVisible(false); // Only update if needed
-    } else {
-      if (!isVisible) setIsVisible(true);
-    }
-
-    // Shadow logic
-    if (currentScrollY > 10 && !scrolled) {
-      setScrolled(true);
-    } else if (currentScrollY <= 10 && scrolled) {
-      setScrolled(false);
-    }
-
-    lastScrollY.current = currentScrollY;
-  }, [isVisible, scrolled]);
-
-  useEffect(() => {
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, [handleScroll]);
+  const { scrolled, isVisible } = useScroll();
 
   return (
     <>
@@ -80,9 +53,10 @@ const Navbar: React.FC = () => {
               target="_blank"
               rel="noopener noreferrer"
               className="group flex items-center gap-2 bg-stone-900 hover:bg-stone-800 text-white px-7 py-3 rounded-full text-[10px] font-bold uppercase tracking-[0.15em] shadow-lg shadow-stone-900/10 transition-all hover:shadow-xl hover:-translate-y-0.5"
+              aria-label="Agendar sessão de psicoterapia"
             >
-              <MessageCircle size={14} className="group-hover:scale-110 transition-transform duration-300" />
-              Agendar
+              <MessageCircle size={14} className="group-hover:scale-110 transition-transform duration-300" aria-hidden="true" />
+              Agendar Sessão
             </a>
           </div>
 
@@ -91,9 +65,11 @@ const Navbar: React.FC = () => {
             <button
               onClick={() => setIsOpen(true)}
               className="p-2 text-stone-700 hover:bg-stone-100/50 rounded-full transition-colors backdrop-blur-sm"
-              aria-label="Abrir menu"
+              aria-label="Abrir menu de navegação"
+              aria-expanded={isOpen}
+              aria-controls="mobile-menu"
             >
-              <Menu size={24} />
+              <Menu size={24} aria-hidden="true" />
             </button>
           </div>
         </div>
@@ -101,15 +77,15 @@ const Navbar: React.FC = () => {
 
       {/* Mobile Menu Overlay */}
       {isOpen && (
-        <div className="fixed inset-0 bg-white/95 backdrop-blur-xl z-[60] flex flex-col h-[100dvh] w-full overflow-y-auto">
+        <div id="mobile-menu" role="dialog" aria-modal="true" className="fixed inset-0 bg-white/95 backdrop-blur-xl z-[60] flex flex-col h-[100dvh] w-full overflow-y-auto">
           <div className="flex justify-between items-center p-6 border-b border-stone-100 sticky top-0 bg-transparent z-10">
             <span className="font-serif font-bold text-xl text-stone-900">Menu</span>
             <button
               onClick={() => setIsOpen(false)}
               className="p-2 text-stone-500 hover:bg-stone-100 rounded-full"
-              aria-label="Fechar menu"
+              aria-label="Fechar menu de navegação"
             >
-              <X size={24} />
+              <X size={24} aria-hidden="true" />
             </button>
           </div>
 
@@ -132,7 +108,7 @@ const Navbar: React.FC = () => {
                 rel="noopener noreferrer"
                 className="block w-full bg-stone-900 text-white text-center px-12 py-4 rounded-full font-bold text-xs uppercase tracking-widest shadow-xl"
               >
-                Agendar via WhatsApp
+                Iniciar Minha Transformação
               </a>
             </div>
           </nav>

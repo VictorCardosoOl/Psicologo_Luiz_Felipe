@@ -19,7 +19,7 @@ const About: React.FC = () => {
         opacity: 0,
         duration: 0.8,
         stagger: 0.05,
-        ease: "power3.out",
+        ease: "expo.out",
         scrollTrigger: {
           trigger: ".text-trigger",
           start: "top bottom", // Immediate
@@ -46,7 +46,7 @@ const About: React.FC = () => {
           opacity: 1,
           scale: 1,
           duration: 1,
-          ease: "power3.out",
+          ease: "expo.out",
           scrollTrigger: {
             trigger: ".image-trigger",
             start: "top bottom", // Immediate
@@ -144,7 +144,7 @@ const About: React.FC = () => {
           <div className="image-trigger lg:col-span-5 relative flex justify-center">
             <div className="absolute inset-0 bg-stone-100 rounded-[2rem] transform translate-x-4 translate-y-4 -z-10 max-w-md mx-auto h-full"></div>
             <img
-              src={aboutImg}
+              src={aboutImg.src}
               alt="Luiz Felipe Braziliano De Oliveira no escritório"
               className="image-parallax relative rounded-[2rem] shadow-xl w-full max-w-md h-auto object-cover" // Removed grayscale, added max-w-md
             />
