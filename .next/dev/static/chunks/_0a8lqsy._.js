@@ -552,10 +552,14 @@ function useScroll() {
             if ("TURBOPACK compile-time falsy", 0) //TURBOPACK unreachable
             ;
             const currentScrollY = window.scrollY;
-            if (currentScrollY > lastScrollY.current && currentScrollY > 100) {
+            if (currentScrollY < 500) {
                 if (isVisible) setIsVisible(false);
             } else {
-                if (!isVisible) setIsVisible(true);
+                if (currentScrollY > lastScrollY.current) {
+                    if (isVisible) setIsVisible(false);
+                } else {
+                    if (!isVisible) setIsVisible(true);
+                }
             }
             if (currentScrollY > 10 && !scrolled) {
                 setScrolled(true);
@@ -1778,8 +1782,7 @@ const WhatsAppForm = ()=>{
     _s();
     const [formData, setFormData] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])({
         nome: '',
-        motivo: '',
-        convenio: 'Particular (Sem convênio)'
+        motivo: ''
     });
     const handleChange = (e)=>{
         const { name, value } = e.target;
@@ -1791,7 +1794,7 @@ const WhatsAppForm = ()=>{
     const handleSubmit = (e)=>{
         e.preventDefault();
         const telefone = __TURBOPACK__imported__module__$5b$project$5d2f$data$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["WHATSAPP_NUMBER"];
-        const mensagem = `Olá, Luiz Felipe! Meu nome é *${formData.nome.trim()}*.\n\nGostaria de agendar uma primeira sessão. O principal motivo da minha busca é: *${formData.motivo.trim()}*.\n\nModalidade/Convênio: *${formData.convenio}*.\n\nPodemos conversar sobre os horários disponíveis?`;
+        const mensagem = `Olá, Luiz Felipe! Meu nome é *${formData.nome.trim()}*.\n\nGostaria de agendar uma primeira sessão. O principal motivo da minha busca é: *${formData.motivo.trim()}*.\n\nPodemos conversar sobre os horários disponíveis?`;
         const url = `https://wa.me/${telefone}?text=${encodeURIComponent(mensagem)}`;
         window.open(url, '_blank', 'noopener,noreferrer');
     };
@@ -1805,7 +1808,7 @@ const WhatsAppForm = ()=>{
                 children: "Agende sua Primeira Sessão"
             }, void 0, false, {
                 fileName: "[project]/components/WhatsAppForm.tsx",
-                lineNumber: 36,
+                lineNumber: 35,
                 columnNumber: 7
             }, ("TURBOPACK compile-time value", void 0)),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1817,7 +1820,7 @@ const WhatsAppForm = ()=>{
                         children: "Como você prefere ser chamado?"
                     }, void 0, false, {
                         fileName: "[project]/components/WhatsAppForm.tsx",
-                        lineNumber: 41,
+                        lineNumber: 40,
                         columnNumber: 9
                     }, ("TURBOPACK compile-time value", void 0)),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -1831,13 +1834,13 @@ const WhatsAppForm = ()=>{
                         placeholder: "Seu nome"
                     }, void 0, false, {
                         fileName: "[project]/components/WhatsAppForm.tsx",
-                        lineNumber: 44,
+                        lineNumber: 43,
                         columnNumber: 9
                     }, ("TURBOPACK compile-time value", void 0))
                 ]
             }, void 0, true, {
                 fileName: "[project]/components/WhatsAppForm.tsx",
-                lineNumber: 40,
+                lineNumber: 39,
                 columnNumber: 7
             }, ("TURBOPACK compile-time value", void 0)),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1849,7 +1852,7 @@ const WhatsAppForm = ()=>{
                         children: "Motivo da busca (Opcional, mas ajuda na triagem)"
                     }, void 0, false, {
                         fileName: "[project]/components/WhatsAppForm.tsx",
-                        lineNumber: 57,
+                        lineNumber: 56,
                         columnNumber: 9
                     }, ("TURBOPACK compile-time value", void 0)),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("textarea", {
@@ -1862,76 +1865,13 @@ const WhatsAppForm = ()=>{
                         placeholder: "Ex: Ansiedade, estresse no trabalho, autoconhecimento..."
                     }, void 0, false, {
                         fileName: "[project]/components/WhatsAppForm.tsx",
-                        lineNumber: 60,
+                        lineNumber: 59,
                         columnNumber: 9
                     }, ("TURBOPACK compile-time value", void 0))
                 ]
             }, void 0, true, {
                 fileName: "[project]/components/WhatsAppForm.tsx",
-                lineNumber: 56,
-                columnNumber: 7
-            }, ("TURBOPACK compile-time value", void 0)),
-            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                className: "mb-8",
-                children: [
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
-                        htmlFor: "convenio",
-                        className: "block text-sm font-medium text-stone-600 mb-1",
-                        children: "Forma de Atendimento"
-                    }, void 0, false, {
-                        fileName: "[project]/components/WhatsAppForm.tsx",
-                        lineNumber: 72,
-                        columnNumber: 9
-                    }, ("TURBOPACK compile-time value", void 0)),
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("select", {
-                        id: "convenio",
-                        name: "convenio",
-                        value: formData.convenio,
-                        onChange: handleChange,
-                        className: "w-full px-4 py-3 border border-stone-200 rounded-lg focus:ring-2 focus:ring-stone-400 outline-none transition-all text-stone-800 bg-white",
-                        children: [
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
-                                value: "Particular (Sem convênio)",
-                                children: "Atendimento Particular"
-                            }, void 0, false, {
-                                fileName: "[project]/components/WhatsAppForm.tsx",
-                                lineNumber: 82,
-                                columnNumber: 11
-                            }, ("TURBOPACK compile-time value", void 0)),
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
-                                value: "Bradesco Saúde (Reembolso)",
-                                children: "Bradesco Saúde (Reembolso)"
-                            }, void 0, false, {
-                                fileName: "[project]/components/WhatsAppForm.tsx",
-                                lineNumber: 83,
-                                columnNumber: 11
-                            }, ("TURBOPACK compile-time value", void 0)),
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
-                                value: "SulAmérica (Reembolso)",
-                                children: "SulAmérica (Reembolso)"
-                            }, void 0, false, {
-                                fileName: "[project]/components/WhatsAppForm.tsx",
-                                lineNumber: 84,
-                                columnNumber: 11
-                            }, ("TURBOPACK compile-time value", void 0)),
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
-                                value: "Outro Convênio",
-                                children: "Outro Convênio"
-                            }, void 0, false, {
-                                fileName: "[project]/components/WhatsAppForm.tsx",
-                                lineNumber: 85,
-                                columnNumber: 11
-                            }, ("TURBOPACK compile-time value", void 0))
-                        ]
-                    }, void 0, true, {
-                        fileName: "[project]/components/WhatsAppForm.tsx",
-                        lineNumber: 75,
-                        columnNumber: 9
-                    }, ("TURBOPACK compile-time value", void 0))
-                ]
-            }, void 0, true, {
-                fileName: "[project]/components/WhatsAppForm.tsx",
-                lineNumber: 71,
+                lineNumber: 55,
                 columnNumber: 7
             }, ("TURBOPACK compile-time value", void 0)),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -1947,29 +1887,29 @@ const WhatsAppForm = ()=>{
                             d: "M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"
                         }, void 0, false, {
                             fileName: "[project]/components/WhatsAppForm.tsx",
-                            lineNumber: 94,
+                            lineNumber: 75,
                             columnNumber: 11
                         }, ("TURBOPACK compile-time value", void 0))
                     }, void 0, false, {
                         fileName: "[project]/components/WhatsAppForm.tsx",
-                        lineNumber: 93,
+                        lineNumber: 74,
                         columnNumber: 9
                     }, ("TURBOPACK compile-time value", void 0)),
                     "Falar com Luiz no WhatsApp"
                 ]
             }, void 0, true, {
                 fileName: "[project]/components/WhatsAppForm.tsx",
-                lineNumber: 89,
+                lineNumber: 70,
                 columnNumber: 7
             }, ("TURBOPACK compile-time value", void 0))
         ]
     }, void 0, true, {
         fileName: "[project]/components/WhatsAppForm.tsx",
-        lineNumber: 31,
+        lineNumber: 30,
         columnNumber: 5
     }, ("TURBOPACK compile-time value", void 0));
 };
-_s(WhatsAppForm, "3nv5sCNCLSfxgrSL2WEctPirnCw=");
+_s(WhatsAppForm, "peht0gZwueXgZq77V12KA6+L5HA=");
 _c = WhatsAppForm;
 const __TURBOPACK__default__export__ = WhatsAppForm;
 var _c;

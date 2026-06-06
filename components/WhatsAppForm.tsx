@@ -7,7 +7,6 @@ const WhatsAppForm: React.FC = () => {
   const [formData, setFormData] = useState({
     nome: '',
     motivo: '',
-    convenio: 'Particular (Sem convênio)'
   });
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
@@ -20,7 +19,7 @@ const WhatsAppForm: React.FC = () => {
     
     const telefone = WHATSAPP_NUMBER; 
     
-    const mensagem = `Olá, Luiz Felipe! Meu nome é *${formData.nome.trim()}*.\n\nGostaria de agendar uma primeira sessão. O principal motivo da minha busca é: *${formData.motivo.trim()}*.\n\nModalidade/Convênio: *${formData.convenio}*.\n\nPodemos conversar sobre os horários disponíveis?`;
+    const mensagem = `Olá, Luiz Felipe! Meu nome é *${formData.nome.trim()}*.\n\nGostaria de agendar uma primeira sessão. O principal motivo da minha busca é: *${formData.motivo.trim()}*.\n\nPodemos conversar sobre os horários disponíveis?`;
     
     const url = `https://wa.me/${telefone}?text=${encodeURIComponent(mensagem)}`;
     
@@ -66,24 +65,6 @@ const WhatsAppForm: React.FC = () => {
           className="w-full px-4 py-3 border border-stone-200 rounded-lg focus:ring-2 focus:ring-stone-400 focus:border-transparent outline-none transition-all resize-none text-stone-800"
           placeholder="Ex: Ansiedade, estresse no trabalho, autoconhecimento..."
         />
-      </div>
-
-      <div className="mb-8">
-        <label htmlFor="convenio" className="block text-sm font-medium text-stone-600 mb-1">
-          Forma de Atendimento
-        </label>
-        <select 
-          id="convenio" 
-          name="convenio"
-          value={formData.convenio}
-          onChange={handleChange}
-          className="w-full px-4 py-3 border border-stone-200 rounded-lg focus:ring-2 focus:ring-stone-400 outline-none transition-all text-stone-800 bg-white"
-        >
-          <option value="Particular (Sem convênio)">Atendimento Particular</option>
-          <option value="Bradesco Saúde (Reembolso)">Bradesco Saúde (Reembolso)</option>
-          <option value="SulAmérica (Reembolso)">SulAmérica (Reembolso)</option>
-          <option value="Outro Convênio">Outro Convênio</option>
-        </select>
       </div>
 
       <button 

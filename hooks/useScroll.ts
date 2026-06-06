@@ -9,10 +9,14 @@ export function useScroll() {
     if (typeof window === 'undefined') return;
     const currentScrollY = window.scrollY;
 
-    if (currentScrollY > lastScrollY.current && currentScrollY > 100) {
+    if (currentScrollY < 500) {
       if (isVisible) setIsVisible(false);
     } else {
-      if (!isVisible) setIsVisible(true);
+      if (currentScrollY > lastScrollY.current) {
+        if (isVisible) setIsVisible(false);
+      } else {
+        if (!isVisible) setIsVisible(true);
+      }
     }
 
     if (currentScrollY > 10 && !scrolled) {
