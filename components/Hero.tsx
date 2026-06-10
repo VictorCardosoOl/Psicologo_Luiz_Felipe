@@ -105,7 +105,7 @@ const Hero: React.FC = () => {
   }, []);
 
   return (
-    <section ref={containerRef} id="home" className="relative w-full h-[100dvh] flex flex-col lg:flex-row bg-[#FDFCFB] overflow-hidden">
+    <section ref={containerRef} id="home" className="relative w-full min-h-[100dvh] lg:h-[100dvh] flex flex-col lg:flex-row bg-white overflow-hidden">
 
       {/* Texture Overlay */}
       <div className="absolute inset-0 opacity-[0.35] pointer-events-none z-50 mix-blend-multiply"
@@ -113,74 +113,59 @@ const Hero: React.FC = () => {
       </div>
 
       {/* LADO ESQUERDO: Conteúdo Tipográfico */}
-      <div className="w-full lg:w-[55%] h-full flex flex-col justify-center px-4 sm:px-8 lg:px-12 relative z-20 order-2 lg:order-1 pt-28 lg:pt-32">
+      <div className="w-full lg:w-[50%] h-full flex flex-col justify-between px-6 lg:px-12 relative z-20 order-2 lg:order-1 pt-24 lg:pt-12 pb-12 lg:pb-12 bg-white">
 
-        <div ref={textRef} className="relative flex flex-col justify-center h-full max-h-[90vh]">
-          {/* Tagline com linha decorativa */}
-          <div className="flex items-center gap-4 mb-6 overflow-hidden">
-            <span className="line-grow h-[1px] w-12 bg-stone-900 block"></span>
-            <span className="tagline-text text-xs md:text-sm font-bold text-stone-900 uppercase tracking-[0.3em]">Psicoterapia</span>
+        {/* Top Block: Title & CTA */}
+        <div ref={textRef} className="flex flex-col items-start w-full mt-4 lg:mt-8">
+          
+          {/* Subtitle / Top text */}
+          <div className="overflow-hidden mb-4">
+             <span className="block text-xs md:text-sm font-bold text-stone-500 uppercase tracking-[0.2em] leading-none">Psicologia Clínica</span>
           </div>
 
-          {/* Título Massivo */}
-          <h1 className="font-serif text-[2.5rem] sm:text-5xl md:text-6xl lg:text-7xl xl:text-[5.5rem] leading-[1.05] sm:leading-[0.9] text-stone-900 tracking-tight mb-8">
-            <span className="block overflow-hidden pb-2">
-              <span className="reveal-text block origin-bottom-left">Sua mente</span>
+          {/* Título Principal */}
+          <h1 className="font-serif text-[2.5rem] sm:text-4xl md:text-5xl lg:text-6xl font-medium leading-[1.05] text-stone-900 tracking-tight mb-8 max-w-full">
+            <span className="block overflow-hidden pb-1">
+              <span className="reveal-text block origin-bottom-left">Acolhimento e ciência:</span>
             </span>
-            <span className="block overflow-hidden pb-2">
-              <span className="reveal-text block origin-bottom-left">merece um lugar</span>
+            <span className="block overflow-hidden pb-1">
+              <span className="reveal-text block origin-bottom-left">um espaço seguro</span>
             </span>
-            <span className="block overflow-hidden pb-4 -mb-4">
-              <span className="reveal-text block italic font-light text-stone-700 pl-1 origin-bottom-left">seguro.</span>
+            <span className="block overflow-hidden pb-3 -mb-3">
+              <span className="reveal-text block italic text-stone-700 origin-bottom-left">para a sua mente.</span>
             </span>
           </h1>
 
-          <div className="reveal-opacity text-base sm:text-lg text-stone-700 max-w-lg leading-relaxed mb-10 font-light space-y-4">
-            <p>Sou <strong>Luiz Felipe Braziliano De Oliveira</strong>, psicólogo clínico (CRP 06/181948).</p>
-            <p>Através da Terapia Cognitivo-Comportamental (TCC), ajudo você a entender seus padrões e construir caminhos mais saudáveis.</p>
-          </div>
-
-          <div className="reveal-opacity flex flex-wrap gap-4 items-center">
-
-            <Magnetic strength={0.4}>
-              <a
-                href="#contact"
-                className="group relative inline-flex items-center justify-center px-8 py-4 bg-stone-900 text-white rounded-full overflow-hidden transition-all shadow-lg hover:shadow-2xl"
+          <div className="reveal-opacity mt-2">
+              <a 
+                href="#contact" 
+                className="text-sm font-bold uppercase tracking-wider text-stone-900 border-b border-stone-900 pb-1 hover:text-stone-500 hover:border-stone-500 transition-colors"
               >
-                <span className="relative z-10 text-xs font-bold uppercase tracking-widest mr-2">Agendar Sessão</span>
-                <span className="relative z-10 opacity-70 group-hover:opacity-100 transition-all duration-300 transform group-hover:translate-x-1">
-                  <ArrowRight size={16} />
-                </span>
-                <div className="absolute inset-0 bg-stone-800 transform scale-y-0 group-hover:scale-y-100 transition-transform origin-bottom duration-500 ease-in-out"></div>
+                Agendar Sessão
               </a>
-            </Magnetic>
-
-            <Magnetic strength={0.2}>
-              <a
-                href="#methodology"
-                className="inline-flex items-center justify-center px-8 py-4 border border-stone-200 text-stone-600 rounded-full hover:bg-stone-50 hover:border-stone-900 transition-all text-xs font-bold uppercase tracking-widest duration-500"
-              >
-                Conhecer Abordagem
-              </a>
-            </Magnetic>
           </div>
+        </div>
+
+        {/* Bottom Block: Description mimicking the bottom left paragraph from reference */}
+        <div className="reveal-opacity text-sm md:text-base text-stone-900 max-w-md leading-relaxed font-medium mt-16 lg:mt-0 tracking-tight">
+          <p>Com foco na Terapia Cognitivo-Comportamental (TCC), Luiz Felipe Braziliano De Oliveira ajuda você a compreender seus padrões de pensamento e construir estratégias práticas para uma vida com mais autonomia e bem-estar.</p>
         </div>
 
       </div>
 
       {/* LADO DIREITO: Imagem */}
-      <div className="w-full lg:w-[45%] h-[40vh] lg:h-full relative order-1 lg:order-2 bg-stone-200 overflow-hidden">
+      <div className="w-full lg:w-[50%] h-[50vh] lg:h-full relative order-1 lg:order-2 bg-stone-200 overflow-hidden">
         <div ref={imageRef} className="w-full h-[120%] relative -top-[10%] hero-image-wrapper origin-center will-change-transform">
           <img
             src={heroImg.src}
             alt="Psicólogo Luiz Felipe Braziliano De Oliveira"
             className="w-full h-full object-cover object-top"
           />
-          <div className="absolute inset-0 bg-stone-900/10 mix-blend-multiply"></div>
+          <div className="absolute inset-0 bg-stone-900/5 mix-blend-multiply"></div>
         </div>
       </div>
 
-    </section >
+    </section>
   );
 };
 

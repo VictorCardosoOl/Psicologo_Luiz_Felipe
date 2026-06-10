@@ -42,7 +42,7 @@ const Services: React.FC = () => {
     }, []);
 
     return (
-        <section ref={containerRef} id="services" className="pt-24 pb-24 bg-[#EBE9E0] text-stone-900 relative z-0">
+        <section ref={containerRef} id="services" className="pt-24 pb-24 bg-white text-stone-900 relative z-0">
             <div className="max-w-screen-2xl mx-auto px-6 sm:px-8 lg:px-12">
 
                 {/* Header da Seção */}
@@ -59,7 +59,7 @@ const Services: React.FC = () => {
                 <div className="grid-trigger border-y border-stone-400/30 grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-stone-400/30">
 
                     {servicesList.map((service, idx) => (
-                        <div key={service.id || idx} className="bento-item flex flex-col items-center text-center p-8 md:p-12 hover:bg-[#E4E1D6] transition-colors duration-500">
+                        <div key={service.id || idx} className="bento-item flex flex-col items-center text-center p-8 md:p-12 hover:bg-stone-50 transition-colors duration-500">
                             
                             <div className="w-full max-w-sm aspect-square mb-10 overflow-hidden bg-stone-300 relative border border-stone-400/20">
                                 {service.imageUrl ? (
@@ -99,9 +99,14 @@ const Services: React.FC = () => {
                 </div>
 
                 {/* Footer Bar */}
-                <div className="border-b border-stone-400/30 py-6 text-center">
-                    <a href="#about" className="text-xs font-bold uppercase tracking-[0.2em] text-stone-500 hover:text-stone-900 transition-colors">
-                        Currículo Lattes e Formação
+                <div className="border-b border-stone-400/30 py-6 flex justify-center">
+                    <a 
+                        href={WHATSAPP_LINK_AVAILABILITY} 
+                        target="_blank" 
+                        rel="noopener noreferrer" 
+                        className="text-xs font-bold uppercase tracking-[0.2em] text-stone-500 hover:text-stone-900 transition-colors flex items-center gap-2 group"
+                    >
+                        Dar o primeiro passo para o meu bem-estar <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
                     </a>
                 </div>
 
