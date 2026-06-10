@@ -1,5 +1,5 @@
-import React, { useState, useLayoutEffect, useRef, useMemo } from 'react';
-import { Minus, Plus, Search } from 'lucide-react';
+import React, { useState, useLayoutEffect, useRef } from 'react';
+import { Minus, Plus } from 'lucide-react';
 import { faqs } from '../data';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -9,14 +9,7 @@ gsap.registerPlugin(ScrollTrigger);
 const FAQ: React.FC = () => {
   const containerRef = useRef<HTMLElement>(null);
   const [activeIdx, setActiveIdx] = useState<number | null>(null);
-  const [searchQuery, setSearchQuery] = useState('');
-
-  const filteredFaqs = useMemo(() => {
-    return faqs.filter(faq => 
-      faq.q.toLowerCase().includes(searchQuery.toLowerCase()) || 
-      faq.a.toLowerCase().includes(searchQuery.toLowerCase())
-    );
-  }, [searchQuery]);
+  const filteredFaqs = faqs;
 
   useLayoutEffect(() => {
     const ctx = gsap.context(() => {
@@ -36,35 +29,13 @@ const FAQ: React.FC = () => {
   }, []);
 
   return (
-    <section ref={containerRef} className="-mt-12 md:-mt-16 pt-24 md:pt-32 pb-16 md:pb-24 bg-white relative z-10">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6">
+    <section ref={containerRef} className="pt-0 md:pt-0 pb-16 md:pb-24 bg-white relative z-10">
+      <div className="max-w-screen-2xl mx-auto px-6 sm:px-8 lg:px-12">
         
-        {/* Header styling like the reference */}
-        <div className="relative mb-16 p-8 md:p-12 border border-slate-200 bg-[#fbfbfb] rounded-2xl overflow-hidden">
-          {/* Grid Background */}
-          <div 
-            className="absolute inset-0 opacity-[0.15] pointer-events-none" 
-            style={{ 
-              backgroundImage: 'linear-gradient(to right, #000 1px, transparent 1px), linear-gradient(to bottom, #000 1px, transparent 1px)', 
-              backgroundSize: '2rem 2rem' 
-            }}
-          ></div>
-          
-          <div className="relative z-10 max-w-2xl">
-            <h2 className="text-4xl md:text-5xl font-serif text-slate-900 mb-6 tracking-tight">
-              Dúvidas Comuns
-            </h2>
-            <div className="relative">
-              <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" size={20} />
-              <input 
-                type="text" 
-                placeholder="Buscar dúvidas..." 
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full md:w-80 pl-12 pr-4 py-3 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-900 focus:border-transparent bg-white transition-all text-slate-700"
-              />
-            </div>
-          </div>
+        <div className="mb-8">
+          <h2 className="text-4xl md:text-5xl font-serif font-medium text-stone-900 tracking-tight">
+            Dúvidas Comuns
+          </h2>
         </div>
 
         {/* FAQs Grid */}
@@ -90,12 +61,6 @@ const FAQ: React.FC = () => {
               </div>
             </div>
           ))}
-          
-          {filteredFaqs.length === 0 && (
-            <div className="col-span-1 md:col-span-2 text-center py-12 text-slate-500">
-              Nenhuma dúvida encontrada para "{searchQuery}".
-            </div>
-          )}
         </div>
       </div>
     </section>

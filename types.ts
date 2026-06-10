@@ -1,9 +1,16 @@
 import React from 'react';
 
 export interface ServiceItem {
+  id?: string;
   title: string;
   description: string;
   icon: React.ReactNode;
+  symptoms?: string;
+  tccRole?: string;
+  actionText?: string;
+  actionLink?: string;
+  colorClass?: string;
+  imageUrl?: string;
 }
 
 export interface Testimonial {

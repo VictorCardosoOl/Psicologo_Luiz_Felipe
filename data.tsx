@@ -229,10 +229,42 @@ export const scenarios: SymptomScenario[] = [
 
 // Serviços
 export const servicesList: ServiceItem[] = [
-  { title: "Ansiedade", icon: <Brain />, description: "TAG, Fobia Social e Pânico." },
-  { title: "Depressão", icon: <HeartPulse />, description: "Tristeza persistente e desânimo." },
-  { title: "Burnout", icon: <BatteryWarning />, description: "Esgotamento profissional." },
-  { title: "Regulação Emocional", icon: <FileText />, description: "Lidar com emoções intensas." }
+  {
+    id: "ansiedade",
+    title: "Ansiedade & TAG",
+    description: "Ferramentas práticas para desacelerar a mente e retomar o controle sobre pensamentos intrusivos.",
+    icon: <Brain />,
+    symptoms: "Preocupação constante, dificuldade para relaxar, noites mal dormidas e sensação de aperto no peito.",
+    tccRole: "A TCC ajuda a identificar gatilhos e ensina técnicas de regulação emocional e questionamento de pensamentos catastróficos.",
+    actionText: "Quero cuidar da minha ansiedade",
+    actionLink: WHATSAPP_LINK_AVAILABILITY,
+    imageUrl: "/images/anxiety.png",
+    colorClass: "group-hover:text-primary-600 border-primary-100 hover:border-primary-300"
+  },
+  {
+    id: "depressao",
+    title: "Depressão",
+    description: "Ativação comportamental e reestruturação cognitiva para resgatar a vitalidade e o propósito.",
+    icon: <HeartPulse />,
+    symptoms: "Desânimo persistente, falta de energia para tarefas simples, isolamento social e perda de prazer.",
+    tccRole: "Trabalhamos juntos para quebrar o ciclo de inatividade e ressignificar as crenças negativas sobre si e o futuro.",
+    actionText: "Quero voltar a me sentir bem",
+    actionLink: WHATSAPP_LINK_AVAILABILITY,
+    imageUrl: "/images/depression.png",
+    colorClass: "group-hover:text-rose-500 border-rose-100 hover:border-rose-300"
+  },
+  {
+    id: "burnout",
+    title: "Burnout",
+    description: "Recuperação do esgotamento profissional e construção de limites saudáveis entre trabalho e vida.",
+    icon: <BatteryWarning />,
+    symptoms: "Exaustão extrema, irritabilidade no trabalho, sensação de incompetência e dificuldade de se desligar.",
+    tccRole: "Estratégias práticas para estabelecer limites saudáveis e recuperar a energia profissional e pessoal.",
+    actionText: "Preciso de ajuda com Burnout",
+    actionLink: WHATSAPP_LINK_AVAILABILITY,
+    imageUrl: "/images/burnout.png",
+    colorClass: "group-hover:text-amber-500 border-amber-100 hover:border-amber-300"
+  }
 ];
 
 // Blog Posts
@@ -292,5 +324,8 @@ export const faqs = [
   { q: "Quanto tempo dura o tratamento?", a: "A terapia é um processo singular. A duração depende da sua demanda, do seu ritmo de abertura e do objetivo que traçamos juntos. Meu foco é sempre promover a sua autonomia, para que você desenvolva ferramentas próprias para lidar com a vida, no tempo que for necessário para você se sentir seguro(a)." },
   { q: "Tudo o que eu falar será mantido em segredo?", a: "O sigilo profissional é a base do trabalho e um pilar ético absoluto, protegido pelo Código de Ética do Psicólogo. Este é um espaço livre de julgamentos, onde sua privacidade é totalmente preservada." },
   { q: "A terapia online é tão eficiente quanto a presencial?", a: "Sim. Estudos comprovam que a eficácia e o vínculo terapêutico são os mesmos do presencial. Realizada via videochamada (Google Meet, Zoom ou WhatsApp), a modalidade online oferece flexibilidade e conforto. Você só precisa de um local reservado e uma boa conexão de internet para iniciarmos." },
-  { q: "Como funcionam os cancelamentos ou reagendamentos?", a: "Reagendamentos podem ser feitos com até 24h de antecedência. Em casos de saúde comprovados, a sessão não será cobrada. Ausências sem aviso prévio de 24h serão cobradas, pois o horário ficou reservado. Para encerrar o processo, informe com 24h de antecedência." }
+  { q: "Como funcionam os cancelamentos ou reagendamentos?", a: "Reagendamentos podem ser feitos com até 24h de antecedência. Em casos de saúde comprovados, a sessão não será cobrada. Ausências sem aviso prévio de 24h serão cobradas, pois o horário ficou reservado. Para encerrar o processo, informe com 24h de antecedência." },
+  { q: "O que é a Terapia Cognitivo-Comportamental (TCC) e como ela funciona?", a: "A TCC é uma abordagem prática, focada no presente e baseada em evidências científicas. Ela entende que a forma como pensamos afeta diretamente como nos sentimos e agimos. Juntos, vamos identificar pensamentos automáticos negativos e desenvolver estratégias práticas para lidar com a ansiedade, a depressão e os desafios do dia a dia, sempre com foco em construir a sua autonomia." },
+  { q: "Com que frequência acontecem as sessões e quanto tempo duram?", a: "Cada sessão tem a duração de 50 minutos. Inicialmente, os encontros costumam ser semanais para que possamos construir um bom vínculo e ritmo de evolução. Conforme você for apresentando melhoras e adquirindo novas habilidades emocionais, as sessões podem passar a ser quinzenais, caminhando gradualmente para a alta." },
+  { q: "Terei \"alta\" da terapia? O tratamento tem um fim?", a: "Sim! Diferente de algumas abordagens, a TCC é focada em metas e tem começo, meio e fim. O objetivo principal do meu trabalho é te ensinar ferramentas para que você se torne o seu próprio terapeuta. Quando você atingir seus objetivos e se sentir seguro para lidar com as situações adversas de forma independente, planejaremos a sua alta gradualmente." }
 ];
