@@ -42,7 +42,7 @@ const Services: React.FC = () => {
     }, []);
 
     return (
-        <section ref={containerRef} id="services" className="pt-24 pb-24 bg-white text-stone-900 relative z-0">
+        <section ref={containerRef} id="services" className="pt-16 pb-16 bg-white text-stone-900 relative z-0">
             <div className="max-w-screen-2xl mx-auto px-6 sm:px-8 lg:px-12">
 
                 {/* Header da Seção */}
@@ -59,9 +59,9 @@ const Services: React.FC = () => {
                 <div className="grid-trigger border-y border-stone-400/30 grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-stone-400/30">
 
                     {servicesList.map((service, idx) => (
-                        <div key={service.id || idx} className="bento-item flex flex-col items-center text-center p-8 md:p-12 hover:bg-stone-50 transition-colors duration-500">
+                        <div key={service.id || idx} className="bento-item flex flex-col items-center text-center p-6 md:p-8 hover:bg-stone-50 transition-colors duration-500">
                             
-                            <div className="w-full max-w-sm aspect-square mb-10 overflow-hidden bg-stone-300 relative border border-stone-400/20">
+                            <div className="w-full max-w-xs md:max-w-[16rem] aspect-square mb-6 overflow-hidden bg-stone-300 relative border border-stone-400/20 rounded-2xl">
                                 {service.imageUrl ? (
                                     <img src={service.imageUrl} alt={service.title} className="w-full h-full object-cover hover:scale-105 transition-transform duration-1000 ease-out" />
                                 ) : (

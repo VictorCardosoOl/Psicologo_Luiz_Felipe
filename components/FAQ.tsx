@@ -39,9 +39,9 @@ const FAQ: React.FC = () => {
         </div>
 
         {/* FAQs Grid */}
-        <div className="faq-list grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-4">
+        <div className="faq-list grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-8">
           {filteredFaqs.map((item, idx) => (
-            <div key={idx} className="faq-item border-t border-slate-200 pt-6 pb-2 h-fit">
+            <div key={idx} className="faq-item border-t border-slate-200 pt-8 pb-4 h-fit">
               <button
                 onClick={() => setActiveIdx(activeIdx === idx ? null : idx)}
                 className="w-full flex justify-between items-start text-left group"

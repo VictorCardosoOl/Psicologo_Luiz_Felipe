@@ -121,52 +121,40 @@ const Methodology: React.FC = () => {
         </div>
 
         {/* TCC Pillars Section */}
-        <div className="pillars-trigger max-w-4xl mx-auto">
-          <div className="text-center mb-16">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-stone-100 text-stone-600 text-[10px] font-bold uppercase tracking-[0.2em] mb-6">
-              <Brain size={14} /> Metodologia TCC
-            </div>
-            <h3 className="text-4xl md:text-5xl font-serif font-medium text-stone-900 mb-6">
-              Os 3 Pilares do Processo
+        <div className="pillars-trigger max-w-screen-xl mx-auto relative z-10 mt-32">
+          <div className="text-center mb-24 max-w-5xl mx-auto px-4">
+            <h3 className="text-3xl md:text-5xl lg:text-[3.2rem] font-serif font-light text-stone-900 leading-[1.3] tracking-tight">
+              A TCC é uma abordagem prática e colaborativa. Trabalhamos juntos em <span className="font-medium italic">três pilares essenciais</span> para transformar sua realidade.
             </h3>
-            <p className="text-stone-600 text-lg font-light max-w-2xl mx-auto">
-              A Terapia Cognitivo-Comportamental é prática e colaborativa. Trabalhamos juntos nestas três etapas para transformar sua realidade:
-            </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-12 lg:gap-20 items-start px-4 md:px-8">
             {[
               {
-                icon: <Search size={28} strokeWidth={1.5} />,
-                title: "1. Identificar",
-                text: "Mapeamos os pensamentos automáticos e padrões emocionais. Trazemos luz ao que antes era invisível em sua rotina."
+                text: "O primeiro passo é mapear cuidadosamente os seus pensamentos automáticos e padrões emocionais mais profundos. Trazemos luz e consciência ao que antes operava de forma invisível no seu dia a dia. É um processo de descoberta de si mesmo, criando uma base sólida para qualquer transformação futura.",
+                signature: "Fase 1: Identificar"
               },
               {
-                icon: <HelpCircle size={28} strokeWidth={1.5} />,
-                title: "2. Compreender",
-                text: "Investigamos a origem desses padrões. Eles são fatos ou interpretações? Entender é o primeiro passo para mudar.",
-                delay: 0.2
+                text: "Em seguida, investigamos a fundo a origem e a função desses padrões mentais. Questionamos juntos: as suas conclusões são baseadas em fatos reais ou em interpretações? Compreender a mecânica da sua própria mente é o que permite desarticular o peso e o poder das crenças limitantes sobre sua vida.",
+                signature: "Fase 2: Compreender"
               },
               {
-                icon: <RefreshCw size={28} strokeWidth={1.5} />,
-                title: "3. Ressignificar",
-                text: "Construímos novas respostas e comportamentos. A mudança se consolida na prática, gerando mais leveza e autonomia.",
-                delay: 0.4
+                text: "A partir da nova compreensão, construímos ativamente novas respostas, perspectivas e comportamentos diante dos desafios. A verdadeira mudança se consolida na prática diária, substituindo respostas automáticas por escolhas conscientes, gerando de fato mais leveza, resiliência e autonomia.",
+                signature: "Fase 3: Ressignificar"
               }
             ].map((item, idx) => (
               <div
                 key={idx}
-                className="pillar-item bg-white p-8 rounded-[2rem] shadow-sm border border-stone-100 flex flex-col items-center text-center hover:shadow-2xl hover:shadow-stone-200/50 hover:-translate-y-2 transition-all duration-500 group relative overflow-hidden"
+                className="pillar-item flex flex-col h-full"
               >
-                <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-primary-300 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-
-                <div className="w-16 h-16 bg-stone-50 rounded-2xl flex items-center justify-center text-stone-400 group-hover:bg-primary-50 group-hover:text-primary-600 transition-colors duration-500 mb-6">
-                  {item.icon}
-                </div>
-                <h4 className="text-xl font-serif font-medium text-stone-900 mb-4">{item.title}</h4>
-                <p className="text-stone-600 leading-relaxed text-base font-light">
-                  {item.text}
+                <p className="text-stone-800 leading-[1.8] font-serif text-lg lg:text-xl font-light flex-grow mb-8 text-justify md:text-left">
+                  "{item.text}"
                 </p>
+                <div className="mt-auto">
+                  <p className="text-stone-500 italic text-sm md:text-base font-serif">
+                    - {item.signature}
+                  </p>
+                </div>
               </div>
             ))}
           </div>
