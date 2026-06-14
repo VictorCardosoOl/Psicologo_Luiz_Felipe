@@ -4,7 +4,7 @@ export interface ServiceItem {
   id?: string;
   title: string;
   description: string;
-  icon: React.ReactNode;
+  icon: string;
   symptoms?: string;
   tccRole?: string;
   actionText?: string;
@@ -40,7 +40,7 @@ export interface AnxietyType {
   title: string;
   shortDesc: string;
   symptoms: string[];
-  icon: React.ReactNode;
+  icon: string;
 }
 
 export interface SymptomScenario {
@@ -49,7 +49,7 @@ export interface SymptomScenario {
   disorderName: string;
   description: string;
   tccApproach: string;
-  icon: React.ReactNode;
+  icon: string;
   colorClass: string;
   bgClass: string;
   borderColor: string;

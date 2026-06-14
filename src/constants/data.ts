@@ -1,6 +1,4 @@
-import React from 'react';
-import { CloudRain, Users, Zap, Activity, BrainCircuit, BatteryWarning, HeartPulse, FileText, Brain, Moon, Clock, HeartHandshake, CheckCircle, Utensils, UserMinus, HeartCrack, AlertTriangle, Flame, HelpCircle } from 'lucide-react';
-import { AnxietyType, BlogPost, NavigationLink, SymptomScenario, ServiceItem } from './types';
+import { AnxietyType, BlogPost, NavigationLink, SymptomScenario, ServiceItem } from '../../types';
 
 // ==========================================
 // CONSTANTS & CONFIGURATION
@@ -36,25 +34,25 @@ export const anxietyTypes: AnxietyType[] = [
     title: "Ansiedade Generalizada (TAG)",
     shortDesc: "Preocupação excessiva e persistente.",
     symptoms: ["Tensão muscular constante", "Irritabilidade", "Dificuldade para dormir", "Fadiga excessiva"],
-    icon: <CloudRain size={32} />
+    icon: "cloud-rain"
   },
   {
     title: "Fobia Social",
     shortDesc: "Medo intenso de interações sociais.",
     symptoms: ["Medo de julgamento", "Evitação de eventos sociais", "Taquicardia em público", "Medo de falar"],
-    icon: <Users size={32} />
+    icon: "users"
   },
   {
     title: "Síndrome do Pânico",
     shortDesc: "Crises repentinas de medo intenso.",
     symptoms: ["Sensação de morte iminente", "Falta de ar", "Tontura", "Despersonalização"],
-    icon: <Zap size={32} />
+    icon: "zap"
   },
   {
     title: "Burnout",
     shortDesc: "Esgotamento profissional extremo.",
     symptoms: ["Cansaço mental", "Desmotivação", "Cinismo", "Queda de rendimento"],
-    icon: <Activity size={32} />
+    icon: "activity"
   }
 ];
 
@@ -66,7 +64,7 @@ export const scenarios: SymptomScenario[] = [
     disorderName: "Ansiedade Generalizada (TAG)",
     description: "Viver em alerta constante é exaustivo. Essa preocupação que 'não desliga' faz você se sentir sempre no limite, afetando seu sono e seu corpo. Não é um defeito seu; é a ansiedade tomando espaço demais, e você merece voltar a sentir paz.",
     tccApproach: "Na terapia, vamos organizar seus pensamentos e usar ferramentas práticas para acalmar esse ruído mental. O foco é treinar sua mente para você recuperar a segurança e o controle da sua rotina, vivendo mais o presente e menos o medo.",
-    icon: <BrainCircuit size={32} />,
+    icon: "brain-circuit",
     colorClass: "text-teal-700",
     bgClass: "bg-teal-50",
     borderColor: "border-teal-200"
@@ -77,7 +75,7 @@ export const scenarios: SymptomScenario[] = [
     disorderName: "Síndrome do Pânico",
     description: "É assustador sentir o corpo reagir como se houvesse um perigo real quando, na verdade, você só quer estar em paz. Esses episódios de medo intenso são exaustivos e fazem você se sentir vulnerável. Saiba que seu corpo está apenas reagindo a um alarme falso, e você não precisa enfrentar esse pavor sozinho.",
     tccApproach: "Trabalhamos para que você compreenda e neutralize as sensações físicas do pânico. Com técnicas de respiração e mudança de pensamento, ensinamos seu cérebro a entender que você está seguro, eliminando o medo de ter novas crises e devolvendo sua liberdade.",
-    icon: <Activity size={32} />,
+    icon: "activity",
     colorClass: "text-indigo-700",
     bgClass: "bg-indigo-50",
     borderColor: "border-indigo-200"
@@ -88,7 +86,7 @@ export const scenarios: SymptomScenario[] = [
     disorderName: "Depressão",
     description: "Esse vazio é como se o mundo tivesse perdido as cores e cada tarefa, por menor que seja, exigisse um esforço gigante. Mais do que tristeza, é um cansaço da alma que faz você se sentir desconectado de si e dos outros. Você não está 'sem vontade', você está sem energia, e esse peso não precisa ser carregado sozinho.",
     tccApproach: "Vamos trabalhar para resgatar sua vitalidade aos poucos, respeitando o seu ritmo. Através de pequenas mudanças na rotina e no modo de lidar com os pensamentos negativos, ajudamos seu cérebro a reencontrar o prazer e o sentido nas coisas, devolvendo a esperança de dias mais leves.",
-    icon: <CloudRain size={32} />,
+    icon: "cloud-rain",
     colorClass: "text-slate-700",
     bgClass: "bg-slate-100",
     borderColor: "border-slate-200"
@@ -99,7 +97,7 @@ export const scenarios: SymptomScenario[] = [
     disorderName: "Procrastinação / Foco desregulado",
     description: "É frustrante sentir que você tem tanto para entregar, mas parece preso em um ciclo de bloqueio e culpa. Isso não é preguiça ou falta de esforço; é uma dificuldade emocional em começar ou manter o foco quando a mente se sente sobrecarregada. Esse 'travar' gera um cansaço mental imenso e a sensação de que você está ficando para trás, mas saiba que sua capacidade continua aí.",
     tccApproach: "Dividimos grandes tarefas em passos micro. Trabalhamos a regulação emocional que causa o bloqueio e criamos sistemas de organização.",
-    icon: <Clock size={32} />,
+    icon: "clock",
     colorClass: "text-orange-700",
     bgClass: "bg-orange-50",
     borderColor: "border-orange-200"
@@ -110,7 +108,7 @@ export const scenarios: SymptomScenario[] = [
     disorderName: "Dependência Emocional",
     description: "Parece que você precisa estar sempre pisando em ovos para não desagradar ninguém. Esse medo de ser rejeitado ou abandonado faz com que você coloque o desejo dos outros acima dos seus, resultando em um cansaço emocional enorme e na sensação de que você se perdeu de si mesma. É doloroso sentir que sua paz depende de um elogio ou da aceitação de outra pessoa.",
     tccApproach: "Vamos trabalhar para fortalecer quem você é e reconstruir sua segurança interna. Você aprenderá, de forma prática, a dizer 'não' quando necessário e a estabelecer limites saudáveis sem sentir culpa. O foco é que você se sinta completo(a) sozinho(a), para que suas relações sejam por escolha e felicidade, e não por necessidade ou medo.",
-    icon: <HeartHandshake size={32} />,
+    icon: "heart-handshake",
     colorClass: "text-rose-800",
     bgClass: "bg-rose-50",
     borderColor: "border-rose-200"
@@ -121,7 +119,7 @@ export const scenarios: SymptomScenario[] = [
     disorderName: "Burnout",
     description: "A pressão da vida profissional tornou-se um peso insuportável e você sente que a sua reserva de energia chegou ao fim. É aquela sensação de domingo à noite com angústia e de manhãs sem forças para abrir o computador. Você se cobra para ser produtivo, mas o corpo trava, a mente falha e o trabalho que antes você dominava agora parece uma montanha impossível de escalar. Você não é incompetente; você está além do seu limite.",
     tccApproach: "Nossas sessões serão um espaço para você recuperar o fôlego e organizar suas prioridades. Vamos criar estratégias práticas para você estabelecer limites, gerenciar o estresse e desassociar o seu valor como pessoa apenas da sua produtividade, devolvendo o equilíbrio entre sua carreira e sua vida pessoal.",
-    icon: <BatteryWarning size={32} />,
+    icon: "battery-warning",
     colorClass: "text-rose-700",
     bgClass: "bg-rose-50",
     borderColor: "border-rose-200"
@@ -132,7 +130,7 @@ export const scenarios: SymptomScenario[] = [
     disorderName: "Ansiedade Social",
     description: "Não é apenas timidez. É uma sensação constante de que todos estão observando e avaliando cada palavra ou gesto seu. Esse medo de passar vergonha ou ser rejeitado faz com que você se isole ou sofra antecipadamente antes de qualquer evento, impedindo você de mostrar quem realmente é e de criar conexões verdadeiras.",
     tccApproach: "Vamos enfrentar esses medos juntos, de forma gradual e segura. Você aprenderá a questionar esses pensamentos de autocrítica e a desenvolver habilidades práticas para se sentir mais seguro e confortável em público, recuperando sua espontaneidade nas relações.",
-    icon: <Users size={32} />,
+    icon: "users",
     colorClass: "text-blue-700",
     bgClass: "bg-blue-50",
     borderColor: "border-blue-200"
@@ -143,7 +141,7 @@ export const scenarios: SymptomScenario[] = [
     disorderName: "TOC",
     description: "A busca pela perfeição se tornou uma prisão. Você gasta uma energia enorme revisando detalhes ou seguindo regras rígidas para evitar erros, mas o alívio nunca vem. Essa autocobrança excessiva gera uma tensão constante e a sensação de que nada do que você faz é bom o suficiente, roubando sua leveza e seu tempo.",
     tccApproach: "O objetivo não é ser descuidado, mas aprender a ser flexível. Vamos trabalhar para que você consiga equilibrar sua excelência com o descanso, diminuindo a rigidez mental e aprendendo a aceitar as imperfeições da vida sem que isso gere angústia ou sofrimento.",
-    icon: <CheckCircle size={32} />,
+    icon: "check-circle",
     colorClass: "text-purple-700",
     bgClass: "bg-purple-50",
     borderColor: "border-purple-200"
@@ -154,7 +152,7 @@ export const scenarios: SymptomScenario[] = [
     disorderName: "Compulsão Alimentar",
     description: "Comer tornou-se a única forma de anestesiar o estresse, a tristeza ou a ansiedade. Nesses momentos, parece que você perde o controle e, logo depois, vem uma onda esmagadora de culpa e vergonha. É um ciclo doloroso onde a comida preenche um vazio emocional, mas acaba sobrecarregando ainda mais a sua mente.",
     tccApproach: "Vamos entender quais emoções estão \"alimentando\" esse comportamento. Ensinamos você a identificar os gatilhos da fome emocional e a desenvolver novas formas de lidar com os sentimentos, construindo uma relação de paz e respeito com a comida e com o seu corpo.",
-    icon: <Utensils size={32} />,
+    icon: "utensils",
     colorClass: "text-amber-700",
     bgClass: "bg-amber-50",
     borderColor: "border-amber-200"
@@ -165,7 +163,7 @@ export const scenarios: SymptomScenario[] = [
     disorderName: "Baixa Autoestima",
     description: "É como se houvesse uma voz interna focada apenas nos seus defeitos, ignorando todas as suas conquistas. Você se compara constantemente e sente que os outros são sempre melhores ou mais preparados. Essa visão distorcida de si mesmo(a) impede que você aceite oportunidades e faz com que você aceite menos do que realmente merece.",
     tccApproach: "Atuamos na base dessa autocrítica, ajudando você a enxergar suas qualidades de forma realista. Vamos reconstruir sua autoconfiança através de evidências reais e novos hábitos, para que você aprenda a se valorizar e a ocupar o seu lugar no mundo com segurança.",
-    icon: <UserMinus size={32} />,
+    icon: "user-minus",
     colorClass: "text-gray-700",
     bgClass: "bg-gray-100",
     borderColor: "border-gray-200"
@@ -176,7 +174,7 @@ export const scenarios: SymptomScenario[] = [
     disorderName: "Luto",
     description: "O luto é um processo natural, mas às vezes a dor parece estagnada, impedindo você de seguir em frente. É como se uma parte de você tivesse partido junto, e o mundo ao redor perdesse o sentido. Esse peso constante faz com que o futuro pareça vazio e a saudade se torne uma barreira para a vida.",
     tccApproach: "Ajudamos você a ressignificar a perda e a lidar com a saudade de forma menos paralisante. O foco não é esquecer quem se foi, mas encontrar um lugar seguro para essa memória e aprender a reconstruir sua vida com acolhimento e novos propósitos.",
-    icon: <HeartCrack size={32} />,
+    icon: "heart-crack",
     colorClass: "text-stone-700",
     bgClass: "bg-stone-200",
     borderColor: "border-stone-300"
@@ -187,7 +185,7 @@ export const scenarios: SymptomScenario[] = [
     disorderName: "Estresse Pós-Traumático (TEPT)",
     description: "Memórias dolorosas surgem sem aviso, trazendo de volta o medo e a angústia de situações que você já viveu. É exaustivo sentir que o passado ainda dita as regras do seu presente, deixando você em constante alerta ou querendo evitar lugares e pessoas que tragam essas lembranças.",
     tccApproach: "Utilizamos técnicas para ajudar seu cérebro a processar essas memórias de forma que elas percam a carga emocional negativa. Vamos devolver a você a sensação de segurança, para que o passado seja apenas uma história e não algo que você precise reviver todos os dias.",
-    icon: <AlertTriangle size={32} />,
+    icon: "alert-triangle",
     colorClass: "text-red-800",
     bgClass: "bg-red-50",
     borderColor: "border-red-200"
@@ -198,7 +196,7 @@ export const scenarios: SymptomScenario[] = [
     disorderName: "Insônia",
     description: "A hora de dormir virou um momento de tortura e ansiedade. Enquanto o corpo pede descanso, a mente repassa problemas, planeja o dia seguinte ou se preocupa com o fato de não estar dormindo. Esse ciclo cria uma rotina de cansaço extremo que afeta seu humor, seu foco e sua saúde.",
     tccApproach: "Aplicamos a higiene do sono e técnicas de controle do pensamento. Ensinamos seu cérebro a associar a cama ao descanso e não à preocupação, ajustando seus hábitos para que o sono volte a ser natural, reparador e tranquilo.",
-    icon: <Moon size={32} />,
+    icon: "moon",
     colorClass: "text-blue-900",
     bgClass: "bg-blue-50",
     borderColor: "border-blue-200"
@@ -209,7 +207,7 @@ export const scenarios: SymptomScenario[] = [
     disorderName: "Descontrole da Impulsividade / Irritabilidade",
     description: "Parece que o seu \"pavio\" está cada vez mais curto e, quando você percebe, já reagiu de forma explosiva. Logo depois, vem o arrependimento e a sensação de que você está afastando as pessoas que ama. Essa reatividade é um sinal de que suas emoções estão transbordando e você não está conseguindo filtrá-las.",
     tccApproach: "Trabalhamos o autoconhecimento para identificar os sinais que o corpo dá antes da explosão. Você aprenderá técnicas de pausa e regulação emocional, ganhando tempo para escolher como agir em vez de apenas reagir por impulso.",
-    icon: <Flame size={32} />,
+    icon: "flame",
     colorClass: "text-orange-800",
     bgClass: "bg-orange-100",
     borderColor: "border-orange-200"
@@ -219,8 +217,8 @@ export const scenarios: SymptomScenario[] = [
     triggerPhrase: "Não consigo tomar decisões sozinho e sempre duvido do que escolho",
     disorderName: "Insegurança Crônica",
     description: "Cada pequena escolha se torna um dilema. Você busca a opinião de todos, teme errar e se sente incapaz de confiar no seu próprio julgamento. Essa indecisão trava sua vida e faz com que você se sinta dependente da validação externa para se sentir minimamente seguro.",
-    tccApproach: "Fortalecemos o seu \"músculo\" da autoconfiança. Vamos identificar as crenças que te fazem duvidar de si e praticar tomadas de decisão graduais, para que você reconheça sua própria sabedoria e se sinta dono(a) do seu caminho.",
-    icon: <HelpCircle size={32} />,
+    tccApproach: "Fortalecemos o o seu \"músculo\" da autoconfiança. Vamos identificar as crenças que te fazem duvidar de si e praticar tomadas de decisão graduais, para que você reconheça sua própria sabedoria e se sinta dono(a) do seu caminho.",
+    icon: "help-circle",
     colorClass: "text-cyan-700",
     bgClass: "bg-cyan-50",
     borderColor: "border-cyan-200"
@@ -233,7 +231,7 @@ export const servicesList: ServiceItem[] = [
     id: "ansiedade",
     title: "Ansiedade & TAG",
     description: "Ferramentas práticas para desacelerar a mente e retomar o controle sobre pensamentos intrusivos.",
-    icon: <Brain />,
+    icon: "brain",
     symptoms: "Preocupação constante, dificuldade para relaxar, noites mal dormidas e sensação de aperto no peito.",
     tccRole: "A TCC ajuda a identificar gatilhos e ensina técnicas de regulação emocional e questionamento de pensamentos catastróficos.",
     actionText: "Quero cuidar da minha ansiedade",
@@ -245,7 +243,7 @@ export const servicesList: ServiceItem[] = [
     id: "depressao",
     title: "Depressão",
     description: "Ativação comportamental e reestruturação cognitiva para resgatar a vitalidade e o propósito.",
-    icon: <HeartPulse />,
+    icon: "heart-pulse",
     symptoms: "Desânimo persistente, falta de energia para tarefas simples, isolamento social e perda de prazer.",
     tccRole: "Trabalhamos juntos para quebrar o ciclo de inatividade e ressignificar as crenças negativas sobre si e o futuro.",
     actionText: "Quero voltar a me sentir bem",
@@ -257,7 +255,7 @@ export const servicesList: ServiceItem[] = [
     id: "burnout",
     title: "Burnout",
     description: "Recuperação do esgotamento profissional e construção de limites saudáveis entre trabalho e vida.",
-    icon: <BatteryWarning />,
+    icon: "battery-warning",
     symptoms: "Exaustão extrema, irritabilidade no trabalho, sensação de incompetência e dificuldade de se desligar.",
     tccRole: "Estratégias práticas para estabelecer limites saudáveis e recuperar a energia profissional e pessoal.",
     actionText: "Preciso de ajuda com Burnout",
@@ -317,7 +315,6 @@ export const blogPosts: BlogPost[] = [
   }
 ];
 
-// FAQs
 // FAQs
 export const faqs = [
   { q: "Como saber se eu realmente preciso de terapia?", a: "Não é preciso estar em uma crise extrema para buscar ajuda. A terapia é indicada quando você sente que suas emoções estão impactando seu dia a dia, quando deseja entender padrões repetitivos, lidar com mudanças ou simplesmente busca autoconhecimento. Se algo dói em você — seja uma angústia, um luto ou uma dificuldade de relacionamento — a terapia é um espaço seguro para você." },

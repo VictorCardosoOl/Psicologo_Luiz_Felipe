@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { Menu, X, MessageCircle, BrainCircuit } from 'lucide-react';
-import { navLinks, WHATSAPP_LINK_DEFAULT } from '../data';
+import { navLinks, WHATSAPP_LINK_DEFAULT } from '../src/constants/data';
 import { useScroll } from '../hooks/useScroll';
 
 const Navbar: React.FC = () => {

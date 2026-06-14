@@ -4,7 +4,7 @@ import React, { useState, useLayoutEffect, useRef } from 'react';
 import { ArrowDown, Activity, BrainCircuit, Battery, CloudRain, AlertCircle, ArrowRight, Moon, Clock, HeartHandshake } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { scenarios } from '../data';
+import { scenarios } from '../src/constants/data';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -84,7 +84,6 @@ const CommonDisorders: React.FC = () => {
         {/* Cabeçalho da Seção */}
         <div className="header-trigger mb-12 grid grid-cols-1 md:grid-cols-12 gap-8 items-end">
           <div className="md:col-span-8 reveal-header">
-            <h2 className="text-xs font-bold text-primary-600 uppercase tracking-[0.2em] mb-4">Identificação de Sintomas</h2>
             <h3 className="text-4xl md:text-6xl font-serif font-medium text-stone-900 leading-[1.1]">
               O que sua mente diz?
             </h3>

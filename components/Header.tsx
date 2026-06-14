@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Menu, X, BrainCircuit, Type, ArrowLeft } from 'lucide-react';
 import { NavigationLink } from '../types';
-import { navLinks } from '../data';
+import { navLinks } from '../src/constants/data';
 
 interface HeaderProps {
   onFontSizeChange: () => void;

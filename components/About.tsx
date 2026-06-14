@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useRef } from 'react';
-import aboutImg from '../assets/about.png';
 import Image from 'next/image';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
@@ -59,16 +58,13 @@ const About: React.FC = () => {
     <section ref={containerRef} id="about" className="py-16 md:py-20 lg:py-24 bg-white relative z-10">
       <div className="w-full px-6 lg:px-12">
         {/* Main Card */}
-        <div className="card-trigger bg-stone-50 rounded-[2rem] md:rounded-[3rem] p-8 md:p-12 lg:p-16 flex flex-col gap-12 lg:gap-16 shadow-sm border border-stone-100">
+        <div className="card-trigger bg-white rounded-[2rem] md:rounded-[3rem] py-8 md:py-12 lg:py-16 flex flex-col gap-12 lg:gap-16">
           
           {/* Top Half: Headline & Image */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
             
             {/* Left Content */}
             <div className="lg:col-span-6 flex flex-col justify-start">
-              <p className="reveal-text text-stone-800 text-xs font-bold uppercase tracking-widest mb-6 lg:mb-12 border-b border-stone-200 pb-4 inline-block w-full">
-                LUIZ FELIPE BRAZILIANO — PSICÓLOGO CLÍNICO & TCC
-              </p>
               
               <TextReveal elementType="h2" className="text-4xl md:text-5xl lg:text-6xl font-serif font-medium text-stone-900 leading-[1] tracking-tight mb-8">
                 Construa autonomia para transformar os padrões que limitam sua vida.
@@ -81,9 +77,9 @@ const About: React.FC = () => {
 
             {/* Right Image */}
             <div className="lg:col-span-6 flex justify-center lg:justify-end">
-              <div className="image-reveal w-full max-w-sm aspect-[9/16] rounded-3xl overflow-hidden bg-stone-200 relative">
+              <div className="image-reveal w-full max-w-[390px] md:max-w-[420px] aspect-[4/5] rounded-3xl overflow-hidden bg-stone-200 relative">
                 <Image
-                  src={aboutImg}
+                  src="/images/about.png"
                   alt="Luiz Felipe Braziliano De Oliveira"
                   fill
                   className="img-parallax-inner object-cover object-top"
@@ -94,15 +90,15 @@ const About: React.FC = () => {
           </div>
 
           {/* Divider */}
-          <div className="h-px w-full bg-[#1A1C1A]/20"></div>
+          <div className="h-px w-full bg-stone-200"></div>
 
           {/* Bottom Half: 3 Columns */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-12 lg:gap-16">
             
             {/* Col 1 */}
             <div className="flex flex-col gap-4 reveal-text">
-              <h3 className="text-2xl font-serif font-medium text-[#1A1C1A] border-b border-[#1A1C1A]/20 pb-4">QUEM SOU</h3>
-              <ul className="text-[#2A2E2A] font-light space-y-3 mt-2 list-disc list-inside marker:text-[#1A1C1A]/50">
+              <h3 className="text-2xl font-serif font-medium text-stone-900 border-b border-stone-200 pb-4">QUEM SOU</h3>
+              <ul className="text-stone-700 font-light space-y-3 mt-2 list-disc list-inside marker:text-stone-400">
                 <li>Psicólogo Clínico</li>
                 <li>Atendimento Online (Brasil/Mundo)</li>
                 <li>Atendimento Presencial (SP)</li>
@@ -112,8 +108,8 @@ const About: React.FC = () => {
 
             {/* Col 2 */}
             <div className="flex flex-col gap-4 reveal-text">
-              <h3 className="text-2xl font-serif font-medium text-[#1A1C1A] border-b border-[#1A1C1A]/20 pb-4">FOCO CLÍNICO</h3>
-              <ul className="text-[#2A2E2A] font-light space-y-3 mt-2 list-disc list-inside marker:text-[#1A1C1A]/50">
+              <h3 className="text-2xl font-serif font-medium text-stone-900 border-b border-stone-200 pb-4">FOCO CLÍNICO</h3>
+              <ul className="text-stone-700 font-light space-y-3 mt-2 list-disc list-inside marker:text-stone-400">
                 <li>Transtornos de Ansiedade</li>
                 <li>Quadros Depressivos</li>
                 <li>Procrastinação Severa</li>
@@ -124,8 +120,8 @@ const About: React.FC = () => {
 
             {/* Col 3 */}
             <div className="flex flex-col gap-4 reveal-text">
-              <h3 className="text-2xl font-serif font-medium text-[#1A1C1A] border-b border-[#1A1C1A]/20 pb-4">A ABORDAGEM</h3>
-              <p className="text-[#2A2E2A] font-light mt-2 leading-relaxed">
+              <h3 className="text-2xl font-serif font-medium text-stone-900 border-b border-stone-200 pb-4">A ABORDAGEM</h3>
+              <p className="text-stone-700 font-light mt-2 leading-relaxed">
                 Terapia Cognitivo-Comportamental (TCC). Uma abordagem validada cientificamente, totalmente focada na resolução de problemas do presente e no desenvolvimento prático de habilidades emocionais.
               </p>
             </div>

@@ -1,7 +1,7 @@
 import React, { useState, useLayoutEffect, useRef } from 'react';
 import { ArrowRight, Clock, Tag } from 'lucide-react';
 import { BlogPost } from '../types';
-import { blogPosts } from '../data';
+import { blogPosts } from '../src/constants/data';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 

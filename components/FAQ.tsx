@@ -2,7 +2,7 @@
 
 import React, { useState, useLayoutEffect, useRef } from 'react';
 import { Minus, Plus } from 'lucide-react';
-import { faqs } from '../data';
+import { faqs } from '../src/constants/data';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 

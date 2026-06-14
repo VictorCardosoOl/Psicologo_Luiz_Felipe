@@ -1,5 +1,5 @@
 import React from 'react';
-import { navLinks, WHATSAPP_LINK_AVAILABILITY, INSTAGRAM_LINK } from '../data';
+import { navLinks, WHATSAPP_LINK_AVAILABILITY, INSTAGRAM_LINK } from '../src/constants/data';
 
 const Footer: React.FC = () => {
   const currentYear = new Date().getFullYear();

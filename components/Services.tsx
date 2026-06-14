@@ -7,7 +7,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
 
-import { WHATSAPP_LINK_AVAILABILITY, servicesList } from '../data';
+import { WHATSAPP_LINK_AVAILABILITY, servicesList } from '../src/constants/data';
 
 const Services: React.FC = () => {
     const containerRef = useRef<HTMLElement>(null);
@@ -50,7 +50,6 @@ const Services: React.FC = () => {
                 {/* Header da Seção */}
                 <div className="header-trigger flex flex-col items-center text-center mb-16 gap-4">
                     <div className="reveal-header">
-                        <h2 className="text-xs font-bold uppercase tracking-[0.2em] text-stone-500 mb-3">Áreas de Atuação</h2>
                         <h3 className="text-4xl md:text-5xl font-serif font-medium text-stone-900 leading-[1.1] max-w-2xl">
                             Caminhos para sua transformação
                         </h3>
@@ -63,12 +62,20 @@ const Services: React.FC = () => {
                     {servicesList.map((service, idx) => (
                         <div key={service.id || idx} className="bento-item flex flex-col items-center text-center p-6 md:p-8 hover:bg-stone-50 transition-colors duration-500">
                             
-                            <div className="w-full max-w-xs md:max-w-[16rem] aspect-square mb-6 overflow-hidden bg-stone-300 relative border border-stone-400/20 rounded-2xl">
+                            <div className="w-full max-w-xs md:max-w-[16rem] aspect-square mb-6 overflow-hidden relative rounded-2xl mix-blend-multiply">
                                 {service.imageUrl ? (
                                     <img src={service.imageUrl} alt={service.title} className="w-full h-full object-cover hover:scale-105 transition-transform duration-1000 ease-out" />
                                 ) : (
                                     <div className="w-full h-full flex items-center justify-center text-stone-400">
-                                        <span aria-hidden="true">{service.icon}</span>
+                                        <span aria-hidden="true">
+                                            {service.icon === 'brain' && <Brain size={48} />}
+                                            {service.icon === 'heart-pulse' && <HeartPulse size={48} />}
+                                            {service.icon === 'battery-warning' && <Battery size={48} />}
+                                            {service.icon === 'file-text' && <FileText size={48} />}
+                                            {service.icon === 'monitor' && <Monitor size={48} />}
+                                            {service.icon === 'shield-check' && <ShieldCheck size={48} />}
+                                            {service.icon === 'sparkles' && <Sparkles size={48} />}
+                                        </span>
                                     </div>
                                 )}
                             </div>

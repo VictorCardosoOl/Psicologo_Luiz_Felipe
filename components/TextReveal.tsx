@@ -4,7 +4,6 @@ import React, { useRef } from 'react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import Splitting from 'splitting';
 import 'splitting/dist/splitting.css';
 import 'splitting/dist/splitting-cells.css';
 
@@ -13,14 +12,18 @@ gsap.registerPlugin(ScrollTrigger);
 interface TextRevealProps {
     children: React.ReactNode;
     className?: string;
-    elementType?: keyof JSX.IntrinsicElements;
+    elementType?: React.ElementType;
 }
 
 const TextReveal: React.FC<TextRevealProps> = ({ children, className = "", elementType: Component = "div" }) => {
     const textRef = useRef<HTMLElement>(null);
 
-    useGSAP(() => {
+    useGSAP(async () => {
         if (!textRef.current) return;
+
+        // Dynamic import to avoid "document is not defined" in SSR
+        // @ts-ignore
+        const Splitting = (await import('splitting')).default;
 
         // Limpa possíveis renderizações anteriores para React Strict Mode
         const el = textRef.current;
@@ -43,6 +46,8 @@ const TextReveal: React.FC<TextRevealProps> = ({ children, className = "", eleme
              wrapper.style.verticalAlign = 'top';
              wrapper.style.paddingTop = '0.2em';
              wrapper.style.marginTop = '-0.2em';
+             wrapper.style.paddingBottom = '0.2em';
+             wrapper.style.marginBottom = '-0.2em';
              wrapper.className = 'word-mask-wrapper';
              
              word.parentNode?.insertBefore(wrapper, word);

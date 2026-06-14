@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { WHATSAPP_NUMBER } from '../data';
+import { WHATSAPP_NUMBER } from '../src/constants/data';
 
 const formSchema = z.object({
   nome: z.string().min(2, "O nome deve ter no mínimo 2 caracteres").max(100, "Nome muito longo"),

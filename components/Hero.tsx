@@ -9,8 +9,6 @@ import TextReveal from './TextReveal';
 
 gsap.registerPlugin(ScrollTrigger);
 
-import heroImg from '../assets/hero.png';
-
 const Hero: React.FC = () => {
   const containerRef = useRef<HTMLElement>(null);
   const textRef = useRef<HTMLDivElement>(null);
@@ -100,11 +98,10 @@ const Hero: React.FC = () => {
           
           {/* Subtitle / Top text */}
           <div className="overflow-hidden mb-4 reveal-opacity">
-             <span className="block text-xs md:text-sm font-bold text-stone-500 uppercase tracking-[0.2em] leading-none">Psicologia Clínica</span>
           </div>
 
           {/* Título Principal via TextReveal (Premium Effect) */}
-          <TextReveal elementType="h1" className="font-serif text-[2.5rem] sm:text-4xl md:text-5xl lg:text-6xl font-medium leading-[1.05] text-stone-900 tracking-tight mb-8 max-w-full">
+          <TextReveal elementType="h1" className="font-serif text-[2.5rem] sm:text-4xl md:text-5xl lg:text-6xl font-medium leading-[1.05] text-stone-900 tracking-tight mb-8 pb-4 max-w-full">
             Acolhimento e ciência: um espaço seguro para a sua mente.
           </TextReveal>
 
@@ -129,7 +126,7 @@ const Hero: React.FC = () => {
       <div className="w-full lg:w-[50%] h-[50vh] lg:h-full relative order-1 lg:order-2 bg-stone-200 overflow-hidden">
         <div ref={imageRef} className="w-full h-[120%] relative -top-[10%] hero-image-wrapper origin-center will-change-transform">
           <Image
-            src={heroImg}
+            src="/images/hero.png"
             alt="Psicólogo Luiz Felipe Braziliano De Oliveira"
             fill
             className="object-cover object-top"

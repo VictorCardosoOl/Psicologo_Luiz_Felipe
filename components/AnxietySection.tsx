@@ -1,6 +1,6 @@
 import React from 'react';
 import { MessageCircle } from 'lucide-react';
-import { anxietyTypes } from '../data';
+import { anxietyTypes } from '../src/constants/data';
 
 const AnxietySection: React.FC = () => {
   return (

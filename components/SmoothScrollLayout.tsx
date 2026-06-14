@@ -32,21 +32,20 @@ const SmoothScrollLayout: React.FC<SmoothScrollLayoutProps> = ({ children }) => 
             wheelMultiplier: 1,
             touchMultiplier: 2,
             infinite: false,
-        } as any);
+        });
 
         lenisRef.current = lenis;
 
         // 2. Sync GSAP ScrollTrigger
         lenis.on('scroll', ScrollTrigger.update);
 
-        // 3. GSAP Ticker Loop at 120fps
+        // 3. GSAP Ticker Loop
         gsap.ticker.add((time) => {
             lenis.raf(time * 1000);
         });
         
-        // 4. Force high performance 120hz update
+        // 4. Force high performance update without locking framerate
         gsap.ticker.lagSmoothing(0);
-        gsap.ticker.fps(120);
 
         return () => {
             // Cleanup
