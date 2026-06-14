@@ -7,10 +7,17 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['Inter', 'sans-serif'],
-        serif: ['Playfair Display', 'serif'],
+        sans: ['var(--font-base)'],
+        serif: ['var(--font-editorial)'],
       },
       colors: {
+        background: 'var(--bg-primary)',
+        surface: 'var(--bg-secondary)',
+        surfaceAlt: 'var(--bg-tertiary)',
+        content: 'var(--text-primary)',
+        muted: 'var(--text-secondary)',
+        faded: 'var(--text-muted)',
+        border: 'var(--border-color)',
         // Substituindo Slate por tons Stone/Warm Gray para acolhimento
         stone: {
           50: '#fafaf9',

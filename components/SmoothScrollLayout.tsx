@@ -1,3 +1,5 @@
+"use client";
+
 import React, { useEffect, useRef, useLayoutEffect } from 'react';
 import Lenis from '@studio-freight/lenis';
 import gsap from 'gsap';
@@ -21,10 +23,9 @@ const SmoothScrollLayout: React.FC<SmoothScrollLayoutProps> = ({ children }) => 
             return;
         }
 
-        // 1. Initialize Lenis with "Heavy" Physics settings
+        // 1. Initialize Lenis with Premium Lerp Physics (Venetian Spa feel)
         const lenis = new Lenis({
-            duration: 1.5, // Increased duration for more "weight"
-            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+            lerp: 0.05, // Suavidade extrema e amanteigada
             orientation: 'vertical',
             gestureOrientation: 'vertical',
             smoothWheel: true,
@@ -38,29 +39,25 @@ const SmoothScrollLayout: React.FC<SmoothScrollLayoutProps> = ({ children }) => 
         // 2. Sync GSAP ScrollTrigger
         lenis.on('scroll', ScrollTrigger.update);
 
-        // 3. RAF Loop - Critical for sync
+        // 3. GSAP Ticker Loop at 120fps
         gsap.ticker.add((time) => {
             lenis.raf(time * 1000);
         });
-
-        // 4. Disable lag smoothing to prevent jumpiness on heavy load
+        
+        // 4. Force high performance 120hz update
         gsap.ticker.lagSmoothing(0);
         gsap.ticker.fps(120);
 
         return () => {
             // Cleanup
+            lenis.off('scroll', ScrollTrigger.update);
             gsap.ticker.remove(lenis.raf);
             lenis.destroy();
         };
     }, []);
 
-    return (
-        <div id="smooth-wrapper" className="w-full overflow-hidden">
-            <div id="smooth-content">
-                {children}
-            </div>
-        </div>
-    );
+    // RETORNO DIRETO: A remoção da div "overflow-hidden" previne as quedas de frame e engasgos.
+    return <>{children}</>;
 };
 
 export default SmoothScrollLayout;

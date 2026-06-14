@@ -1,100 +1,135 @@
-import React, { useLayoutEffect, useRef } from 'react';
-import aboutImg from '../assets/about.jpeg';
+"use client";
+
+import React, { useRef } from 'react';
+import aboutImg from '../assets/about.png';
+import Image from 'next/image';
 import gsap from 'gsap';
+import { useGSAP } from '@gsap/react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import TextReveal from './TextReveal';
 
 gsap.registerPlugin(ScrollTrigger);
 
 const About: React.FC = () => {
   const containerRef = useRef<HTMLElement>(null);
 
-  useLayoutEffect(() => {
-    const ctx = gsap.context(() => {
-      // Text Reveal
-      gsap.from(".reveal-text", {
-        y: 30,
-        opacity: 0,
-        duration: 0.8,
-        stagger: 0.1,
-        ease: "expo.out",
-        scrollTrigger: {
-          trigger: ".text-trigger",
-          start: "top 80%", 
-        }
-      });
+  useGSAP(() => {
+    // Text Reveal for minor texts
+    gsap.from(".reveal-text", {
+      y: 30,
+      opacity: 0,
+      duration: 0.8,
+      stagger: 0.1,
+      ease: "expo.out",
+      scrollTrigger: {
+        trigger: ".card-trigger",
+        start: "top 75%", 
+      }
+    });
 
-      // Image Reveal 
-      gsap.from(".image-reveal", {
-        opacity: 0,
-        y: 40,
-        duration: 1.2,
-        ease: "expo.out",
-        scrollTrigger: {
-          trigger: ".image-trigger",
-          start: "top 80%",
-        }
-      });
+    // Image Reveal 
+    gsap.from(".image-reveal", {
+      scale: 0.95,
+      opacity: 0,
+      duration: 1.2,
+      ease: "power2.out",
+      scrollTrigger: {
+        trigger: ".card-trigger",
+        start: "top 75%",
+      }
+    });
 
-      // Parallax inner image
-      gsap.fromTo(".img-parallax-inner", 
-        { yPercent: -5 },
-        {
-          yPercent: 5,
-          ease: "none",
-          scrollTrigger: {
-            trigger: ".image-trigger",
-            start: "top bottom",
-            end: "bottom top",
-            scrub: true,
-          }
+    // Parallax inner image
+    gsap.fromTo(".img-parallax-inner", 
+      { yPercent: -5 },
+      {
+        yPercent: 5,
+        ease: "none",
+        scrollTrigger: {
+          trigger: ".card-trigger",
+          start: "top bottom",
+          end: "bottom top",
+          scrub: true,
         }
-      );
-    }, containerRef);
-    return () => ctx.revert();
-  }, []);
+      }
+    );
+  }, { scope: containerRef });
 
   return (
-    <section ref={containerRef} id="about" className="py-16 md:py-20 lg:py-24 bg-[#F3F2EB]">
-      <div className="max-w-screen-2xl mx-auto px-6 sm:px-8 lg:px-12">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-stretch">
+    <section ref={containerRef} id="about" className="py-16 md:py-20 lg:py-24 bg-white relative z-10">
+      <div className="w-full px-6 lg:px-12">
+        {/* Main Card */}
+        <div className="card-trigger bg-stone-50 rounded-[2rem] md:rounded-[3rem] p-8 md:p-12 lg:p-16 flex flex-col gap-12 lg:gap-16 shadow-sm border border-stone-100">
           
-          {/* Content (Left) */}
-          <div className="text-trigger lg:col-span-7 flex flex-col justify-between">
-            <h2 className="reveal-text text-[2rem] md:text-[3rem] lg:text-[3.5rem] font-sans font-bold text-[#1C1C1A] leading-[1.1] tracking-[-0.02em] mb-12 lg:mb-16 max-w-3xl">
-              A terapia é um espaço prático para construir autonomia e transformar os padrões que limitam a sua vida.
-            </h2>
-
-            <div className="space-y-8 mt-auto">
-              <div className="reveal-text">
-                <p className="font-mono text-stone-500 text-[13px] mb-1 tracking-wide">Nome:</p>
-                <p className="text-xl md:text-2xl font-sans font-bold text-[#1C1C1A] tracking-tight">Luiz Felipe Braziliano De Oliveira</p>
-              </div>
-              <div className="reveal-text">
-                <p className="font-mono text-stone-500 text-[13px] mb-1 tracking-wide">Papel:</p>
-                <p className="text-xl md:text-2xl font-sans font-bold text-[#1C1C1A] tracking-tight">Psicólogo Clínico <span className="font-normal text-stone-500 text-lg tracking-normal">(CRP 06/181948)</span></p>
-              </div>
-              <div className="reveal-text">
-                <p className="font-mono text-stone-500 text-[13px] mb-1 tracking-wide">Foco:</p>
-                <p className="text-xl md:text-2xl font-sans font-bold text-[#1C1C1A] tracking-tight">Ansiedade, Depressão & TCC</p>
-              </div>
-            </div>
-          </div>
-
-          {/* Image (Right) */}
-          <div className="image-trigger lg:col-span-4 lg:col-start-9 flex flex-col pt-8 lg:pt-0">
-            <div className="image-reveal w-full overflow-hidden bg-stone-200" style={{ aspectRatio: '4/5' }}>
-              <img
-                src={aboutImg.src}
-                alt="Luiz Felipe Braziliano De Oliveira"
-                className="img-parallax-inner w-full h-[115%] object-cover grayscale object-top"
-              />
-            </div>
+          {/* Top Half: Headline & Image */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
             
-            <div className="reveal-text mt-6">
-              <p className="font-mono text-[#1C1C1A] text-sm md:text-[14px] leading-relaxed">
-                O consultório é orientado pelo desenvolvimento de autonomia. Isso significa que você trabalha para compreender sua própria mente, desde os primeiros passos até se tornar seu próprio terapeuta.
+            {/* Left Content */}
+            <div className="lg:col-span-6 flex flex-col justify-start">
+              <p className="reveal-text text-stone-800 text-xs font-bold uppercase tracking-widest mb-6 lg:mb-12 border-b border-stone-200 pb-4 inline-block w-full">
+                LUIZ FELIPE BRAZILIANO — PSICÓLOGO CLÍNICO & TCC
+              </p>
+              
+              <TextReveal elementType="h2" className="text-4xl md:text-5xl lg:text-6xl font-serif font-medium text-stone-900 leading-[1] tracking-tight mb-8">
+                Construa autonomia para transformar os padrões que limitam sua vida.
+              </TextReveal>
+              
+              <p className="reveal-text text-stone-600 text-lg lg:text-xl font-light leading-relaxed max-w-lg font-serif italic">
+                O consultório é orientado pelo desenvolvimento prático. Trabalho focado para que você compreenda sua própria mente, desde os primeiros passos até se tornar o seu próprio terapeuta.
               </p>
             </div>
+
+            {/* Right Image */}
+            <div className="lg:col-span-6 flex justify-center lg:justify-end">
+              <div className="image-reveal w-full max-w-sm aspect-[9/16] rounded-3xl overflow-hidden bg-stone-200 relative">
+                <Image
+                  src={aboutImg}
+                  alt="Luiz Felipe Braziliano De Oliveira"
+                  fill
+                  className="img-parallax-inner object-cover object-top"
+                />
+              </div>
+            </div>
+            
+          </div>
+
+          {/* Divider */}
+          <div className="h-px w-full bg-[#1A1C1A]/20"></div>
+
+          {/* Bottom Half: 3 Columns */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-12 lg:gap-16">
+            
+            {/* Col 1 */}
+            <div className="flex flex-col gap-4 reveal-text">
+              <h3 className="text-2xl font-serif font-medium text-[#1A1C1A] border-b border-[#1A1C1A]/20 pb-4">QUEM SOU</h3>
+              <ul className="text-[#2A2E2A] font-light space-y-3 mt-2 list-disc list-inside marker:text-[#1A1C1A]/50">
+                <li>Psicólogo Clínico</li>
+                <li>Atendimento Online (Brasil/Mundo)</li>
+                <li>Atendimento Presencial (SP)</li>
+                <li>Registro: CRP 06/181948</li>
+              </ul>
+            </div>
+
+            {/* Col 2 */}
+            <div className="flex flex-col gap-4 reveal-text">
+              <h3 className="text-2xl font-serif font-medium text-[#1A1C1A] border-b border-[#1A1C1A]/20 pb-4">FOCO CLÍNICO</h3>
+              <ul className="text-[#2A2E2A] font-light space-y-3 mt-2 list-disc list-inside marker:text-[#1A1C1A]/50">
+                <li>Transtornos de Ansiedade</li>
+                <li>Quadros Depressivos</li>
+                <li>Procrastinação Severa</li>
+                <li>Dependência Emocional</li>
+                <li>Burnout e Estresse crônico</li>
+              </ul>
+            </div>
+
+            {/* Col 3 */}
+            <div className="flex flex-col gap-4 reveal-text">
+              <h3 className="text-2xl font-serif font-medium text-[#1A1C1A] border-b border-[#1A1C1A]/20 pb-4">A ABORDAGEM</h3>
+              <p className="text-[#2A2E2A] font-light mt-2 leading-relaxed">
+                Terapia Cognitivo-Comportamental (TCC). Uma abordagem validada cientificamente, totalmente focada na resolução de problemas do presente e no desenvolvimento prático de habilidades emocionais.
+              </p>
+            </div>
+
           </div>
 
         </div>

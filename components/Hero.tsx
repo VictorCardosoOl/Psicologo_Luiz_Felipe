@@ -1,8 +1,11 @@
-import React, { useLayoutEffect, useRef } from 'react';
-import { ArrowRight } from 'lucide-react';
+"use client";
+
+import React, { useRef } from 'react';
 import gsap from 'gsap';
+import { useGSAP } from '@gsap/react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import Magnetic from './Magnetic';
+import Image from 'next/image';
+import TextReveal from './TextReveal';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -13,96 +16,73 @@ const Hero: React.FC = () => {
   const textRef = useRef<HTMLDivElement>(null);
   const imageRef = useRef<HTMLDivElement>(null);
 
-  useLayoutEffect(() => {
-    const ctx = gsap.context(() => {
-      // --- 1. SETUPS INICIAIS ---
-      gsap.set(".reveal-text", { y: "110%", rotate: 2 }); // Added slight rotation for organic feel
-      gsap.set(".reveal-opacity", { opacity: 0, y: 60 }); // Deeper y for heavier feel
-      gsap.set(".line-grow", { scaleX: 0, transformOrigin: "left" });
+  useGSAP(() => {
+    // --- 1. SETUPS INICIAIS ---
+    gsap.set(".reveal-opacity", { opacity: 0, y: 60 }); 
+    
+    // Hero Image Setup (Masked)
+    gsap.set(".hero-image-wrapper", {
+      clipPath: "inset(100% 0% 0% 0%)",
+      scale: 1.3,
+      filter: "blur(15px)",
+      transformOrigin: "center center"
+    });
 
-      // Hero Image Setup (Masked)
-      gsap.set(".hero-image-wrapper", {
-        clipPath: "inset(100% 0% 0% 0%)",
-        scale: 1.3,
-        filter: "blur(15px)",
-        transformOrigin: "center center"
-      });
+    // --- 2. ENTRADA (Abertura Coreografada) ---
+    const tl = gsap.timeline({ defaults: { ease: "expo.out" }, delay: 0.2 });
 
-      // --- 2. ENTRADA (Abertura Coreografada) ---
-      const tl = gsap.timeline({ defaults: { ease: "expo.out" } });
+    // Descrição e Botões (Magnetic Elements)
+    tl.to(".reveal-opacity", {
+      opacity: 1,
+      y: 0,
+      duration: 1.5,
+      stagger: 0.08,
+      ease: "expo.out"
+    })
 
-      // Lei da Inércia & Ritmo
-      tl.to(".line-grow", { scaleX: 1, duration: 1.4, ease: "expo.inOut" })
-        .from(".tagline-text", { opacity: 0, x: -30, duration: 1.2, ease: "power2.out" }, "<0.1")
+    // Imagem (Cinematic Mask Reveal)
+    .to(".hero-image-wrapper", {
+      clipPath: "inset(0% 0% 0% 0%)",
+      scale: 1,
+      filter: "blur(0px)",
+      duration: 2.4, 
+      ease: "power4.inOut" 
+    }, "-=1.2");
 
-        // Título Principal (Words/Lines Flow)
-        .to(".reveal-text", {
-          y: "0%",
-          rotate: 0,
-          duration: 1.5,
-          stagger: 0.12,
-          ease: "expo.out" // Heavy inertia
-        }, "-=1.0")
+    // --- 3. MICRO-MOTION (Breathing) ---
+    gsap.to(".hero-image-wrapper img", {
+      scale: 1.05,
+      duration: 8,
+      ease: "sine.inOut",
+      yoyo: true,
+      repeat: -1,
+      delay: 2
+    });
 
-        // Descrição e Botões (Magnetic Elements)
-        .to(".reveal-opacity", {
-          opacity: 1,
-          y: 0,
-          duration: 1.5,
-          stagger: 0.08,
-          ease: "expo.out"
-        }, "-=1.4")
+    // --- 4. PARALLAX ---
+    gsap.to(textRef.current, {
+      yPercent: -15,
+      ease: "none",
+      scrollTrigger: {
+        trigger: containerRef.current,
+        start: "top top",
+        end: "bottom top",
+        scrub: true
+      }
+    });
 
-        // Imagem (Cinematic Mask Reveal)
-        .to(".hero-image-wrapper", {
-          clipPath: "inset(0% 0% 0% 0%)",
-          scale: 1,
-          filter: "blur(0px)",
-          duration: 2.4, // Slower, more majestic
-          ease: "power4.inOut" // Dramatic ease
-        }, "-=2.0");
+    gsap.to(imageRef.current, {
+      yPercent: 20, 
+      ease: "none",
+      scrollTrigger: {
+        trigger: containerRef.current,
+        start: "top top",
+        end: "bottom top",
+        scrub: true
+      }
+    });
 
-      // --- 3. MICRO-MOTION (Breathing) ---
-      // Continuous subtle movement after reveal
-      gsap.to(".hero-image-wrapper img", {
-        scale: 1.05,
-        duration: 8,
-        ease: "sine.inOut",
-        yoyo: true,
-        repeat: -1,
-        delay: 2
-      });
-
-      // --- 4. PARALLAX (Scroll Interaction - Laws of Depth) ---
-
-      // Text moves slightly slower/faster to create depth plane
-      gsap.to(textRef.current, {
-        yPercent: -15,
-        ease: "none",
-        scrollTrigger: {
-          trigger: containerRef.current,
-          start: "top top",
-          end: "bottom top",
-          scrub: true
-        }
-      });
-
-      // Background Image Depth (Moves slower than scroll = yPercent > 0)
-      gsap.to(imageRef.current, {
-        yPercent: 20, // Lei da Profundidade
-        ease: "none",
-        scrollTrigger: {
-          trigger: containerRef.current,
-          start: "top top",
-          end: "bottom top",
-          scrub: true
-        }
-      });
-
-    }, containerRef);
-
-    return () => ctx.revert();
-  }, []);
+  }, { scope: containerRef });
 
   return (
     <section ref={containerRef} id="home" className="relative w-full min-h-[100dvh] lg:h-[100dvh] flex flex-col lg:flex-row bg-white overflow-hidden">
@@ -119,22 +99,14 @@ const Hero: React.FC = () => {
         <div ref={textRef} className="flex flex-col items-start w-full mt-4 lg:mt-8">
           
           {/* Subtitle / Top text */}
-          <div className="overflow-hidden mb-4">
+          <div className="overflow-hidden mb-4 reveal-opacity">
              <span className="block text-xs md:text-sm font-bold text-stone-500 uppercase tracking-[0.2em] leading-none">Psicologia Clínica</span>
           </div>
 
-          {/* Título Principal */}
-          <h1 className="font-serif text-[2.5rem] sm:text-4xl md:text-5xl lg:text-6xl font-medium leading-[1.05] text-stone-900 tracking-tight mb-8 max-w-full">
-            <span className="block overflow-hidden pb-1">
-              <span className="reveal-text block origin-bottom-left">Acolhimento e ciência:</span>
-            </span>
-            <span className="block overflow-hidden pb-1">
-              <span className="reveal-text block origin-bottom-left">um espaço seguro</span>
-            </span>
-            <span className="block overflow-hidden pb-3 -mb-3">
-              <span className="reveal-text block italic text-stone-700 origin-bottom-left">para a sua mente.</span>
-            </span>
-          </h1>
+          {/* Título Principal via TextReveal (Premium Effect) */}
+          <TextReveal elementType="h1" className="font-serif text-[2.5rem] sm:text-4xl md:text-5xl lg:text-6xl font-medium leading-[1.05] text-stone-900 tracking-tight mb-8 max-w-full">
+            Acolhimento e ciência: um espaço seguro para a sua mente.
+          </TextReveal>
 
           <div className="reveal-opacity mt-2">
               <a 
@@ -156,10 +128,12 @@ const Hero: React.FC = () => {
       {/* LADO DIREITO: Imagem */}
       <div className="w-full lg:w-[50%] h-[50vh] lg:h-full relative order-1 lg:order-2 bg-stone-200 overflow-hidden">
         <div ref={imageRef} className="w-full h-[120%] relative -top-[10%] hero-image-wrapper origin-center will-change-transform">
-          <img
-            src={heroImg.src}
+          <Image
+            src={heroImg}
             alt="Psicólogo Luiz Felipe Braziliano De Oliveira"
-            className="w-full h-full object-cover object-top"
+            fill
+            className="object-cover object-top"
+            priority
           />
           <div className="absolute inset-0 bg-stone-900/5 mix-blend-multiply"></div>
         </div>

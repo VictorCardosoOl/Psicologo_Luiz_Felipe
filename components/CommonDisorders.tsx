@@ -1,3 +1,5 @@
+"use client";
+
 import React, { useState, useLayoutEffect, useRef } from 'react';
 import { ArrowDown, Activity, BrainCircuit, Battery, CloudRain, AlertCircle, ArrowRight, Moon, Clock, HeartHandshake } from 'lucide-react';
 import gsap from 'gsap';
@@ -76,8 +78,8 @@ const CommonDisorders: React.FC = () => {
   const visibleScenarios = scenarios.slice(0, visibleCount);
 
   return (
-    <section ref={containerRef} id="sinais" className="py-16 md:py-20 bg-stone-50">
-      <div className="max-w-screen-2xl mx-auto px-6 sm:px-8 lg:px-12">
+    <section ref={containerRef} id="sinais" className="py-16 md:py-20 bg-white">
+      <div className="w-full px-6 lg:px-12">
 
         {/* Cabeçalho da Seção */}
         <div className="header-trigger mb-12 grid grid-cols-1 md:grid-cols-12 gap-8 items-end">

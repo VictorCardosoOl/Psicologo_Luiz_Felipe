@@ -1,37 +1,40 @@
-import { useState, useEffect, useRef, useCallback } from 'react';
+import { useState, useEffect, useRef } from 'react';
 
 export function useScroll() {
   const [scrolled, setScrolled] = useState(false);
   const [isVisible, setIsVisible] = useState(true);
   const lastScrollY = useRef(0);
-
-  const handleScroll = useCallback(() => {
-    if (typeof window === 'undefined') return;
-    const currentScrollY = window.scrollY;
-
-    if (currentScrollY < 500) {
-      if (isVisible) setIsVisible(false);
-    } else {
-      if (currentScrollY > lastScrollY.current) {
-        if (isVisible) setIsVisible(false);
-      } else {
-        if (!isVisible) setIsVisible(true);
-      }
-    }
-
-    if (currentScrollY > 10 && !scrolled) {
-      setScrolled(true);
-    } else if (currentScrollY <= 10 && scrolled) {
-      setScrolled(false);
-    }
-
-    lastScrollY.current = currentScrollY;
-  }, [isVisible, scrolled]);
+  const ticking = useRef(false);
 
   useEffect(() => {
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, [handleScroll]);
+    const updateScroll = () => {
+      const currentScrollY = window.scrollY;
+
+      setIsVisible((prev) => {
+        if (currentScrollY < 500) return false;
+        if (currentScrollY > lastScrollY.current) return false;
+        return true;
+      });
+
+      setScrolled(currentScrollY > 10);
+
+      lastScrollY.current = currentScrollY;
+      ticking.current = false;
+    };
+
+    const onScroll = () => {
+      if (!ticking.current) {
+        window.requestAnimationFrame(updateScroll);
+        ticking.current = true;
+      }
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    // Run once on mount to set initial state
+    updateScroll();
+
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   return { scrolled, isVisible };
 }

@@ -11,7 +11,8 @@ const Magnetic: React.FC<MagneticProps> = ({ children, strength = 0.5, active = 
     const magneticRef = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
-        if (!active || !magneticRef.current) return;
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (prefersReducedMotion || !active || !magneticRef.current) return;
 
         const element = magneticRef.current;
         

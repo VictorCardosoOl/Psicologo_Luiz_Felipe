@@ -1,3 +1,5 @@
+"use client";
+
 import React, { useLayoutEffect, useRef } from 'react';
 import { Search, HelpCircle, RefreshCw, Brain, Sparkles } from 'lucide-react';
 import gsap from 'gsap';
@@ -56,12 +58,12 @@ const Methodology: React.FC = () => {
   }, []);
 
   return (
-    <section ref={containerRef} id="methodology" className="py-16 md:py-24 bg-stone-50 relative overflow-hidden">
+    <section ref={containerRef} id="methodology" className="py-16 md:py-24 bg-white relative overflow-hidden">
 
       {/* Elemento Decorativo de Fundo */}
       <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-stone-300 to-transparent opacity-50"></div>
 
-      <div className="max-w-screen-2xl mx-auto px-6 sm:px-8 lg:px-12 relative">
+      <div className="w-full px-6 lg:px-12 relative">
 
         {/* Intro Section: Psychotherapy & Mental Health */}
         <div className="intro-trigger grid grid-cols-1 lg:grid-cols-2 gap-20 lg:gap-32 mb-20 items-start">

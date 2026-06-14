@@ -1,3 +1,5 @@
+"use client";
+
 import React, { useState } from 'react';
 import { Menu, X, MessageCircle, BrainCircuit } from 'lucide-react';
 import { navLinks, WHATSAPP_LINK_DEFAULT } from '../data';

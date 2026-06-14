@@ -1,3 +1,5 @@
+"use client";
+
 import React, { useLayoutEffect, useRef } from 'react';
 import { ArrowRight, Brain, HeartPulse, Battery, FileText, Monitor, ShieldCheck, Sparkles } from 'lucide-react';
 import gsap from 'gsap';
@@ -43,7 +45,7 @@ const Services: React.FC = () => {
 
     return (
         <section ref={containerRef} id="services" className="pt-16 pb-16 bg-white text-stone-900 relative z-0">
-            <div className="max-w-screen-2xl mx-auto px-6 sm:px-8 lg:px-12">
+            <div className="w-full px-6 lg:px-12">
 
                 {/* Header da Seção */}
                 <div className="header-trigger flex flex-col items-center text-center mb-16 gap-4">

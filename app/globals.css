@@ -3,6 +3,22 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    /* Design System Core Variables */
+    --bg-primary: #ffffff;
+    --bg-secondary: #f5f5f4; /* Equivalent to stone-100 */
+    --bg-tertiary: #e7e5e4; /* Equivalent to stone-200 */
+    
+    --text-primary: #1c1917; /* Equivalent to stone-900 */
+    --text-secondary: #57534e; /* Equivalent to stone-600 */
+    --text-muted: #a8a29e; /* Equivalent to stone-400 */
+    
+    --border-color: #d6d3d1; /* Equivalent to stone-300 */
+    
+    --font-editorial: 'Playfair Display', serif;
+    --font-base: 'Playfair Display', serif;
+  }
+
   html {
     scroll-behavior: initial; /* Lenis controls scroll */
     scroll-padding-top: 120px;
@@ -24,7 +40,9 @@
   }
   
   body {
-    @apply bg-stone-50 text-stone-900 overflow-x-hidden;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    /* Removido overflow-x-hidden para melhor suporte ao Lenis */
   }
 
   /* Typography Refinements */

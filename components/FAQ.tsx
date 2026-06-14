@@ -1,3 +1,5 @@
+"use client";
+
 import React, { useState, useLayoutEffect, useRef } from 'react';
 import { Minus, Plus } from 'lucide-react';
 import { faqs } from '../data';
@@ -30,7 +32,7 @@ const FAQ: React.FC = () => {
 
   return (
     <section ref={containerRef} className="pt-0 md:pt-0 pb-16 md:pb-24 bg-white relative z-10">
-      <div className="max-w-screen-2xl mx-auto px-6 sm:px-8 lg:px-12">
+      <div className="w-full px-6 lg:px-12">
         
         <div className="mb-8">
           <h2 className="text-4xl md:text-5xl font-serif font-medium text-stone-900 tracking-tight">
