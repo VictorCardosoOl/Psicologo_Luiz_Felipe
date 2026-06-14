@@ -42,7 +42,7 @@ const Methodology: React.FC = () => {
   }, []);
 
   return (
-    <section ref={containerRef} id="methodology" className="py-16 md:py-24 bg-white relative overflow-hidden">
+    <section ref={containerRef} id="methodology" className="pt-16 md:pt-24 pb-8 md:pb-12 bg-white relative overflow-hidden">
       
       {/* Elemento Decorativo de Fundo */}
       <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-stone-300 to-transparent opacity-50"></div>

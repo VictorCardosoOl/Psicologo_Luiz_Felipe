@@ -18,12 +18,12 @@ const Hero: React.FC = () => {
     // --- 1. SETUPS INICIAIS ---
     gsap.set(".reveal-opacity", { opacity: 0, y: 60 }); 
     
-    // Hero Image Setup (Masked)
+    // Hero Image Setup
     gsap.set(".hero-image-wrapper", {
-      clipPath: "inset(100% 0% 0% 0%)",
-      scale: 1.3,
-      filter: "blur(15px)",
-      transformOrigin: "center center"
+      clipPath: "inset(0% 0% 0% 0%)",
+      scale: 1,
+      transformOrigin: "center center",
+      willChange: "transform"
     });
 
     // --- 2. ENTRADA (Abertura Coreografada) ---
@@ -36,16 +36,7 @@ const Hero: React.FC = () => {
       duration: 1.5,
       stagger: 0.08,
       ease: "expo.out"
-    })
-
-    // Imagem (Cinematic Mask Reveal)
-    .to(".hero-image-wrapper", {
-      clipPath: "inset(0% 0% 0% 0%)",
-      scale: 1,
-      filter: "blur(0px)",
-      duration: 2.4, 
-      ease: "power4.inOut" 
-    }, "-=1.2");
+    });
 
     // --- 3. MICRO-MOTION (Breathing) ---
     gsap.to(".hero-image-wrapper img", {
@@ -100,8 +91,15 @@ const Hero: React.FC = () => {
           <div className="overflow-hidden mb-4 reveal-opacity">
           </div>
 
-          {/* Título Principal via TextReveal (Premium Effect) */}
-          <TextReveal elementType="h1" className="font-serif text-[2.5rem] sm:text-4xl md:text-5xl lg:text-6xl font-medium leading-[1.05] text-stone-900 tracking-tight mb-8 pb-4 max-w-full">
+          {/* Nome em Destaque */}
+          <div className="reveal-opacity mb-4 lg:mb-6">
+            <h1 className="font-serif text-6xl sm:text-7xl md:text-8xl lg:text-[7rem] xl:text-[8.5rem] font-medium text-stone-900 tracking-tighter leading-[0.9]">
+              Luiz Felipe
+            </h1>
+          </div>
+
+          {/* Subtítulo Principal via TextReveal (Premium Effect) */}
+          <TextReveal elementType="h2" className="font-serif text-2xl sm:text-3xl md:text-4xl lg:text-[2.5rem] font-medium leading-[1.1] text-stone-700 tracking-tight mb-8 pb-4 max-w-full">
             Acolhimento e ciência: um espaço seguro para a sua mente.
           </TextReveal>
 

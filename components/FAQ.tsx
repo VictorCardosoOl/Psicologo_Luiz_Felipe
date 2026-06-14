@@ -31,7 +31,7 @@ const FAQ: React.FC = () => {
   }, []);
 
   return (
-    <section ref={containerRef} className="pt-0 md:pt-0 pb-16 md:pb-24 bg-white relative z-10">
+    <section ref={containerRef} className="pt-0 md:pt-0 pb-0 bg-white relative z-10">
       <div className="w-full px-6 lg:px-12">
         
         <div className="mb-8">

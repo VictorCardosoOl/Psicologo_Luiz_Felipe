@@ -55,7 +55,7 @@ const About: React.FC = () => {
   }, { scope: containerRef });
 
   return (
-    <section ref={containerRef} id="about" className="py-16 md:py-20 lg:py-24 bg-white relative z-10">
+    <section ref={containerRef} id="about" className="pt-8 md:pt-12 pb-8 md:pb-16 bg-white relative z-10">
       <div className="w-full px-6 lg:px-12">
         {/* Main Card */}
         <div className="card-trigger bg-white rounded-[2rem] md:rounded-[3rem] py-8 md:py-12 lg:py-16 flex flex-col gap-12 lg:gap-16">

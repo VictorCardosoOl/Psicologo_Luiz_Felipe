@@ -5,7 +5,7 @@ const Footer: React.FC = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="relative bg-white text-stone-900 overflow-hidden font-sans border-t border-stone-100">
+    <footer className="relative bg-white text-stone-900 overflow-hidden font-sans">
       
       {/* 1. NOISE TEXTURE OVERLAY */}
       <div className="absolute inset-0 z-0 opacity-[0.03] pointer-events-none mix-blend-multiply"

@@ -16,7 +16,8 @@ export function useScroll() {
         return true;
       });
 
-      setScrolled(currentScrollY > 10);
+      const isCurrentlyScrolled = currentScrollY > 10;
+      setScrolled((prev) => prev !== isCurrentlyScrolled ? isCurrentlyScrolled : prev);
 
       lastScrollY.current = currentScrollY;
       ticking.current = false;
