@@ -17,7 +17,9 @@ const TextReveal: React.FC<TextRevealProps> = ({ children, className = "", eleme
     const textRef = useRef<HTMLElement>(null);
 
     // Fazemos o split de forma nativa e rápida no React
-    const words = children.split(" ");
+    // Prevenindo erro letal caso children venha como array pelo compilador React
+    const textContent = Array.isArray(children) ? children.join('') : typeof children === 'string' ? children : String(children);
+    const words = textContent.split(" ");
 
     useGSAP(() => {
         if (!textRef.current) return;

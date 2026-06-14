@@ -40,9 +40,10 @@ const SmoothScrollLayout: React.FC<SmoothScrollLayoutProps> = ({ children }) => 
         lenis.on('scroll', ScrollTrigger.update);
 
         // 3. GSAP Ticker Loop (Prioridade máxima)
-        gsap.ticker.add((time) => {
+        const update = (time: number) => {
             lenis.raf(time * 1000);
-        }, false, true);
+        };
+        gsap.ticker.add(update);
         
         // 4. Force high performance update without locking framerate
         gsap.ticker.lagSmoothing(0);
@@ -50,7 +51,7 @@ const SmoothScrollLayout: React.FC<SmoothScrollLayoutProps> = ({ children }) => 
         return () => {
             // Cleanup
             lenis.off('scroll', ScrollTrigger.update);
-            gsap.ticker.remove(lenis.raf);
+            gsap.ticker.remove(update);
             lenis.destroy();
         };
     }, []);
