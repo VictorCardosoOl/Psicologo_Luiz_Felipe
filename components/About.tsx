@@ -1,5 +1,4 @@
-import React, { useState, useLayoutEffect, useRef } from 'react';
-import { ChevronDown, ChevronUp, Award, BookOpen, GraduationCap } from 'lucide-react';
+import React, { useLayoutEffect, useRef } from 'react';
 import aboutImg from '../assets/about.jpeg';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -8,57 +7,39 @@ gsap.registerPlugin(ScrollTrigger);
 
 const About: React.FC = () => {
   const containerRef = useRef<HTMLElement>(null);
-  const [isExpanded, setIsExpanded] = useState(false);
 
   useLayoutEffect(() => {
     const ctx = gsap.context(() => {
-
       // Text Reveal
       gsap.from(".reveal-text", {
         y: 30,
         opacity: 0,
         duration: 0.8,
-        stagger: 0.05,
+        stagger: 0.1,
         ease: "expo.out",
         scrollTrigger: {
           trigger: ".text-trigger",
-          start: "top bottom", // Immediate
+          start: "top 80%", 
         }
       });
 
-      // Credentials Reveal
-      gsap.from(".credential-item", {
-        scale: 0.9,
+      // Image Reveal 
+      gsap.from(".image-reveal", {
         opacity: 0,
-        duration: 0.6,
-        stagger: 0.1,
-        ease: "back.out(1.5)",
+        y: 40,
+        duration: 1.2,
+        ease: "expo.out",
         scrollTrigger: {
-          trigger: ".credentials-trigger",
-          start: "top bottom", // Immediate
+          trigger: ".image-trigger",
+          start: "top 80%",
         }
       });
 
-      // Image Reveal (Opacity & Scale)
-      gsap.fromTo(".image-parallax",
-        { opacity: 0, scale: 0.95 },
+      // Parallax inner image
+      gsap.fromTo(".img-parallax-inner", 
+        { yPercent: -5 },
         {
-          opacity: 1,
-          scale: 1,
-          duration: 1,
-          ease: "expo.out",
-          scrollTrigger: {
-            trigger: ".image-trigger",
-            start: "top bottom", // Immediate
-          }
-        }
-      );
-
-      // Image Parallax (Movement only)
-      gsap.fromTo(".image-parallax",
-        { yPercent: 5 },
-        {
-          yPercent: -5,
+          yPercent: 5,
           ease: "none",
           scrollTrigger: {
             trigger: ".image-trigger",
@@ -68,86 +49,52 @@ const About: React.FC = () => {
           }
         }
       );
-
     }, containerRef);
     return () => ctx.revert();
   }, []);
 
   return (
-    <section ref={containerRef} id="about" className="pt-16 md:pt-20 pb-2 bg-white">
+    <section ref={containerRef} id="about" className="py-20 md:py-32 bg-[#F3F2EB]">
       <div className="max-w-screen-2xl mx-auto px-6 sm:px-8 lg:px-12">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
-
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-24 items-stretch">
+          
           {/* Content (Left) */}
-          <div className="text-trigger lg:col-span-7 space-y-10">
-            <div>
-              <h2 className="reveal-text text-xs font-bold text-primary-600 uppercase tracking-[0.2em] mb-4">O Profissional</h2>
-              <h3 className="reveal-text text-4xl md:text-5xl font-serif font-medium text-stone-900 mb-2">
-                Luiz Felipe Braziliano De Oliveira
-              </h3>
-              <p className="reveal-text text-stone-400 font-serif italic text-xl">Psicólogo Clínico - CRP 06/181948</p>
-            </div>
+          <div className="text-trigger lg:col-span-7 flex flex-col justify-between">
+            <h2 className="reveal-text text-[2.5rem] md:text-[4rem] lg:text-[4.5rem] font-sans font-bold text-[#1C1C1A] leading-[1.05] tracking-[-0.03em] mb-16 lg:mb-32 max-w-4xl">
+              A terapia é um espaço prático para construir autonomia e transformar os padrões que limitam a sua vida.
+            </h2>
 
-            <div className="text-lg text-stone-600 leading-relaxed font-light space-y-6">
-              <p className="reveal-text">
-                A terapia é muito mais do que apenas desabafo; é um espaço de <span className="text-stone-900 font-medium">construção e transformação</span>.
-                Sou formado em Psicologia pela Uninove (2021) e pós-graduando em Terapia Cognitivo-Comportamental (TCC) pelo CETCC, uma das principais referências na área.
-              </p>
-              <p className="reveal-text">
-                Minha atuação é voltada para adolescentes, adultos e idosos, com foco em ansiedade, depressão, regulação emocional e transtornos alimentares.
-              </p>
-
-              {isExpanded && (
-                <div className="overflow-hidden space-y-6 animate-fade-in-down">
-                  <p>
-                    Minha missão é desmistificar a psicologia e oferecer ferramentas práticas para que cada paciente possa se tornar, eventualmente, seu próprio terapeuta. Acredito na autonomia e no poder de transformação através do autoconhecimento guiado por evidências.
-                  </p>
-                  <p>
-                    Valorizo atividades que me ajudam a manter equilíbrio emocional, físico e mental, como atividades físicas, leituras, filmes e documentários que ampliam minha visão de mundo, o que também enriquece e embasa minha prática clínica.
-                  </p>
-                </div>
-              )}
-            </div>
-
-            <button
-              onClick={() => setIsExpanded(!isExpanded)}
-              className="group flex items-center gap-2 text-stone-900 text-sm font-bold uppercase tracking-wider hover:text-primary-600 transition-colors pt-4"
-            >
-              {isExpanded ? 'Ler menos' : 'Conhecer minha história completa'}
-              {isExpanded ?
-                <ChevronUp size={16} className="group-hover:-translate-y-1 transition-transform" /> :
-                <ChevronDown size={16} className="group-hover:translate-y-1 transition-transform" />
-              }
-            </button>
-
-            {/* Credentials - Minimalist */}
-            <div className="credentials-trigger grid grid-cols-1 sm:grid-cols-3 gap-6 pt-10 border-t border-stone-100">
-              <div className="credential-item p-6 bg-stone-50 rounded-2xl hover:bg-stone-100 transition-colors">
-                <Award className="text-stone-400 mb-4" size={24} strokeWidth={1.5} />
-                <div className="font-serif font-bold text-stone-900 text-lg">CRP 06/181948</div>
-                <div className="text-xs text-stone-500 uppercase tracking-wider mt-1">Psicólogo Clínico</div>
+            <div className="space-y-8 mt-auto">
+              <div className="reveal-text">
+                <p className="font-mono text-stone-500 text-[13px] mb-1 tracking-wide">Nome:</p>
+                <p className="text-2xl md:text-3xl font-sans font-bold text-[#1C1C1A] tracking-tight">Luiz Felipe Braziliano De Oliveira</p>
               </div>
-              <div className="credential-item p-6 bg-stone-50 rounded-2xl hover:bg-stone-100 transition-colors">
-                <GraduationCap className="text-stone-400 mb-4" size={24} strokeWidth={1.5} />
-                <div className="font-serif font-bold text-stone-900 text-lg">Especialista</div>
-                <div className="text-xs text-stone-500 uppercase tracking-wider mt-1">Pós em TCC pelo CETCC</div>
+              <div className="reveal-text">
+                <p className="font-mono text-stone-500 text-[13px] mb-1 tracking-wide">Papel:</p>
+                <p className="text-2xl md:text-3xl font-sans font-bold text-[#1C1C1A] tracking-tight">Psicólogo Clínico <span className="font-normal text-stone-500 text-xl tracking-normal">(CRP 06/181948)</span></p>
               </div>
-              <div className="credential-item p-6 bg-stone-50 rounded-2xl hover:bg-stone-100 transition-colors">
-                <BookOpen className="text-stone-400 mb-4" size={24} strokeWidth={1.5} />
-                <div className="font-serif font-bold text-stone-900 text-lg">Uninove</div>
-                <div className="text-xs text-stone-500 uppercase tracking-wider mt-1">Bacharelado 2021</div>
+              <div className="reveal-text">
+                <p className="font-mono text-stone-500 text-[13px] mb-1 tracking-wide">Foco:</p>
+                <p className="text-2xl md:text-3xl font-sans font-bold text-[#1C1C1A] tracking-tight">Ansiedade, Depressão & TCC</p>
               </div>
             </div>
           </div>
 
           {/* Image (Right) */}
-          <div className="image-trigger lg:col-span-5 relative flex justify-center">
-            <div className="absolute inset-0 bg-stone-100 rounded-[2rem] transform translate-x-4 translate-y-4 -z-10 max-w-md mx-auto h-full"></div>
-            <img
-              src={aboutImg.src}
-              alt="Luiz Felipe Braziliano De Oliveira no escritório"
-              className="image-parallax relative rounded-[2rem] shadow-xl w-full max-w-md h-auto object-cover" // Removed grayscale, added max-w-md
-            />
+          <div className="image-trigger lg:col-span-5 flex flex-col pt-8 lg:pt-0">
+            <div className="image-reveal w-full overflow-hidden bg-stone-200" style={{ aspectRatio: '4/5' }}>
+              <img
+                src={aboutImg.src}
+                alt="Luiz Felipe Braziliano De Oliveira"
+                className="img-parallax-inner w-full h-[115%] object-cover grayscale object-top"
+              />
+            </div>
+            
+            <div className="reveal-text mt-6 lg:mt-8">
+              <p className="font-mono text-[#1C1C1A] text-sm md:text-[15px] leading-relaxed max-w-md">
+                O consultório é orientado pelo desenvolvimento de autonomia. Isso significa que você trabalha para compreender sua própria mente, desde os primeiros passos até se tornar seu próprio terapeuta.
+              </p>
+            </div>
           </div>
 
         </div>
