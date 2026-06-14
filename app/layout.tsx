@@ -32,7 +32,7 @@ export default function RootLayout({
       <head>
         <link rel="shortcut icon" href="/favicon.ico" />
       </head>
-      <body className="bg-white text-stone-900 font-sans antialiased selection:bg-primary-200/30 selection:text-primary-900 overflow-x-hidden">
+      <body className="bg-white text-stone-900 font-sans antialiased selection:bg-primary-200/30 selection:text-primary-900 overflow-x-clip">
         {children}
       </body>
     </html>

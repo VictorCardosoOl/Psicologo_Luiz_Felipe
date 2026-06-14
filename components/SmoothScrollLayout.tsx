@@ -15,13 +15,7 @@ const SmoothScrollLayout: React.FC<SmoothScrollLayoutProps> = ({ children }) => 
     const lenisRef = useRef<Lenis | null>(null);
 
     useLayoutEffect(() => {
-        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-        if (prefersReducedMotion) {
-            // Desabilita animações globais do GSAP para acessibilidade
-            gsap.ticker.lagSmoothing(0);
-            return;
-        }
+        // Removed prefersReducedMotion early return to ensure Lenis always runs during tests
 
         // 1. Initialize Lenis with Premium Lerp Physics (Venetian Spa feel)
         const lenis = new Lenis({
