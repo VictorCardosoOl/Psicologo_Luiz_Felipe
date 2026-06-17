@@ -8,8 +8,8 @@ import { WHATSAPP_NUMBER } from '../src/constants/data';
 
 const formSchema = z.object({
   nome: z.string().min(2, "O nome deve ter no mínimo 2 caracteres").max(100, "Nome muito longo"),
-  terapia: z.enum(["sim", "nao"], { required_error: "Por favor, selecione uma opção" }),
-  horario: z.enum(["manha", "tarde", "noite"], { required_error: "Por favor, selecione uma opção" }),
+  terapia: z.enum(["sim", "nao"], { message: "Por favor, selecione uma opção" }),
+  horario: z.enum(["manha", "tarde", "noite"], { message: "Por favor, selecione uma opção" }),
   motivo: z.string().max(500, "Por favor, resuma em até 500 caracteres").optional(),
 });
 
