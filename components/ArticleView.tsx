@@ -1,3 +1,5 @@
+"use client";
+
 import React from 'react';
 import { BlogPost } from '../types';
 import { Calendar, Clock, ArrowLeft, MessageCircle } from 'lucide-react';
@@ -42,9 +44,9 @@ const ArticleView: React.FC<ArticleViewProps> = ({ article, onBack }) => {
           <p className="text-slate-300 mb-8 max-w-lg mx-auto">
             Ler sobre o assunto é o primeiro passo. Vamos aplicar isso juntos na sua vida?
           </p>
-          <a href="#contact" className="inline-flex items-center gap-2 bg-primary-600 hover:bg-primary-700 px-8 py-3 rounded-xl font-bold transition-colors">
+          <button onClick={() => window.dispatchEvent(new CustomEvent('open-whatsapp-modal'))} className="inline-flex items-center gap-2 bg-primary-600 hover:bg-primary-700 px-8 py-3 rounded-xl font-bold transition-colors">
             <MessageCircle size={20} /> Agendar uma sessão
-          </a>
+          </button>
         </div>
       </div>
     </article>

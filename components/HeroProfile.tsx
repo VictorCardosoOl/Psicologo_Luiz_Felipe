@@ -1,3 +1,5 @@
+"use client";
+
 import React from 'react';
 import { ArrowRight, MessageCircle } from 'lucide-react';
 
@@ -52,13 +54,13 @@ const HeroProfile: React.FC = () => {
             </div>
 
             <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start pt-4">
-              <a
-                href="#contact"
+              <button
+                onClick={() => window.dispatchEvent(new CustomEvent('open-whatsapp-modal'))}
                 className="inline-flex items-center justify-center px-8 py-4 border border-transparent text-base font-bold rounded-xl text-white bg-sage-700 hover:bg-sage-800 transition-all shadow-lg hover:shadow-sage-200/50 hover:-translate-y-1"
               >
                 Agendar Sessão
                 <ArrowRight className="ml-2 h-5 w-5" />
-              </a>
+              </button>
               <a
                 href="#methodology"
                 className="inline-flex items-center justify-center px-8 py-4 border border-slate-200 text-base font-bold rounded-xl text-slate-700 bg-white hover:bg-slate-50 transition-all shadow-sm hover:shadow-md"

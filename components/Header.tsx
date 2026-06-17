@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Menu, X, BrainCircuit, Type, ArrowLeft } from 'lucide-react';
+import { Menu, X, Leaf, Type, ArrowLeft } from 'lucide-react';
 import { NavigationLink } from '../types';
 import { navLinks } from '../src/constants/data';
 
@@ -19,23 +19,23 @@ const Header: React.FC<HeaderProps> = ({ onFontSizeChange, currentView, onNaviga
   // const links = navLinks;
 
   return (
-    <header className="fixed w-full bg-white/90 backdrop-blur-md z-50 shadow-sm border-b border-sage-100 transition-all duration-300">
+    <header className="fixed w-full bg-white/85 backdrop-blur-xl z-50 shadow-[0_4px_30px_rgba(0,0,0,0.03)] border-b border-sage-100/50 transition-all duration-500">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-20">
           {/* Logo */}
           <div
-            className="flex-shrink-0 flex items-center gap-2 cursor-pointer group"
+            className="flex-shrink-0 flex items-center gap-3 cursor-pointer group"
             onClick={() => {
               if (currentView === 'article') onNavigateHome();
-              else window.scrollTo(0, 0);
+              else window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
           >
-            <div className="w-10 h-10 bg-sage-600 rounded-xl flex items-center justify-center text-white shadow-lg group-hover:bg-sage-700 transition-colors">
-              <BrainCircuit size={24} />
+            <div className="w-10 h-10 bg-sage-600 rounded-full flex items-center justify-center text-white shadow-[0_4px_15px_rgba(71,85,105,0.2)] group-hover:bg-sage-700 transition-all duration-500">
+              <Leaf size={20} className="group-hover:scale-110 group-hover:rotate-12 transition-transform duration-500" strokeWidth={1.5} />
             </div>
             <div>
-              <h1 className="font-serif text-xl font-bold text-slate-800 tracking-tight">Luiz Felipe Braziliano De Oliveira</h1>
-              <p className="text-[10px] text-sage-700 tracking-[0.2em] uppercase font-bold">Psicoterapia • CRP 06/181948</p>
+              <h1 className="font-serif text-xl font-bold text-slate-800 tracking-tight group-hover:text-sage-800 transition-colors">Luiz Felipe Braziliano De Oliveira</h1>
+              <p className="text-[10px] text-sage-600 tracking-[0.25em] uppercase font-bold mt-0.5">Psicoterapia • CRP 06/181948</p>
             </div>
           </div>
 
@@ -46,9 +46,10 @@ const Header: React.FC<HeaderProps> = ({ onFontSizeChange, currentView, onNaviga
                 <a
                   key={link.label}
                   href={link.href}
-                  className="text-slate-600 hover:text-sage-700 font-medium transition-colors duration-200 text-sm tracking-wide relative after:content-[''] after:absolute after:w-0 after:h-0.5 after:bg-sage-500 after:left-0 after:-bottom-1 after:transition-all hover:after:w-full"
+                  className="text-slate-600 hover:text-sage-800 font-semibold transition-all duration-300 text-sm tracking-wider relative group py-1"
                 >
                   {link.label}
+                  <span className="absolute -bottom-1 left-0 w-0 h-[2px] bg-sage-600 transition-all duration-300 group-hover:w-full opacity-0 group-hover:opacity-100 rounded-full"></span>
                 </a>
               ))}
               <div className="h-6 w-px bg-slate-200 mx-2"></div>
@@ -124,13 +125,15 @@ const Header: React.FC<HeaderProps> = ({ onFontSizeChange, currentView, onNaviga
                 {link.label}
               </a>
             ))}
-            <a
-              href="#contact"
-              onClick={() => setIsOpen(false)}
-              className="mt-8 block text-center py-4 bg-sage-600 text-white rounded-lg font-bold shadow-md"
+            <button
+              onClick={() => {
+                setIsOpen(false);
+                window.dispatchEvent(new CustomEvent('open-whatsapp-modal'));
+              }}
+              className="mt-8 block w-full text-center py-4 bg-sage-600 hover:bg-sage-700 text-white rounded-xl font-bold uppercase tracking-widest text-sm shadow-[0_8px_30px_rgba(71,85,105,0.2)] transition-all duration-300 hover:-translate-y-0.5"
             >
               Agendar Consulta
-            </a>
+            </button>
           </div>
         </div>
       )}

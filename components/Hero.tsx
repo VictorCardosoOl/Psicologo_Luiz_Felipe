@@ -104,12 +104,12 @@ const Hero: React.FC = () => {
           </TextReveal>
 
           <div className="reveal-opacity mt-2">
-              <a 
-                href="#contact" 
+              <button 
+                onClick={() => window.dispatchEvent(new CustomEvent('open-whatsapp-modal'))}
                 className="text-sm font-bold uppercase tracking-wider text-stone-900 border-b border-stone-900 pb-1 hover:text-stone-500 hover:border-stone-500 transition-colors"
               >
                 Agendar Sessão
-              </a>
+              </button>
           </div>
         </div>
 

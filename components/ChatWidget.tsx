@@ -1,11 +1,17 @@
 "use client";
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { X } from 'lucide-react';
 import WhatsAppForm from './WhatsAppForm';
 
 const ChatWidget: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
+
+  useEffect(() => {
+    const handleOpen = () => setIsOpen(true);
+    window.addEventListener('open-whatsapp-modal', handleOpen);
+    return () => window.removeEventListener('open-whatsapp-modal', handleOpen);
+  }, []);
 
   return (
     <>

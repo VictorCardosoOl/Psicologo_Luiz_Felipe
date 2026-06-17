@@ -1,3 +1,5 @@
+"use client";
+
 import React from 'react';
 import { navLinks, WHATSAPP_LINK_AVAILABILITY, INSTAGRAM_LINK } from '../src/constants/data';
 
@@ -68,30 +70,30 @@ const Footer: React.FC = () => {
 
           {/* Col 4: Button / Newsletter equivalent */}
           <div className="lg:col-span-5 flex lg:justify-end items-start mt-4 lg:mt-0">
-            <a href={WHATSAPP_LINK_AVAILABILITY} target="_blank" rel="noreferrer" className="inline-flex items-center gap-3 border border-stone-900 rounded-[2rem] px-8 py-4 text-sm font-bold uppercase tracking-widest hover:bg-stone-900 hover:text-white transition-colors">
+            <button onClick={() => window.dispatchEvent(new CustomEvent('open-whatsapp-modal'))} className="inline-flex items-center gap-3 border border-stone-900 rounded-[2rem] px-8 py-4 text-sm font-bold uppercase tracking-widest hover:bg-stone-900 hover:text-white transition-colors">
               AGENDAR SESSÃO
-            </a>
+            </button>
           </div>
 
         </div>
 
         {/* Bottom Giant Text & Copyright */}
-        <div className="flex flex-col relative w-full mt-8">
+        <div className="flex flex-col w-full mt-8">
           {/* Giant Text */}
-          <div className="w-full flex justify-start items-end pointer-events-none select-none pb-6">
-            <span className="font-serif font-medium text-[15vw] text-stone-900 leading-none tracking-tighter -ml-[1vw]">
+          <div className="w-full flex justify-center lg:justify-start items-end pointer-events-none select-none">
+            <span className="font-serif font-medium text-[18vw] lg:text-[15vw] text-stone-900 leading-none tracking-tighter -ml-[1vw]">
               Luiz Felipe
             </span>
           </div>
 
-          {/* Legal Links (bottom right) */}
-          <div className="absolute bottom-6 right-0 flex flex-col items-end bg-white/50 backdrop-blur-sm p-2 rounded-xl">
-            <a href="https://victor-cardoso-dev.vercel.app" target="_blank" rel="noreferrer" className="text-[10px] text-stone-500 hover:text-stone-800 uppercase tracking-widest transition-colors mb-2">
-              Website by Victor Cardoso
-            </a>
-            <p className="text-[10px] text-stone-400 uppercase tracking-widest">
+          {/* Legal Links (bottom row) */}
+          <div className="w-full flex flex-col md:flex-row justify-between items-center md:items-end pt-8 pb-4 mt-8 border-t border-stone-200 gap-4">
+            <p className="text-[10px] text-stone-400 uppercase tracking-widest text-center md:text-left">
               © {currentYear} Todos os direitos reservados
             </p>
+            <a href="https://victor-cardoso-dev.vercel.app" target="_blank" rel="noreferrer" className="text-[10px] text-stone-500 hover:text-stone-800 uppercase tracking-widest transition-colors text-center md:text-right">
+              Website by Victor Cardoso
+            </a>
           </div>
         </div>
 

@@ -166,13 +166,13 @@ const CommonDisorders: React.FC = () => {
                           </p>
                         </div>
 
-                        <a
-                          href="https://wa.me/5511999998888"
+                        <button
+                          onClick={() => window.dispatchEvent(new CustomEvent('open-whatsapp-modal'))}
                           className="inline-flex items-center gap-3 text-stone-900 font-bold hover:text-primary-600 transition-colors group/link mt-4"
                         >
                           <span className="border-b border-stone-900 group-hover/link:border-primary-600 pb-0.5">Agendar conversa sobre isso</span>
                           <ArrowRight size={18} className="group-hover/link:translate-x-1 transition-transform" />
-                        </a>
+                        </button>
                       </div>
 
                       {/* Card Visual (Imagem/Ícone) */}

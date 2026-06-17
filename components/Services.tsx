@@ -93,15 +93,13 @@ const Services: React.FC = () => {
                                 {service.tccRole || service.description}
                             </p>
 
-                            <a 
-                                href={service.actionLink || WHATSAPP_LINK_AVAILABILITY} 
-                                target="_blank" 
-                                rel="noopener noreferrer"
+                            <button 
+                                onClick={() => window.dispatchEvent(new CustomEvent('open-whatsapp-modal'))}
                                 aria-label={`Agendar sessão para ${service.title}`}
                                 className="mt-auto text-xs font-bold uppercase tracking-[0.15em] text-stone-900 border-b border-stone-900 pb-1 hover:text-stone-500 hover:border-stone-500 transition-colors"
                             >
                                 {service.actionText || 'Saiba Mais'}
-                            </a>
+                            </button>
                         </div>
                     ))}
 
@@ -109,14 +107,12 @@ const Services: React.FC = () => {
 
                 {/* Footer Bar */}
                 <div className="border-b border-stone-400/30 py-6 flex justify-center">
-                    <a 
-                        href={WHATSAPP_LINK_AVAILABILITY} 
-                        target="_blank" 
-                        rel="noopener noreferrer" 
+                    <button 
+                        onClick={() => window.dispatchEvent(new CustomEvent('open-whatsapp-modal'))}
                         className="text-xs font-bold uppercase tracking-[0.2em] text-stone-500 hover:text-stone-900 transition-colors flex items-center gap-2 group"
                     >
                         Dar o primeiro passo para o meu bem-estar <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
-                    </a>
+                    </button>
                 </div>
 
             </div>

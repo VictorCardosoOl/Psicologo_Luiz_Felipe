@@ -54,9 +54,9 @@ const FAQ: React.FC = () => {
                   <Plus className="text-slate-400 shrink-0 mt-1 transition-colors group-hover:text-slate-900" size={20} />
                 }
               </button>
-              <div className={`grid transition-[grid-template-rows] duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] ${activeIdx === idx ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}>
+              <div className={`grid transition-all duration-300 ease-in-out ${activeIdx === idx ? 'grid-rows-[1fr] opacity-100 mt-4' : 'grid-rows-[0fr] opacity-0 mt-0'}`}>
                 <div className="overflow-hidden">
-                  <div className="pt-4 text-slate-600 leading-relaxed text-base">
+                  <div className="text-slate-600 leading-relaxed text-base pb-2">
                     {item.a}
                   </div>
                 </div>

@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from 'react';
-import { Menu, X, MessageCircle, BrainCircuit } from 'lucide-react';
+import { Menu, X, MessageCircle, Leaf } from 'lucide-react';
 import { navLinks, WHATSAPP_LINK_DEFAULT } from '../src/constants/data';
 import { useScroll } from '../hooks/useScroll';
 
@@ -12,27 +12,13 @@ const Navbar: React.FC = () => {
   return (
     <>
       <header
-        className={`fixed w-full z-[100] transition-all duration-500 ease-in-out ${isVisible ? 'translate-y-0' : '-translate-y-full'
+        className={`fixed w-full z-[100] transition-all duration-700 ease-in-out ${isVisible ? 'translate-y-0' : '-translate-y-full'
           } ${scrolled
-            ? 'bg-white/70 backdrop-blur-md border-b border-white/20 py-4 shadow-soft'
-            : 'bg-transparent py-8'
+            ? 'bg-white/75 backdrop-blur-xl border-b border-white/30 py-2 shadow-[0_4px_30px_rgba(0,0,0,0.03)]'
+            : 'bg-transparent py-4'
           }`}
       >
-        <div className="w-full px-4 sm:px-8 lg:px-12 flex justify-between items-center">
-          {/* Logo */}
-          <div
-            className="flex items-center gap-4 cursor-pointer group"
-            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-          >
-            <div className={`w-10 h-10 rounded-xl flex items-center justify-center transition-all duration-300 shadow-sm ${scrolled ? 'bg-stone-900 text-white' : 'bg-white/80 backdrop-blur-sm text-stone-900'}`}>
-              <BrainCircuit size={22} strokeWidth={1.5} />
-            </div>
-            <div>
-              <h1 className="font-serif text-lg font-bold text-stone-900 leading-none tracking-tight group-hover:text-primary-700 transition-colors">Luiz Felipe</h1>
-              <p className="text-[9px] text-stone-500 font-bold uppercase tracking-[0.25em] mt-1.5 ml-0.5">Psicoterapia</p>
-            </div>
-          </div>
-
+        <div className="w-full px-4 sm:px-8 lg:px-12 flex justify-end lg:justify-center items-center">
           {/* Desktop Navigation */}
           <div className="hidden lg:flex items-center gap-10">
             <nav className="flex gap-8">
@@ -40,9 +26,10 @@ const Navbar: React.FC = () => {
                 <a
                   key={link.label}
                   href={link.href}
-                  className="text-[10px] font-bold uppercase tracking-[0.2em] text-stone-600 hover:text-primary-800 transition-colors relative after:content-[''] after:absolute after:w-0 after:h-px after:bg-primary-800 after:left-0 after:-bottom-2 after:transition-all duration-500 hover:after:w-full"
+                  className="text-[11px] font-bold uppercase tracking-[0.2em] text-stone-600 hover:text-stone-900 transition-all duration-300 relative group py-1"
                 >
                   {link.label}
+                  <span className="absolute -bottom-1 left-0 w-0 h-[2px] bg-stone-800 transition-all duration-300 group-hover:w-full opacity-0 group-hover:opacity-100 rounded-full"></span>
                 </a>
               ))}
             </nav>
@@ -50,16 +37,14 @@ const Navbar: React.FC = () => {
             <div className="h-4 w-px bg-stone-300/50"></div>
 
             {/* Schedule Button */}
-            <a
-              href={WHATSAPP_LINK_DEFAULT}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group flex items-center gap-2 bg-stone-900 hover:bg-stone-800 text-white px-7 py-3 rounded-full text-[10px] font-bold uppercase tracking-[0.15em] shadow-lg shadow-stone-900/10 transition-all hover:shadow-xl hover:-translate-y-0.5"
+            <button
+              onClick={() => window.dispatchEvent(new CustomEvent('open-whatsapp-modal'))}
+              className="group flex items-center gap-2.5 bg-stone-900 hover:bg-stone-800 text-white px-8 py-2.5 rounded-full text-[11px] font-bold uppercase tracking-[0.2em] shadow-[0_8px_30px_rgba(28,25,23,0.12)] transition-all duration-300 hover:shadow-[0_8px_30px_rgba(28,25,23,0.2)] hover:-translate-y-0.5 border border-stone-800/50"
               aria-label="Agendar sessão de psicoterapia"
             >
-              <MessageCircle size={14} className="group-hover:scale-110 transition-transform duration-300" aria-hidden="true" />
-              Agendar Sessão
-            </a>
+              <MessageCircle size={15} className="group-hover:scale-110 group-hover:-rotate-12 transition-transform duration-300" aria-hidden="true" />
+              <span>Agendar Sessão</span>
+            </button>
           </div>
 
           {/* Mobile Hamburger */}
@@ -103,15 +88,16 @@ const Navbar: React.FC = () => {
               </a>
             ))}
 
-            <div className="space-y-4 pt-12">
-              <a
-                href={WHATSAPP_LINK_DEFAULT}
-                target="_blank"
-                rel="noopener noreferrer"
+            <div className="space-y-4 pt-12 w-full">
+              <button
+                onClick={() => {
+                  setIsOpen(false);
+                  window.dispatchEvent(new CustomEvent('open-whatsapp-modal'));
+                }}
                 className="block w-full bg-stone-900 text-white text-center px-12 py-4 rounded-full font-bold text-xs uppercase tracking-widest shadow-xl"
               >
                 Iniciar Minha Transformação
-              </a>
+              </button>
             </div>
           </nav>
         </div>
