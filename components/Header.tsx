@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { Menu, X, Leaf, Type, ArrowLeft } from 'lucide-react';
 import { NavigationLink } from '../types';
-import { navLinks } from '../src/constants/data';
+import { navLinks, WHATSAPP_LINK_AVAILABILITY, INSTAGRAM_LINK } from '../src/constants/data';
+import StaggeredMenu from './StaggeredMenu';
 
 interface HeaderProps {
   onFontSizeChange: () => void;
@@ -79,64 +80,42 @@ const Header: React.FC<HeaderProps> = ({ onFontSizeChange, currentView, onNaviga
             </nav>
           )}
 
-          {/* Mobile Menu Button */}
-          <div className="md:hidden flex items-center gap-4">
+          {/* Mobile Menu Button - Apenas o botão de Fonte fora do StaggeredMenu */}
+          <div className="md:hidden flex items-center gap-4 z-[60]">
             <button
               onClick={onFontSizeChange}
-              className="p-2 text-slate-500 hover:text-sage-700 transition-colors"
+              className="p-2 text-slate-500 hover:text-sage-700 transition-colors relative z-[60]"
             >
               <Type size={24} />
             </button>
-            <button
-              onClick={() => setIsOpen(!isOpen)}
-              className="text-slate-600 hover:text-sage-700 focus:outline-none p-2"
-            >
-              {isOpen ? <X size={28} /> : <Menu size={28} />}
-            </button>
+            <StaggeredMenu
+              className="md:hidden"
+              isFixed={true}
+              position="right"
+              items={[
+                ...navLinks.map(link => ({ label: link.label, ariaLabel: link.label, link: link.href })),
+                { label: 'Agendar Consulta', ariaLabel: 'Agendar', link: '#' }
+              ]}
+              socialItems={[
+                { label: 'WhatsApp', link: WHATSAPP_LINK_AVAILABILITY },
+                { label: 'Instagram', link: INSTAGRAM_LINK }
+              ]}
+              displaySocials={true}
+              displayItemNumbering={true}
+              menuButtonColor="#475569" // text-slate-600
+              openMenuButtonColor="#1e293b" // text-slate-800
+              changeMenuColorOnOpen={true}
+              colors={['#f8fafc', '#f1f5f9']}
+              logoUrl="" // Sem logo adicional para não conflitar com a existente
+              accentColor="#0f172a"
+              onMenuClose={() => {
+                // Se precisar tratar o clique em 'Agendar Consulta', podemos escutar no window
+                // Mas uma forma mais limpa é no clique do item se o link for '#'
+              }}
+            />
           </div>
         </div>
       </div>
-
-      {/* Mobile Nav */}
-      {isOpen && (
-        <div className="md:hidden bg-white border-t border-sage-100 absolute w-full shadow-lg h-screen">
-          <div className="px-4 pt-2 pb-6 space-y-2">
-            {currentView === 'article' && (
-              <button
-                onClick={() => {
-                  onNavigateHome();
-                  setIsOpen(false);
-                }}
-                className="block w-full text-left px-3 py-4 border-b border-sage-50 text-base font-bold text-sage-700"
-              >
-                ← Voltar para Início
-              </button>
-            )}
-            {navLinks.map((link) => (
-              <a
-                key={link.label}
-                href={link.href}
-                onClick={() => {
-                  if (currentView === 'article') onNavigateHome();
-                  setIsOpen(false);
-                }}
-                className="block px-3 py-4 rounded-md text-lg font-medium text-slate-700 hover:text-sage-700 hover:bg-sage-50 border-b border-slate-50"
-              >
-                {link.label}
-              </a>
-            ))}
-            <button
-              onClick={() => {
-                setIsOpen(false);
-                window.dispatchEvent(new CustomEvent('open-whatsapp-modal'));
-              }}
-              className="mt-8 block w-full text-center py-4 bg-sage-600 hover:bg-sage-700 text-white rounded-xl font-bold uppercase tracking-widest text-sm shadow-[0_8px_30px_rgba(71,85,105,0.2)] transition-all duration-300 hover:-translate-y-0.5"
-            >
-              Agendar Consulta
-            </button>
-          </div>
-        </div>
-      )}
     </header>
   );
 };
