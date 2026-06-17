@@ -12,7 +12,7 @@
   left: 0;
   width: 100vw;
   height: 100vh;
-  z-index: 40;
+  z-index: 100;
   overflow: hidden;
 }
 
@@ -23,11 +23,11 @@
   width: 100%;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  padding: 2em;
+  justify-content: flex-end; /* Alterado para alinhar à direita sem logo */
+  padding: 1.5rem 1rem; /* Ajustado para alinhar com a altura do Header */
   background: transparent;
   pointer-events: none;
-  z-index: 20;
+  z-index: 110;
 }
 
 .staggered-menu-header > * {
@@ -51,7 +51,9 @@
   position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 0.3rem;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
   background: transparent;
   border: none;
   cursor: pointer;
@@ -95,9 +97,9 @@
 
 .sm-icon {
   position: relative;
-  width: 14px;
-  height: 14px;
-  flex: 0 0 14px;
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
