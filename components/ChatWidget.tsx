@@ -29,8 +29,14 @@ const ChatWidget: React.FC = () => {
       </button>
 
       {isOpen && (
-        <div className="fixed inset-0 bg-stone-900/60 backdrop-blur-sm z-[1000] flex items-center justify-center p-4 sm:p-6 animate-fade-in-up">
-          <div className="relative w-full max-w-lg">
+        <div 
+          className="fixed inset-0 bg-stone-900/60 backdrop-blur-sm z-[1000] flex items-center justify-center p-4 sm:p-6 animate-fade-in-up"
+          onClick={() => setIsOpen(false)}
+        >
+          <div 
+            className="relative w-full max-w-lg"
+            onClick={(e) => e.stopPropagation()}
+          >
             <button 
               onClick={() => setIsOpen(false)}
               className="absolute -top-12 right-0 sm:-right-12 text-white hover:text-stone-300 transition-colors bg-stone-800/50 hover:bg-stone-800 rounded-full p-2"

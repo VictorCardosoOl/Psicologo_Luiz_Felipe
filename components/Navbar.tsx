@@ -14,11 +14,16 @@ const Navbar: React.FC = () => {
       <header
         className={`fixed w-full z-[100] transition-all duration-700 ease-in-out ${isVisible ? 'translate-y-0' : '-translate-y-full'
           } ${scrolled
-            ? 'bg-white/75 backdrop-blur-xl border-b border-white/30 py-2 shadow-[0_4px_30px_rgba(0,0,0,0.03)]'
+            ? 'bg-white/30 backdrop-blur-2xl border-b border-white/40 py-2 shadow-[0_4px_30px_rgba(0,0,0,0.05)]'
             : 'bg-transparent py-4'
           }`}
       >
-        <div className="w-full px-4 sm:px-8 lg:px-12 flex justify-end lg:justify-center items-center">
+        <div className="w-full px-4 sm:px-8 lg:px-12 flex justify-between items-center">
+          {/* Logo 'F' */}
+          <div className="flex-shrink-0 cursor-pointer" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
+            <span className="font-serif text-3xl font-bold text-stone-800 tracking-tighter">F</span>
+          </div>
+
           {/* Desktop Navigation */}
           <div className="hidden lg:flex items-center gap-10">
             <nav className="flex gap-8">
