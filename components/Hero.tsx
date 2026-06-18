@@ -124,7 +124,7 @@ const Hero: React.FC = () => {
       <div className="w-full lg:w-[50%] h-[50vh] lg:h-full relative order-1 lg:order-2 bg-stone-200 overflow-hidden">
         <div ref={imageRef} className="w-full h-[120%] relative -top-[10%] hero-image-wrapper origin-center will-change-transform">
           <Image
-            src="/images/hero.png"
+            src="/images/Hero.jpeg"
             alt="Psicólogo Luiz Felipe Braziliano De Oliveira"
             fill
             className="object-cover object-top"
