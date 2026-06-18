@@ -82,10 +82,10 @@ const Hero: React.FC = () => {
       </div>
 
       {/* LADO ESQUERDO: Conteúdo Tipográfico */}
-      <div className="w-full lg:w-[50%] h-full flex flex-col justify-between px-6 lg:px-12 relative z-20 order-2 lg:order-1 pt-24 lg:pt-12 pb-12 lg:pb-12 bg-white">
+      <div className="w-full lg:w-[50%] h-full flex flex-col justify-between px-6 lg:px-12 relative z-20 order-2 lg:order-1 pt-2 lg:pt-12 pb-12 lg:pb-12 bg-white">
 
         {/* Top Block: Title & CTA */}
-        <div ref={textRef} className="flex flex-col items-start w-full mt-4 lg:mt-8">
+        <div ref={textRef} className="flex flex-col items-start w-full mt-0 lg:mt-8">
           
           {/* Subtitle / Top text */}
           <div className="overflow-hidden mb-4 reveal-opacity">
