@@ -100,8 +100,7 @@ const About: React.FC = () => {
               <h3 className="text-2xl font-serif font-medium text-stone-900 border-b border-stone-200 pb-4">QUEM SOU</h3>
               <ul className="text-stone-700 font-light space-y-3 mt-2 list-disc list-inside marker:text-stone-400">
                 <li>Psicólogo Clínico</li>
-                <li>Atendimento Online (Brasil/Mundo)</li>
-                <li>Atendimento Presencial (SP)</li>
+                <li>Atendimento Virtual (Brasil/Mundo)</li>
                 <li>Registro: CRP 06/181948</li>
               </ul>
             </div>

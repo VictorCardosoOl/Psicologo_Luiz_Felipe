@@ -40,7 +40,7 @@ const HeroProfile: React.FC = () => {
           <div className="lg:col-span-7 space-y-8 lg:pl-10 text-center lg:text-left">
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sage-50 border border-sage-200 shadow-sm mx-auto lg:mx-0">
               <span className="w-2 h-2 rounded-full bg-sage-500 animate-pulse"></span>
-              <span className="text-sage-800 font-bold text-xs tracking-wider uppercase">Atendimento Online e Presencial</span>
+              <span className="text-sage-800 font-bold text-xs tracking-wider uppercase">Atendimento Virtual</span>
             </div>
 
             <div>

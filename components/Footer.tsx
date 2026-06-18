@@ -44,10 +44,9 @@ const Footer: React.FC = () => {
           <div className="lg:col-span-3 flex flex-col">
             <h3 className="text-xs font-bold uppercase tracking-widest text-stone-500 mb-4">Contato</h3>
             <ul className="space-y-3 text-stone-800">
-              <li>contato@luizfelipepsico.com.br</li>
+              <li>contatopsicoluizfelipe@gmail.com</li>
               <li>+55 11 94518-2364</li>
-              <li>Atendimento presencial em São Paulo, SP</li>
-              <li>Atendimento online Global</li>
+              <li>Atendimento virtual Global</li>
             </ul>
           </div>
 
