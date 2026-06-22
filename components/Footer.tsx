@@ -55,12 +55,12 @@ const Footer: React.FC = () => {
             <h3 className="text-xs font-bold uppercase tracking-widest text-stone-500 mb-4">Redes Sociais</h3>
             <ul className="space-y-3">
               <li>
-                <a href={INSTAGRAM_LINK} target="_blank" rel="noreferrer" className="text-stone-800 hover:text-stone-500 hover:underline underline-offset-4 transition-all">
+                <a href={INSTAGRAM_LINK} target="_blank" rel="noreferrer" aria-label="Acessar Instagram de Luiz Felipe" className="text-stone-800 hover:text-stone-500 hover:underline underline-offset-4 transition-all">
                   Instagram
                 </a>
               </li>
               <li>
-                <a href={WHATSAPP_LINK_AVAILABILITY} target="_blank" rel="noreferrer" className="text-stone-800 hover:text-stone-500 hover:underline underline-offset-4 transition-all">
+                <a href={WHATSAPP_LINK_AVAILABILITY} target="_blank" rel="noreferrer" aria-label="Falar com Luiz Felipe via WhatsApp" className="text-stone-800 hover:text-stone-500 hover:underline underline-offset-4 transition-all">
                   WhatsApp
                 </a>
               </li>
@@ -90,7 +90,7 @@ const Footer: React.FC = () => {
             <p className="text-[10px] text-stone-400 uppercase tracking-widest text-center md:text-left">
               © {currentYear} Todos os direitos reservados
             </p>
-            <a href="https://victor-cardoso-dev.vercel.app" target="_blank" rel="noreferrer" className="text-[10px] text-stone-500 hover:text-stone-800 uppercase tracking-widest transition-colors text-center md:text-right">
+            <a href="https://victor-cardoso-dev.vercel.app" target="_blank" rel="noreferrer" aria-label="Portfólio do Desenvolvedor Victor Cardoso" className="text-[10px] text-stone-500 hover:text-stone-800 uppercase tracking-widest transition-colors text-center md:text-right">
               Website by Victor Cardoso
             </a>
           </div>

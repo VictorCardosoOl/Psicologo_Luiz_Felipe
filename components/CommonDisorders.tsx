@@ -1,8 +1,9 @@
 "use client";
 
-import React, { useState, useLayoutEffect, useRef } from 'react';
+import React, { useState, useRef } from 'react';
 import { ArrowDown, Activity, BrainCircuit, Battery, CloudRain, AlertCircle, ArrowRight, Moon, Clock, HeartHandshake } from 'lucide-react';
 import gsap from 'gsap';
+import { useGSAP } from '@gsap/react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { scenarios } from '../src/constants/data';
 
@@ -14,8 +15,7 @@ const CommonDisorders: React.FC = () => {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [visibleCount, setVisibleCount] = useState(5);
 
-  useLayoutEffect(() => {
-    const ctx = gsap.context(() => {
+  useGSAP(() => {
       // Header Animation
       gsap.from(".reveal-header", {
         y: 30, // Reduced distance
@@ -40,11 +40,7 @@ const CommonDisorders: React.FC = () => {
           start: "top bottom", // Immediate trigger
         }
       });
-
-    }, containerRef);
-
-    return () => ctx.revert();
-  }, [visibleCount]); // Re-run if visible items change
+  }, { scope: containerRef, dependencies: [visibleCount] });
 
   const toggleOpen = (id: string) => {
     // Se clicar no já aberto, fecha (null). Se clicar em outro, abre o novo.

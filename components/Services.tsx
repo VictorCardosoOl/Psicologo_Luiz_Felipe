@@ -1,8 +1,9 @@
 "use client";
 
-import React, { useLayoutEffect, useRef } from 'react';
+import React, { useRef } from 'react';
 import { ArrowRight, Brain, HeartPulse, Battery, FileText, Monitor, ShieldCheck, Sparkles } from 'lucide-react';
 import gsap from 'gsap';
+import { useGSAP } from '@gsap/react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -12,36 +13,33 @@ import { WHATSAPP_LINK_AVAILABILITY, servicesList } from '../src/constants/data'
 const Services: React.FC = () => {
     const containerRef = useRef<HTMLElement>(null);
 
-    useLayoutEffect(() => {
-        const ctx = gsap.context(() => {
-            // Header Reveal
-            gsap.from(".reveal-header", {
-                y: 30,
-                opacity: 0,
-                duration: 0.8,
-                ease: "expo.out",
-                scrollTrigger: {
-                    trigger: ".header-trigger",
-                    start: "top bottom", // Immediate
-                }
-            });
+    useGSAP(() => {
+        // Header Reveal
+        gsap.from(".reveal-header", {
+            y: 30,
+            opacity: 0,
+            duration: 0.8,
+            ease: "expo.out",
+            scrollTrigger: {
+                trigger: ".header-trigger",
+                start: "top bottom", // Immediate
+            }
+        });
 
-            // Bento Grid Stagger
-            gsap.from(".bento-item", {
-                y: 30,
-                opacity: 0,
-                duration: 0.6,
-                stagger: 0.05,
-                ease: "power2.out",
-                scrollTrigger: {
-                    trigger: ".grid-trigger",
-                    start: "top bottom", // Immediate
-                }
-            });
+        // Bento Grid Stagger
+        gsap.from(".bento-item", {
+            y: 30,
+            opacity: 0,
+            duration: 0.6,
+            stagger: 0.05,
+            ease: "power2.out",
+            scrollTrigger: {
+                trigger: ".grid-trigger",
+                start: "top bottom", // Immediate
+            }
+        });
 
-        }, containerRef);
-        return () => ctx.revert();
-    }, []);
+    }, { scope: containerRef });
 
     return (
         <section ref={containerRef} id="services" className="pt-16 pb-16 bg-white text-stone-900 relative z-0">

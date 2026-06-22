@@ -30,22 +30,34 @@ const WhatsAppForm: React.FC = () => {
     },
   });
 
-  const onSubmit = (data: FormData) => {
-    setIsSubmitting(true);
-    
-    const telefone = WHATSAPP_NUMBER; 
-    
+  const formatWhatsAppMessage = (data: FormData): string => {
     const terapiaText = data.terapia === "sim" ? "Já fiz terapia antes." : "Nunca fiz terapia antes.";
     const horarioText = data.horario === "manha" ? "Manhã" : data.horario === "tarde" ? "Tarde" : "Noite";
     const motivoText = data.motivo?.trim() ? `\n\nO principal motivo da minha busca é: *${data.motivo.trim()}*` : "";
     
-    const mensagem = `Olá, Luiz Felipe! Meu nome é *${data.nome.trim()}*.\n\nGostaria de agendar uma primeira sessão.\n${terapiaText}\nMinha preferência de horário é no período da *${horarioText}*.${motivoText}\n\nPodemos conversar sobre os horários disponíveis?`;
-    
-    const url = `https://wa.me/${telefone}?text=${encodeURIComponent(mensagem)}`;
-    
-    window.open(url, '_blank', 'noopener,noreferrer');
-    
-    setTimeout(() => setIsSubmitting(false), 1000);
+    return `Olá, Luiz Felipe! Meu nome é *${data.nome.trim()}*.\n\nGostaria de agendar uma primeira sessão.\n${terapiaText}\nMinha preferência de horário é no período da *${horarioText}*.${motivoText}\n\nPodemos conversar sobre os horários disponíveis?`;
+  };
+
+  const generateWhatsAppUrl = (mensagem: string): string => {
+    return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(mensagem)}`;
+  };
+
+  const onSubmit = (data: FormData) => {
+    try {
+      setIsSubmitting(true);
+      
+      const mensagem = formatWhatsAppMessage(data);
+      const url = generateWhatsAppUrl(mensagem);
+      
+      const newWindow = window.open(url, '_blank', 'noopener,noreferrer');
+      if (!newWindow) {
+         console.error('Falha ao abrir nova aba. Verifique o bloqueador de pop-ups.');
+      }
+    } catch (error) {
+      console.error('Erro ao processar o formulário:', error);
+    } finally {
+      setTimeout(() => setIsSubmitting(false), 1000);
+    }
   };
 
   return (

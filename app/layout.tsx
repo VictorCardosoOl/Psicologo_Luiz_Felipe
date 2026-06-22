@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Psicólogo Luiz Felipe | Terapia Cognitivo-Comportamental",
     description: "Atendimento psicológico clínico com o Psicólogo Luiz Felipe. Agende sua consulta.",
-    url: "https://www.seudominio.com.br",
+    url: "https://psicologoluizfelipe.com.br",
     type: "website",
     locale: "pt_BR",
   },
@@ -34,8 +34,8 @@ export default function RootLayout({
     "@context": "https://schema.org",
     "@type": "Physician",
     "name": "Psicólogo Luiz Felipe",
-    "url": "https://www.seudominio.com.br",
-    "telephone": "SEU_NUMERO_AQUI",
+    "url": "https://psicologoluizfelipe.com.br",
+    "telephone": "+5511945182364",
     "description": "Psicólogo clínico especialista em Terapia Cognitivo-Comportamental (TCC)",
     "medicalSpecialty": "Psychiatric"
   };

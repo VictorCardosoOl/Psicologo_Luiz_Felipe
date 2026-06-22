@@ -20,9 +20,9 @@ const Navbar: React.FC = () => {
       >
         <div className="w-full px-4 sm:px-8 lg:px-12 flex justify-between items-center">
           {/* Logo 'F' */}
-          <div className="flex-shrink-0 cursor-pointer" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
+          <button aria-label="Ir para o topo" className="flex-shrink-0 cursor-pointer focus:outline-none focus:ring-2 focus:ring-stone-900 rounded" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
             <span className="font-serif text-3xl font-bold text-stone-800 tracking-tighter">F</span>
-          </div>
+          </button>
 
           {/* Desktop Navigation */}
           <div className="hidden lg:flex items-center gap-10">
@@ -31,6 +31,7 @@ const Navbar: React.FC = () => {
                 <a
                   key={link.label}
                   href={link.href}
+                  aria-label={link.label}
                   className="text-[11px] font-bold uppercase tracking-[0.2em] text-stone-600 hover:text-stone-900 transition-all duration-300 relative group py-1"
                 >
                   {link.label}
