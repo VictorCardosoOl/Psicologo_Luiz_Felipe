@@ -92,8 +92,9 @@ const Hero: React.FC = () => {
           </div>
 
           {/* Nome em Destaque */}
-          <div className="reveal-opacity mb-4 lg:mb-6">
+          <div className="reveal-opacity mb-4 lg:mb-6 flex flex-col">
             <h1 className="font-serif text-6xl sm:text-7xl md:text-8xl lg:text-[7rem] xl:text-[8.5rem] font-medium text-stone-900 tracking-tighter leading-[0.9]">
+              <span className="block text-sm sm:text-base md:text-lg lg:text-xl font-sans tracking-[0.2em] uppercase mb-4 text-stone-500 font-normal">Psicólogo Clínico</span>
               Luiz Felipe
             </h1>
           </div>

@@ -6,13 +6,13 @@ const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
 const playfair = Playfair_Display({ subsets: ['latin'], variable: '--font-playfair' });
 
 export const metadata: Metadata = {
-  title: "Luiz Felipe Braziliano | Psicólogo Clínico - TCC",
-  description: "Atendimento psicológico clínico especializado em Terapia Cognitivo-Comportamental (TCC). Agende sua sessão para tratar ansiedade, depressão e focar em saúde mental.",
-  keywords: ["Psicólogo", "TCC", "Terapia Cognitivo-Comportamental", "Ansiedade", "Depressão", "Terapia Online", "Saúde Mental"],
+  title: "Psicólogo Luiz Felipe Braziliano | Especialista em TCC",
+  description: "Busca um psicólogo? Luiz Felipe Braziliano oferece atendimento online e presencial em Terapia Cognitivo-Comportamental (TCC) focado em ansiedade, depressão e saúde mental.",
+  keywords: ["Psicólogo Luiz Felipe", "Psicólogo Luiz Felipe Braziliano", "Luiz Felipe Psicólogo", "Psicólogo", "TCC", "Terapia Cognitivo-Comportamental", "Ansiedade", "Depressão", "Terapia Online", "Saúde Mental"],
   openGraph: {
-    title: "Luiz Felipe Braziliano | Psicólogo Clínico - TCC",
-    description: "Inicie sua jornada de autoconhecimento com foco e clareza. Especialista em TCC.",
-    url: "https://seusite.com.br",
+    title: "Psicólogo Luiz Felipe Braziliano | Especialista em TCC",
+    description: "Inicie sua jornada de autoconhecimento com foco e clareza. Luiz Felipe é Psicólogo Clínico especialista em TCC.",
+    url: "https://seusite.com.br", // Recomenda-se trocar pelo domínio oficial
     type: "website",
     locale: "pt_BR",
   },
@@ -27,10 +27,27 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Physician",
+    "name": "Psicólogo Luiz Felipe Braziliano",
+    "description": "Psicólogo Clínico especialista em Terapia Cognitivo-Comportamental (TCC)",
+    "url": "https://seusite.com.br", // Trocar depois
+    "medicalSpecialty": "Psychiatric",
+    "availableService": {
+      "@type": "MedicalTest",
+      "name": "Psicoterapia Online e Presencial"
+    }
+  };
+
   return (
     <html lang="pt-BR" className={`${inter.variable} ${playfair.variable}`}>
       <head>
         <link rel="shortcut icon" href="/favicon.ico" />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
       </head>
       <body className="bg-white text-stone-900 font-sans antialiased selection:bg-primary-200/30 selection:text-primary-900 overflow-x-clip">
         {children}
