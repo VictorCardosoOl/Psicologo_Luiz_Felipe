@@ -67,7 +67,7 @@ const About: React.FC = () => {
             <div className="lg:col-span-6 flex flex-col justify-start">
               
               <TextReveal elementType="h2" className="text-4xl md:text-5xl lg:text-6xl font-serif font-medium text-stone-900 leading-[1] tracking-tight mb-8">
-                Construa autonomia para transformar os padrões que limitam sua vida.
+                Conheça o Psicólogo Luiz Felipe e construa autonomia para transformar os padrões que limitam sua vida.
               </TextReveal>
               
               <p className="reveal-text text-stone-600 text-lg lg:text-xl font-light leading-relaxed max-w-lg font-serif italic">
@@ -80,7 +80,7 @@ const About: React.FC = () => {
               <div className="image-reveal w-full max-w-[390px] md:max-w-[420px] aspect-[4/5] rounded-3xl overflow-hidden bg-stone-200 relative">
                 <Image
                   src="/images/about.png"
-                  alt="Luiz Felipe Braziliano De Oliveira"
+                  alt="Psicólogo Luiz Felipe em atendimento clínico"
                   fill
                   className="img-parallax-inner object-cover object-top"
                 />

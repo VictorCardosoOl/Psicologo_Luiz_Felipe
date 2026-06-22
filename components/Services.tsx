@@ -50,9 +50,9 @@ const Services: React.FC = () => {
                 {/* Header da Seção */}
                 <div className="header-trigger flex flex-col items-center text-center mb-16 gap-4">
                     <div className="reveal-header">
-                        <h3 className="text-4xl md:text-5xl font-serif font-medium text-stone-900 leading-[1.1] max-w-2xl">
-                            Caminhos para sua transformação
-                        </h3>
+                        <h2 className="text-4xl md:text-5xl font-serif font-medium text-stone-900 leading-[1.1] max-w-2xl">
+                            Abordagem terapêutica do Psicólogo Luiz Felipe
+                        </h2>
                     </div>
                 </div>
 

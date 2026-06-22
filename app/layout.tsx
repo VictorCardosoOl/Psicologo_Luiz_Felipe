@@ -6,13 +6,16 @@ const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
 const playfair = Playfair_Display({ subsets: ['latin'], variable: '--font-playfair' });
 
 export const metadata: Metadata = {
-  title: "Psicólogo Luiz Felipe Braziliano | Especialista em TCC",
-  description: "Busca um psicólogo? Luiz Felipe Braziliano oferece atendimento online e presencial em Terapia Cognitivo-Comportamental (TCC) focado em ansiedade, depressão e saúde mental.",
-  keywords: ["Psicólogo Luiz Felipe", "Psicólogo Luiz Felipe Braziliano", "Luiz Felipe Psicólogo", "Psicólogo", "TCC", "Terapia Cognitivo-Comportamental", "Ansiedade", "Depressão", "Terapia Online", "Saúde Mental"],
+  title: {
+    template: '%s | Psicólogo Luiz Felipe',
+    default: 'Psicólogo Luiz Felipe | Terapia Cognitivo-Comportamental', 
+  },
+  description: 'Atendimento psicológico clínico com o Psicólogo Luiz Felipe. Agende sua consulta para tratamento de ansiedade, depressão e desenvolvimento pessoal.',
+  keywords: ['psicólogo Luiz Felipe', 'terapia', 'psicólogo clínico', 'saúde mental'],
   openGraph: {
-    title: "Psicólogo Luiz Felipe Braziliano | Especialista em TCC",
-    description: "Inicie sua jornada de autoconhecimento com foco e clareza. Luiz Felipe é Psicólogo Clínico especialista em TCC.",
-    url: "https://seusite.com.br", // Recomenda-se trocar pelo domínio oficial
+    title: "Psicólogo Luiz Felipe | Terapia Cognitivo-Comportamental",
+    description: "Atendimento psicológico clínico com o Psicólogo Luiz Felipe. Agende sua consulta.",
+    url: "https://www.seudominio.com.br",
     type: "website",
     locale: "pt_BR",
   },
@@ -30,14 +33,11 @@ export default function RootLayout({
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Physician",
-    "name": "Psicólogo Luiz Felipe Braziliano",
-    "description": "Psicólogo Clínico especialista em Terapia Cognitivo-Comportamental (TCC)",
-    "url": "https://seusite.com.br", // Trocar depois
-    "medicalSpecialty": "Psychiatric",
-    "availableService": {
-      "@type": "MedicalTest",
-      "name": "Psicoterapia Online e Presencial"
-    }
+    "name": "Psicólogo Luiz Felipe",
+    "url": "https://www.seudominio.com.br",
+    "telephone": "SEU_NUMERO_AQUI",
+    "description": "Psicólogo clínico especialista em Terapia Cognitivo-Comportamental (TCC)",
+    "medicalSpecialty": "Psychiatric"
   };
 
   return (
