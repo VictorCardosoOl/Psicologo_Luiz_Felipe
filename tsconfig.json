@@ -21,6 +21,30 @@
     "paths": {
       "@/*": [
         "./*"
+      ],
+      "@psicologo/core": [
+        "./packages/core/src/index.ts"
+      ],
+      "@psicologo/core/*": [
+        "./packages/core/src/*"
+      ],
+      "@psicologo/application": [
+        "./packages/application/src/index.ts"
+      ],
+      "@psicologo/application/*": [
+        "./packages/application/src/*"
+      ],
+      "@psicologo/infra": [
+        "./packages/infra/src/index.ts"
+      ],
+      "@psicologo/infra/*": [
+        "./packages/infra/src/*"
+      ],
+      "@psicologo/ui": [
+        "./packages/ui/src/index.ts"
+      ],
+      "@psicologo/ui/*": [
+        "./packages/ui/src/*"
       ]
     },
     "allowImportingTsExtensions": true,

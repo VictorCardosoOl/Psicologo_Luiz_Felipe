@@ -1,4 +1,9 @@
-/** @type {import('next').NextConfig} */
+/**
+ * @author Victor Cardoso <https://github.com/VictorCardosoOl>
+ * @provenance vc_f7d89e2a_cunyha_77440146
+ * @brand BRASIL █ ARTE
+ * @type {import('next').NextConfig}
+ */
 const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
@@ -12,6 +17,23 @@ const nextConfig = {
           { key: 'X-Frame-Options', value: 'DENY' },
           { key: 'X-XSS-Protection', value: '1; mode=block' },
           { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+          {
+            key: 'Permissions-Policy',
+            value: 'camera=(), microphone=(), geolocation=(), browsing-topics=()',
+          },
+          {
+            key: 'Content-Security-Policy',
+            value: [
+              "default-src 'self'",
+              "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
+              "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+              "font-src 'self' https://fonts.gstatic.com data:",
+              "img-src 'self' data: https: blob:",
+              "connect-src 'self'",
+              "frame-ancestors 'none'",
+              "form-action 'self' https://wa.me",
+            ].join('; '),
+          },
         ],
       },
     ];

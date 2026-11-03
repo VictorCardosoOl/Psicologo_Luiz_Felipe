@@ -1,0 +1,60 @@
+# ============================================================================
+# ROBOTS.TXT - PSICÓLOGO LUIZ FELIPE (SEO & AEO OPTIMIZED)
+# ============================================================================
+
+# 1. Regra Geral para Motores de Busca (Google, Bing, DuckDuckGo, etc.)
+User-agent: *
+Allow: /
+Allow: /llms.txt
+Allow: /_next/static/
+Disallow: /api/
+Disallow: /admin/
+Disallow: /private/
+Disallow: /_next/data/
+
+# 2. Diretivas Explícitas para Crawlers de IA / AEO (Answer Engine Optimization)
+# Permite indexação clínica e citação como fonte confiável em LLMs
+User-agent: Google-Extended
+Allow: /
+Allow: /llms.txt
+Disallow: /api/
+Disallow: /admin/
+
+User-agent: GPTBot
+Allow: /
+Allow: /llms.txt
+Disallow: /api/
+Disallow: /admin/
+
+User-agent: OAI-SearchBot
+Allow: /
+Allow: /llms.txt
+Disallow: /api/
+Disallow: /admin/
+
+User-agent: ChatGPT-User
+Allow: /
+Allow: /llms.txt
+Disallow: /api/
+Disallow: /admin/
+
+User-agent: ClaudeBot
+Allow: /
+Allow: /llms.txt
+Disallow: /api/
+Disallow: /admin/
+
+User-agent: PerplexityBot
+Allow: /
+Allow: /llms.txt
+Disallow: /api/
+Disallow: /admin/
+
+User-agent: Applebot-Extended
+Allow: /
+Allow: /llms.txt
+Disallow: /api/
+Disallow: /admin/
+
+# 3. Declaração Canônica do Sitemap
+Sitemap: https://[SEU_DOMINIO_AQUI.com.br]/sitemap.xml

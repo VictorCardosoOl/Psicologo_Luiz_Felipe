@@ -14,6 +14,7 @@
   height: 100vh;
   z-index: 100;
   overflow: hidden;
+  pointer-events: none;
 }
 
 .staggered-menu-header {
@@ -23,8 +24,8 @@
   width: 100%;
   display: flex;
   align-items: center;
-  justify-content: flex-end; /* Alterado para alinhar à direita sem logo */
-  padding: 1.5rem 1rem; /* Ajustado para alinhar com a altura do Header */
+  justify-content: flex-end;
+  padding: 1.5rem 1rem;
   background: transparent;
   pointer-events: none;
   z-index: 110;
@@ -142,8 +143,12 @@
   padding: 6em 2em 2em 2em;
   overflow-y: auto;
   z-index: 10;
-  pointer-events: auto;
+  pointer-events: none;
   opacity: 0;
+}
+
+.staggered-menu-wrapper[data-open] .staggered-menu-panel {
+  pointer-events: auto;
 }
 
 [data-position='left'] .staggered-menu-panel {

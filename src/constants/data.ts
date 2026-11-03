@@ -1,12 +1,16 @@
-import { AnxietyType, BlogPost, NavigationLink, SymptomScenario, ServiceItem } from '../../types';
+/**
+ * @author Victor Cardoso <https://github.com/VictorCardosoOl>
+ * @provenance vc_f7d89e2a_cunyha_77440146
+ * @brand BRASIL █ ARTE
+ */
+
+import { NavigationLink, SymptomScenario, ServiceItem, FAQItem } from '../../types/models';
 
 // ==========================================
 // CONSTANTS & CONFIGURATION
 // ==========================================
 export const WHATSAPP_NUMBER = "5511945182364";
-export const WHATSAPP_DEFAULT_MESSAGE = encodeURIComponent("Olá Felipe, tudo bem?\nPara qual data possui disponibilidade de agendamento?");
 export const WHATSAPP_AVAILABILITY_MESSAGE = encodeURIComponent("Olá Felipe, gostaria de ver a disponibilidade de horários.");
-export const WHATSAPP_LINK_DEFAULT = `https://wa.me/${WHATSAPP_NUMBER}?text=${WHATSAPP_DEFAULT_MESSAGE}`;
 export const WHATSAPP_LINK_AVAILABILITY = `https://wa.me/${WHATSAPP_NUMBER}?text=${WHATSAPP_AVAILABILITY_MESSAGE}`;
 
 export const INSTAGRAM_LINK = "https://www.instagram.com/psico.luizfelipe?igsh=cmpodGpueWJzaWdx";
@@ -18,42 +22,7 @@ export const navLinks: NavigationLink[] = [
   { label: 'Abordagem (TCC)', href: '#methodology' },
   { label: 'Sobre Mim', href: '#about' },
   { label: 'Serviços', href: '#services' },
-  { label: 'Blog', href: '#blog' },
   { label: 'Contato', href: '#contact' },
-];
-
-export const ebooksList = [
-  "Guia: Vencendo a Ansiedade",
-  "Ebook: Higiene do Sono",
-  "Manual: Primeiros Passos na TCC"
-];
-
-// Seção de Ansiedade
-export const anxietyTypes: AnxietyType[] = [
-  {
-    title: "Ansiedade Generalizada (TAG)",
-    shortDesc: "Preocupação excessiva e persistente.",
-    symptoms: ["Tensão muscular constante", "Irritabilidade", "Dificuldade para dormir", "Fadiga excessiva"],
-    icon: "cloud-rain"
-  },
-  {
-    title: "Fobia Social",
-    shortDesc: "Medo intenso de interações sociais.",
-    symptoms: ["Medo de julgamento", "Evitação de eventos sociais", "Taquicardia em público", "Medo de falar"],
-    icon: "users"
-  },
-  {
-    title: "Síndrome do Pânico",
-    shortDesc: "Crises repentinas de medo intenso.",
-    symptoms: ["Sensação de morte iminente", "Falta de ar", "Tontura", "Despersonalização"],
-    icon: "zap"
-  },
-  {
-    title: "Burnout",
-    shortDesc: "Esgotamento profissional extremo.",
-    symptoms: ["Cansaço mental", "Desmotivação", "Cinismo", "Queda de rendimento"],
-    icon: "activity"
-  }
 ];
 
 // Cenários de Transtornos
@@ -217,7 +186,7 @@ export const scenarios: SymptomScenario[] = [
     triggerPhrase: "Não consigo tomar decisões sozinho e sempre duvido do que escolho",
     disorderName: "Insegurança Crônica",
     description: "Cada pequena escolha se torna um dilema. Você busca a opinião de todos, teme errar e se sente incapaz de confiar no seu próprio julgamento. Essa indecisão trava sua vida e faz com que você se sinta dependente da validação externa para se sentir minimamente seguro.",
-    tccApproach: "Fortalecemos o o seu \"músculo\" da autoconfiança. Vamos identificar as crenças que te fazem duvidar de si e praticar tomadas de decisão graduais, para que você reconheça sua própria sabedoria e se sinta dono(a) do seu caminho.",
+    tccApproach: "Fortalecemos o seu \"músculo\" da autoconfiança. Vamos identificar as crenças que te fazem duvidar de si e praticar tomadas de decisão graduais, para que você reconheça sua própria sabedoria e se sinta dono(a) do seu caminho.",
     icon: "help-circle",
     colorClass: "text-cyan-700",
     bgClass: "bg-cyan-50",
@@ -236,7 +205,7 @@ export const servicesList: ServiceItem[] = [
     tccRole: "A TCC ajuda a identificar gatilhos e ensina técnicas de regulação emocional e questionamento de pensamentos catastróficos.",
     actionText: "Quero cuidar da minha ansiedade",
     actionLink: WHATSAPP_LINK_AVAILABILITY,
-    imageUrl: "/images/anxiety.png",
+    imageUrl: "/images/anxiety.webp",
     colorClass: "group-hover:text-primary-600 border-primary-100 hover:border-primary-300"
   },
   {
@@ -248,7 +217,7 @@ export const servicesList: ServiceItem[] = [
     tccRole: "Trabalhamos juntos para quebrar o ciclo de inatividade e ressignificar as crenças negativas sobre si e o futuro.",
     actionText: "Quero voltar a me sentir bem",
     actionLink: WHATSAPP_LINK_AVAILABILITY,
-    imageUrl: "/images/depression.png",
+    imageUrl: "/images/depression.webp",
     colorClass: "group-hover:text-rose-500 border-rose-100 hover:border-rose-300"
   },
   {
@@ -260,63 +229,13 @@ export const servicesList: ServiceItem[] = [
     tccRole: "Estratégias práticas para estabelecer limites saudáveis e recuperar a energia profissional e pessoal.",
     actionText: "Preciso de ajuda com Burnout",
     actionLink: WHATSAPP_LINK_AVAILABILITY,
-    imageUrl: "/images/burnout.png",
+    imageUrl: "/images/burnout.webp",
     colorClass: "group-hover:text-amber-500 border-amber-100 hover:border-amber-300"
   }
 ];
 
-// Blog Posts
-export const blogPosts: BlogPost[] = [
-  {
-    id: '1',
-    title: "Como diferenciar tristeza de depressão?",
-    excerpt: "Entenda os sinais de alerta e quando é o momento certo de procurar ajuda profissional.",
-    date: "12 Out, 2023",
-    readTime: "5 min",
-    category: "Depressão",
-    content: `
-      <p>Sentir tristeza é uma reação natural a perdas ou frustrações. No entanto, quando esse sentimento persiste por semanas, afeta o sono, o apetite e tira o prazer de atividades que antes eram prazerosas, podemos estar diante de um quadro depressivo.</p>
-      <h3>Principais Sinais</h3>
-      <ul>
-        <li>Perda de interesse (anedonia)</li>
-        <li>Alterações bruscas de peso</li>
-        <li>Insônia ou hipersonia</li>
-        <li>Fadiga constante</li>
-      </ul>
-      <p>A TCC ajuda a identificar os pensamentos automáticos negativos que sustentam esse estado e propõe ativação comportamental gradual.</p>
-    `
-  },
-  {
-    id: '2',
-    title: "5 Técnicas de TCC para Ansiedade",
-    excerpt: "Ferramentas práticas que você pode aplicar no seu dia a dia para retomar o controle.",
-    date: "28 Set, 2023",
-    readTime: "7 min",
-    category: "Ansiedade",
-    content: `
-      <p>A ansiedade muitas vezes vem do medo do futuro ou da necessidade de controle. Aqui estão 5 técnicas rápidas:</p>
-      <ol>
-        <li><strong>Respiração Diafragmática:</strong> Acalma o sistema nervoso autônomo.</li>
-        <li><strong>Registro de Pensamentos:</strong> Escreva o que passou pela sua cabeça quando a ansiedade aumentou.</li>
-        <li><strong>Questionamento Socrático:</strong> Pergunte-se: "Que provas eu tenho de que isso vai acontecer?"</li>
-        <li><strong>A técnica dos 5 sentidos:</strong> Liste 5 coisas que vê, 4 que toca, 3 que ouve... para voltar ao presente.</li>
-        <li><strong>Horário da Preocupação:</strong> Reserve 15 min do dia para se preocupar, e não o dia todo.</li>
-      </ol>
-    `
-  },
-  {
-    id: '3',
-    title: "Autoconhecimento e Relações",
-    excerpt: "Por que entender suas emoções melhora seus relacionamentos afetivos e profissionais.",
-    date: "15 Set, 2023",
-    readTime: "4 min",
-    category: "Autoconhecimento",
-    content: "<p>Muitas vezes reagimos no automático com base em feridas passadas. O autoconhecimento permite pausar antes de reagir, melhorando a comunicação e a empatia.</p>"
-  }
-];
-
 // FAQs
-export const faqs = [
+export const faqs: FAQItem[] = [
   { q: "Como saber se eu realmente preciso de terapia?", a: "Não é preciso estar em uma crise extrema para buscar ajuda. A terapia é indicada quando você sente que suas emoções estão impactando seu dia a dia, quando deseja entender padrões repetitivos, lidar com mudanças ou simplesmente busca autoconhecimento. Se algo dói em você — seja uma angústia, um luto ou uma dificuldade de relacionamento — a terapia é um espaço seguro para você." },
   { q: "Quanto tempo dura o tratamento?", a: "A terapia é um processo singular. A duração depende da sua demanda, do seu ritmo de abertura e do objetivo que traçamos juntos. Meu foco é sempre promover a sua autonomia, para que você desenvolva ferramentas próprias para lidar com a vida, no tempo que for necessário para você se sentir seguro(a)." },
   { q: "Tudo o que eu falar será mantido em segredo?", a: "O sigilo profissional é a base do trabalho e um pilar ético absoluto, protegido pelo Código de Ética do Psicólogo. Este é um espaço livre de julgamentos, onde sua privacidade é totalmente preservada." },

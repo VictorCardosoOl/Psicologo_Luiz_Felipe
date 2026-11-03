@@ -20,14 +20,15 @@
   }
 
   html {
-    scroll-behavior: initial; /* Lenis controls scroll */
-    scroll-padding-top: 120px;
+    scroll-behavior: auto; /* Lenis controls smooth scroll */
+    scroll-padding-top: 96px;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
   }
 
-  html.lenis, html.lenis body {
+  html.lenis,
+  html.lenis body {
     height: auto;
   }
 
@@ -35,14 +36,23 @@
     scroll-behavior: auto !important;
   }
 
-  .lenis.lenis-smooth [data-lenis-prevent] {
+  .lenis.lenis-smooth [data-lenis-prevent],
+  .lenis [data-lenis-prevent-wheel],
+  .lenis [data-lenis-prevent-touch] {
     overscroll-behavior: contain;
+  }
+
+  .lenis:not(.lenis-autoToggle).lenis-stopped {
+    overflow: clip;
+  }
+
+  .lenis.lenis-smooth iframe {
+    pointer-events: none;
   }
   
   body {
     background-color: var(--bg-primary);
     color: var(--text-primary);
-    /* Removido overflow-x-hidden para melhor suporte ao Lenis */
   }
 
   /* Typography Refinements */
@@ -59,6 +69,12 @@
   .container-custom {
     @apply max-w-screen-2xl mx-auto px-6 sm:px-12 lg:px-20;
   }
+
+  /* Proteção visual básica contra arrasto indevido de imagens e selos */
+  img {
+    -webkit-user-drag: none;
+    user-select: none;
+  }
 }
 
 @layer utilities {
@@ -70,24 +86,19 @@
     perspective: 1000px;
   }
 
-  /* Hide scrollbar for Chrome, Safari and Opera */
+  /* Textura de ruído granulada reutilizável (DRY) */
+  .bg-noise-overlay {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.15'/%3E%3C/svg%3E");
+  }
+
+  /* Hide scrollbar for Chrome, Safari and Opera only when explicitly requested */
   .no-scrollbar::-webkit-scrollbar {
     display: none;
   }
 
-  /* Hide scrollbar for IE, Edge and Firefox */
+  /* Hide scrollbar for IE, Edge and Firefox only when explicitly requested */
   .no-scrollbar {
     -ms-overflow-style: none;  /* IE and Edge */
     scrollbar-width: none;  /* Firefox */
-  }
-
-  /* Apply globally if needed */
-  ::-webkit-scrollbar {
-    display: none;
-  }
-  
-  html, body {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
   }
 }

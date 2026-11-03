@@ -9,15 +9,16 @@ export function useScroll() {
   useEffect(() => {
     const updateScroll = () => {
       const currentScrollY = window.scrollY;
+      const scrollDelta = currentScrollY - lastScrollY.current;
 
-      setIsVisible((prev) => {
-        if (currentScrollY < 500) return false;
-        if (currentScrollY > lastScrollY.current) return false;
-        return true;
-      });
+      if (currentScrollY <= 80) {
+        setIsVisible(true);
+      } else if (Math.abs(scrollDelta) >= 6) {
+        setIsVisible(scrollDelta < 0);
+      }
 
       const isCurrentlyScrolled = currentScrollY > 10;
-      setScrolled((prev) => prev !== isCurrentlyScrolled ? isCurrentlyScrolled : prev);
+      setScrolled((prev) => (prev !== isCurrentlyScrolled ? isCurrentlyScrolled : prev));
 
       lastScrollY.current = currentScrollY;
       ticking.current = false;
@@ -31,7 +32,6 @@ export function useScroll() {
     };
 
     window.addEventListener('scroll', onScroll, { passive: true });
-    // Run once on mount to set initial state
     updateScroll();
 
     return () => window.removeEventListener('scroll', onScroll);

@@ -1,51 +1,48 @@
 "use client";
 
-import React, { useLayoutEffect, useRef } from 'react';
+import React, { useRef } from 'react';
+import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { Sparkles } from 'lucide-react';
 
 gsap.registerPlugin(ScrollTrigger);
 
 const Methodology: React.FC = () => {
   const containerRef = useRef<HTMLElement>(null);
 
-  useLayoutEffect(() => {
-    const ctx = gsap.context(() => {
-      // Intro Reveal
-      gsap.from(".reveal-text", {
-        y: 40,
-        opacity: 0,
-        duration: 1,
-        stagger: 0.1,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: ".intro-trigger",
-          start: "top 80%",
-        }
-      });
+  useGSAP(() => {
+    // Intro Reveal
+    gsap.from('.reveal-text', {
+      y: 40,
+      opacity: 0,
+      duration: 1,
+      stagger: 0.1,
+      ease: 'power3.out',
+      scrollTrigger: {
+        trigger: '.intro-trigger',
+        start: 'top 80%',
+      }
+    });
 
-      // Pillars Stagger
-      gsap.from(".pillar-item", {
-        y: 40,
-        opacity: 0,
-        duration: 1,
-        stagger: 0.15,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: ".pillars-trigger",
-          start: "top 80%",
-        }
-      });
-    }, containerRef);
-    return () => ctx.revert();
-  }, []);
+    // Pillars Stagger
+    gsap.from('.pillar-item', {
+      y: 40,
+      opacity: 0,
+      duration: 1,
+      stagger: 0.15,
+      ease: 'power3.out',
+      scrollTrigger: {
+        trigger: '.pillars-trigger',
+        start: 'top 80%',
+      }
+    });
+  }, { scope: containerRef });
 
   return (
-    <section ref={containerRef} id="methodology" className="pt-16 md:pt-24 pb-8 md:pb-12 bg-white relative overflow-hidden">
+    <section ref={containerRef} id="methodology" aria-labelledby="methodology-heading" className="pt-16 md:pt-24 pb-8 md:pb-12 bg-white relative overflow-hidden">
       
       {/* Elemento Decorativo de Fundo */}
-      <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-stone-300 to-transparent opacity-50"></div>
+      <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-stone-300 to-transparent opacity-50" aria-hidden="true"></div>
 
       <div className="w-full px-6 lg:px-12 relative">
         
@@ -53,9 +50,9 @@ const Methodology: React.FC = () => {
         <div className="intro-trigger grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 mb-32 items-start">
 
           {/* Left: How it works */}
-          <div className="space-y-8">
+          <article className="space-y-8">
             <div className="reveal-text">
-              <h2 className="text-4xl md:text-5xl lg:text-6xl font-serif font-light text-stone-900 leading-[1.1] tracking-tight">
+              <h2 id="methodology-heading" className="text-4xl md:text-5xl lg:text-6xl font-serif font-light text-stone-900 leading-[1.1] tracking-tight">
                 Como funciona a <br /><span className="italic font-medium">psicoterapia?</span>
               </h2>
             </div>
@@ -67,16 +64,16 @@ const Methodology: React.FC = () => {
               <p className="reveal-text">
                 Utilizo a <strong className="font-medium">Terapia Cognitivo-Comportamental (TCC)</strong> como base. Esta é uma abordagem ativa e cientificamente validada, onde trabalhamos de forma colaborativa para entender como seus pensamentos influenciam suas emoções e comportamentos.
               </p>
-              <div className="reveal-text pt-6 mt-6 border-t border-stone-200">
+              <blockquote className="reveal-text pt-6 mt-6 border-t border-stone-200 m-0">
                 <p className="text-stone-600 font-serif italic text-xl md:text-2xl leading-snug">
                   "O objetivo não é apenas aliviar o sofrimento, mas construir autonomia para que você se torne seu próprio terapeuta."
                 </p>
-              </div>
+              </blockquote>
             </div>
-          </div>
+          </article>
 
           {/* Right: Importance */}
-          <div className="space-y-8 lg:mt-24">
+          <article className="space-y-8 lg:mt-24">
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-serif font-light text-stone-900 mb-8 leading-snug">
               Por que cuidar da <br /><span className="italic">saúde mental?</span>
             </h2>
@@ -88,7 +85,7 @@ const Methodology: React.FC = () => {
                 Muitas vezes, carregamos pesos que não precisamos carregar sozinhos. A terapia oferece ferramentas para aliviar essa carga, permitindo que você tome decisões mais alinhadas com quem você realmente é.
               </p>
             </div>
-          </div>
+          </article>
 
         </div>
 
@@ -115,19 +112,19 @@ const Methodology: React.FC = () => {
                 signature: "Fase 3: Ressignificar"
               }
             ].map((item, idx) => (
-              <div
+              <article
                 key={idx}
                 className="pillar-item flex flex-col h-full"
               >
                 <p className="text-stone-800 leading-[1.8] font-serif text-lg lg:text-xl font-light flex-grow mb-8 text-justify md:text-left">
                   "{item.text}"
                 </p>
-                <div className="mt-auto">
+                <footer className="mt-auto">
                   <p className="text-stone-500 italic text-sm md:text-base font-serif">
                     - {item.signature}
                   </p>
-                </div>
-              </div>
+                </footer>
+              </article>
             ))}
           </div>
         </div>

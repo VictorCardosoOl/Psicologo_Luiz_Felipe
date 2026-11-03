@@ -1,9 +1,10 @@
 "use client";
 
-import React, { useState, useLayoutEffect, useRef } from 'react';
+import React, { useState, useRef } from 'react';
 import { Minus, Plus } from 'lucide-react';
 import { faqs } from '../src/constants/data';
 import gsap from 'gsap';
+import { useGSAP } from '@gsap/react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -11,57 +12,65 @@ gsap.registerPlugin(ScrollTrigger);
 const FAQ: React.FC = () => {
   const containerRef = useRef<HTMLElement>(null);
   const [activeIdx, setActiveIdx] = useState<number | null>(null);
-  const filteredFaqs = faqs;
 
-  useLayoutEffect(() => {
-    const ctx = gsap.context(() => {
-      gsap.from(".faq-item", {
-        y: 20,
-        opacity: 0,
-        duration: 0.5,
-        stagger: 0.05,
-        ease: "power2.out",
-        scrollTrigger: {
-          trigger: ".faq-list",
-          start: "top bottom", // Immediate
-        }
-      });
-    }, containerRef);
-    return () => ctx.revert();
-  }, []);
+  useGSAP(() => {
+    gsap.from(".faq-item", {
+      y: 20,
+      opacity: 0,
+      duration: 0.5,
+      stagger: 0.05,
+      ease: "power2.out",
+      scrollTrigger: {
+        trigger: ".faq-list",
+        start: "top bottom",
+      }
+    });
+  }, { scope: containerRef });
 
   return (
-    <section ref={containerRef} className="pt-0 md:pt-0 pb-0 bg-white relative z-10">
+    <section ref={containerRef} id="faq" aria-labelledby="faq-heading" className="pt-0 md:pt-0 pb-0 bg-white relative z-10">
       <div className="w-full px-6 lg:px-12">
         
-        <div className="mb-8">
-          <h2 className="text-4xl md:text-5xl font-serif font-medium text-stone-900 tracking-tight">
+        <header className="mb-8">
+          <h2 id="faq-heading" className="text-4xl md:text-5xl font-serif font-medium text-stone-900 tracking-tight">
             Dúvidas Comuns
           </h2>
-        </div>
+        </header>
 
         {/* FAQs Grid */}
         <div className="faq-list grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-8">
-          {filteredFaqs.map((item, idx) => (
-            <div key={idx} className="faq-item border-t border-slate-200 pt-8 pb-4 h-fit">
-              <button
-                onClick={() => setActiveIdx(activeIdx === idx ? null : idx)}
-                className="w-full flex justify-between items-start text-left group"
+          {faqs.map((item, idx) => (
+            <article key={idx} className="faq-item border-t border-slate-200 pt-8 pb-4 h-fit">
+              <h3 className="m-0">
+                <button
+                  onClick={() => {
+                    setActiveIdx(activeIdx === idx ? null : idx);
+                    setTimeout(() => ScrollTrigger.refresh(), 320);
+                  }}
+                  aria-expanded={activeIdx === idx}
+                  aria-controls={`faq-answer-${idx}`}
+                  className="w-full flex justify-between items-start text-left group focus:outline-none focus:ring-2 focus:ring-stone-900 rounded p-1"
+                >
+                  <span className="font-semibold text-slate-900 pr-6 text-lg">{item.q}</span>
+                  {activeIdx === idx ? 
+                    <Minus className="text-slate-400 shrink-0 mt-1 transition-colors group-hover:text-slate-900" size={20} aria-hidden="true" /> : 
+                    <Plus className="text-slate-400 shrink-0 mt-1 transition-colors group-hover:text-slate-900" size={20} aria-hidden="true" />
+                  }
+                </button>
+              </h3>
+              <div 
+                id={`faq-answer-${idx}`}
+                role="region"
+                aria-label={item.q}
+                className={`grid transition-all duration-300 ease-in-out ${activeIdx === idx ? 'grid-rows-[1fr] opacity-100 mt-4' : 'grid-rows-[0fr] opacity-0 mt-0'}`}
               >
-                <span className="font-semibold text-slate-900 pr-6 text-lg">{item.q}</span>
-                {activeIdx === idx ? 
-                  <Minus className="text-slate-400 shrink-0 mt-1 transition-colors group-hover:text-slate-900" size={20} /> : 
-                  <Plus className="text-slate-400 shrink-0 mt-1 transition-colors group-hover:text-slate-900" size={20} />
-                }
-              </button>
-              <div className={`grid transition-all duration-300 ease-in-out ${activeIdx === idx ? 'grid-rows-[1fr] opacity-100 mt-4' : 'grid-rows-[0fr] opacity-0 mt-0'}`}>
                 <div className="overflow-hidden">
-                  <div className="text-slate-600 leading-relaxed text-base pb-2">
+                  <p className="text-slate-600 leading-relaxed text-base pb-2 m-0">
                     {item.a}
-                  </div>
+                  </p>
                 </div>
               </div>
-            </div>
+            </article>
           ))}
         </div>
       </div>

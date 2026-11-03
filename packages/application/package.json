@@ -1,0 +1,12 @@
+{
+  "name": "@psicologo/application",
+  "version": "1.0.0",
+  "private": true,
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "dependencies": {
+    "@psicologo/core": "*",
+    "zod": "^3.23.8 || ^4.0.0"
+  }
+}
+

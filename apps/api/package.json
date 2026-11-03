@@ -1,0 +1,16 @@
+{
+  "name": "@psicologo/api",
+  "version": "1.0.0",
+  "private": true,
+  "main": "./src/index.ts",
+  "scripts": {
+    "dev": "node src/index.js",
+    "build": "tsc"
+  },
+  "dependencies": {
+    "@psicologo/core": "*",
+    "@psicologo/application": "*",
+    "@psicologo/infra": "*"
+  }
+}
+

@@ -13,7 +13,6 @@ const About: React.FC = () => {
   const containerRef = useRef<HTMLElement>(null);
 
   useGSAP(() => {
-    // Text Reveal for minor texts
     gsap.from(".reveal-text", {
       y: 30,
       opacity: 0,
@@ -26,7 +25,6 @@ const About: React.FC = () => {
       }
     });
 
-    // Image Reveal 
     gsap.from(".image-reveal", {
       scale: 0.95,
       opacity: 0,
@@ -38,7 +36,6 @@ const About: React.FC = () => {
       }
     });
 
-    // Parallax inner image
     gsap.fromTo(".img-parallax-inner", 
       { yPercent: -5 },
       {
@@ -55,7 +52,7 @@ const About: React.FC = () => {
   }, { scope: containerRef });
 
   return (
-    <section ref={containerRef} id="about" className="pt-8 md:pt-12 pb-8 md:pb-16 bg-white relative z-10">
+    <section ref={containerRef} id="about" aria-label="Sobre o Psicólogo Luiz Felipe" className="pt-8 md:pt-12 pb-8 md:pb-16 bg-white relative z-10">
       <div className="w-full px-6 lg:px-12">
         {/* Main Card */}
         <div className="card-trigger bg-white rounded-[2rem] md:rounded-[3rem] py-8 md:py-12 lg:py-16 flex flex-col gap-12 lg:gap-16">
@@ -77,36 +74,37 @@ const About: React.FC = () => {
 
             {/* Right Image */}
             <div className="lg:col-span-6 flex justify-center lg:justify-end">
-              <div className="image-reveal w-full max-w-[390px] md:max-w-[420px] aspect-[4/5] rounded-3xl overflow-hidden bg-stone-200 relative">
+              <figure className="image-reveal w-full max-w-[390px] md:max-w-[420px] aspect-[4/5] rounded-3xl overflow-hidden bg-stone-200 relative m-0">
                 <Image
-                  src="/images/about.png"
-                  alt="Psicólogo Luiz Felipe em atendimento clínico"
+                  src="/images/about.webp"
+                  alt="Retrato do Psicólogo Clínico Luiz Felipe Braziliano De Oliveira (CRP 06/181948)"
                   fill
+                  sizes="(max-width: 768px) 100vw, 420px"
                   className="img-parallax-inner object-cover object-top"
                 />
-              </div>
+              </figure>
             </div>
             
           </div>
 
           {/* Divider */}
-          <div className="h-px w-full bg-stone-200"></div>
+          <div className="h-px w-full bg-stone-200" aria-hidden="true"></div>
 
           {/* Bottom Half: 3 Columns */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-12 lg:gap-16">
             
             {/* Col 1 */}
-            <div className="flex flex-col gap-4 reveal-text">
+            <article className="flex flex-col gap-4 reveal-text">
               <h3 className="text-2xl font-serif font-medium text-stone-900 border-b border-stone-200 pb-4">QUEM SOU</h3>
               <ul className="text-stone-700 font-light space-y-3 mt-2 list-disc list-inside marker:text-stone-400">
                 <li>Psicólogo Clínico</li>
                 <li>Atendimento Virtual (Brasil/Mundo)</li>
                 <li>Registro: CRP 06/181948</li>
               </ul>
-            </div>
+            </article>
 
             {/* Col 2 */}
-            <div className="flex flex-col gap-4 reveal-text">
+            <article className="flex flex-col gap-4 reveal-text">
               <h3 className="text-2xl font-serif font-medium text-stone-900 border-b border-stone-200 pb-4">FOCO CLÍNICO</h3>
               <ul className="text-stone-700 font-light space-y-3 mt-2 list-disc list-inside marker:text-stone-400">
                 <li>Transtornos de Ansiedade</li>
@@ -115,15 +113,15 @@ const About: React.FC = () => {
                 <li>Dependência Emocional</li>
                 <li>Burnout e Estresse crônico</li>
               </ul>
-            </div>
+            </article>
 
             {/* Col 3 */}
-            <div className="flex flex-col gap-4 reveal-text">
+            <article className="flex flex-col gap-4 reveal-text">
               <h3 className="text-2xl font-serif font-medium text-stone-900 border-b border-stone-200 pb-4">A ABORDAGEM</h3>
               <p className="text-stone-700 font-light mt-2 leading-relaxed">
                 Terapia Cognitivo-Comportamental (TCC). Uma abordagem validada cientificamente, totalmente focada na resolução de problemas do presente e no desenvolvimento prático de habilidades emocionais.
               </p>
-            </div>
+            </article>
 
           </div>
 
