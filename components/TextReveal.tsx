@@ -1,65 +1,76 @@
 "use client";
 
-import React, { useRef } from 'react';
-import gsap from 'gsap';
-import { useGSAP } from '@gsap/react';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-
-gsap.registerPlugin(ScrollTrigger);
+import React from 'react';
+import { motion } from 'motion/react';
+import { SPRING_TEXT_REVEAL } from '../src/utils/motionTokens';
 
 interface TextRevealProps {
-    children: string; // Restringindo para string para facilitar o split
-    className?: string;
-    elementType?: React.ElementType;
+  children: string;
+  className?: string;
+  elementType?: React.ElementType;
 }
 
-const TextReveal: React.FC<TextRevealProps> = ({ children, className = "", elementType: Component = "div" }) => {
-    const textRef = useRef<HTMLElement>(null);
+const containerVariants = {
+  hidden: {},
+  visible: {
+    transition: {
+      staggerChildren: 0.12,
+    },
+  },
+};
 
-    // Fazemos o split de forma nativa e rápida no React
-    // Prevenindo erro letal caso children venha como array pelo compilador React
-    const textContent = Array.isArray(children) ? children.join('') : typeof children === 'string' ? children : String(children);
-    const words = textContent.split(" ");
+const wordVariants = {
+  hidden: {
+    y: '110%',
+    opacity: 0,
+  },
+  visible: {
+    y: '0%',
+    opacity: 1,
+    transition: SPRING_TEXT_REVEAL,
+  },
+};
 
-    useGSAP(() => {
-        if (!textRef.current) return;
+const TextReveal: React.FC<TextRevealProps> = ({
+  children,
+  className = '',
+  elementType: Component = 'div',
+}) => {
+  const textContent = Array.isArray(children)
+    ? children.join('')
+    : typeof children === 'string'
+      ? children
+      : String(children);
+  const words = textContent.split(' ');
 
-        gsap.fromTo(
-            ".word-inner",
-            { yPercent: 120, rotateZ: 2, opacity: 0 },
-            {
-                yPercent: 0,
-                opacity: 1,
-                rotateZ: 0,
-                duration: 1.4,
-                stagger: 0.03,
-                ease: "expo.out",
-                scrollTrigger: {
-                    trigger: textRef.current,
-                    start: "top 85%",
-                }
-            }
-        );
-    }, { scope: textRef });
-
-    return (
-        <Component className={className} ref={textRef}>
-            <span className="sr-only">{children}</span>
-            <span aria-hidden="true" className="inline-block">
-                {words.map((word, index) => (
-                    <span 
-                        key={index} 
-                        className="inline-block overflow-hidden align-top"
-                        style={{ paddingBottom: '0.2em', marginBottom: '-0.2em' }}
-                    >
-                        <span className="word-inner inline-block origin-bottom-left">
-                            {word}&nbsp;
-                        </span>
-                    </span>
-                ))}
-            </span>
-        </Component>
-    );
+  return (
+    <Component className={className}>
+      <span className="sr-only">{textContent}</span>
+      <motion.span
+        aria-hidden="true"
+        className="inline-block"
+        variants={containerVariants}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.25 }}
+      >
+        {words.map((word, index) => (
+          <span
+            key={index}
+            className="inline-block overflow-hidden align-top"
+            style={{ paddingBottom: '0.18em', marginBottom: '-0.18em' }}
+          >
+            <motion.span
+              variants={wordVariants}
+              className="inline-block origin-bottom-left will-change-transform"
+            >
+              {word}&nbsp;
+            </motion.span>
+          </span>
+        ))}
+      </motion.span>
+    </Component>
+  );
 };
 
 export default TextReveal;

@@ -4,40 +4,61 @@
  * @brand BRASIL █ ARTE
  */
 
-import React from 'react';
+import React, { Suspense, lazy } from 'react';
 import Navbar from '../components/Navbar';
 import Hero from '../components/Hero';
-import Footer from '../components/Footer';
 import ChatWidget from '../components/ChatWidget';
 import SmoothScrollLayout from '../components/SmoothScrollLayout';
-import CommonDisorders from '../components/CommonDisorders';
-import Methodology from '../components/Methodology';
-import About from '../components/About';
-import Services from '../components/Services';
-import FAQ from '../components/FAQ';
+import GrainBackground from '../components/GrainBackground';
+import ScrollProgress from '../components/ScrollProgress';
+import Preloader from '../components/Preloader';
+import { PageTransitionProvider } from '../components/PageTransition';
 import { ModalProvider } from '../src/context/ModalContext';
+
+// Fast LCP: Keep Navbar & Hero static; lazy-load below-the-fold sections
+const CommonDisorders = lazy(() => import('../components/CommonDisorders'));
+const Methodology = lazy(() => import('../components/Methodology'));
+const About = lazy(() => import('../components/About'));
+const Services = lazy(() => import('../components/Services'));
+const FAQ = lazy(() => import('../components/FAQ'));
+const Footer = lazy(() => import('../components/Footer'));
 
 export default function Home() {
   return (
     <ModalProvider>
-      <div className="min-h-screen bg-white font-sans text-stone-900 transition-all duration-300 selection:bg-primary-100 selection:text-primary-900">
-        <Navbar />
+      <SmoothScrollLayout>
+        <PageTransitionProvider>
+          <div className="min-h-screen bg-white font-sans text-stone-900 transition-colors duration-300 selection:bg-stone-200 selection:text-stone-950">
+            <Preloader />
+            <GrainBackground />
+            <ScrollProgress />
+            <Navbar />
 
-        <SmoothScrollLayout>
-          <main className="relative">
-            <Hero />
-            <CommonDisorders />
-            <Methodology />
-            <About />
-            <Services />
-            <FAQ />
-          </main>
-          <Footer />
-        </SmoothScrollLayout>
+            <main className="relative z-10">
+              <Hero />
+              <Suspense
+                fallback={
+                  <div className="container-custom py-24" aria-hidden="true">
+                    <div className="h-px w-full bg-stone-200 animate-pulse" />
+                  </div>
+                }
+              >
+                <CommonDisorders />
+                <Methodology />
+                <About />
+                <Services />
+                <FAQ />
+              </Suspense>
+            </main>
 
-        <ChatWidget />
-      </div>
+            <Suspense fallback={null}>
+              <Footer />
+            </Suspense>
+
+            <ChatWidget />
+          </div>
+        </PageTransitionProvider>
+      </SmoothScrollLayout>
     </ModalProvider>
   );
 }
-

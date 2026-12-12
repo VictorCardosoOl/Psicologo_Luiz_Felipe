@@ -6,25 +6,31 @@
   :root {
     /* Design System Core Variables */
     --bg-primary: #ffffff;
-    --bg-secondary: #f5f5f4; /* Equivalent to stone-100 */
-    --bg-tertiary: #e7e5e4; /* Equivalent to stone-200 */
+    --bg-secondary: #f5f5f4;
+    --bg-tertiary: #e7e5e4;
     
-    --text-primary: #1c1917; /* Equivalent to stone-900 */
-    --text-secondary: #57534e; /* Equivalent to stone-600 */
-    --text-muted: #a8a29e; /* Equivalent to stone-400 */
+    --text-primary: #1c1917;
+    --text-secondary: #57534e;
+    --text-muted: #a8a29e;
     
-    --border-color: #d6d3d1; /* Equivalent to stone-300 */
+    --border-color: #d6d3d1;
     
     --font-editorial: 'Playfair Display', serif;
     --font-base: 'Playfair Display', serif;
+
+    /* Heavy Luxury Motion Easing Tokens */
+    --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-cinematic: cubic-bezier(0.76, 0, 0.24, 1);
   }
 
   html {
-    scroll-behavior: auto; /* Lenis controls smooth scroll */
-    scroll-padding-top: 96px;
+    scroll-behavior: auto;
+    scroll-padding-top: 88px;
+    overflow-x: clip;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
+    -webkit-text-size-adjust: 100%;
   }
 
   html.lenis,
@@ -42,8 +48,9 @@
     overscroll-behavior: contain;
   }
 
+  .lenis.lenis-stopped,
   .lenis:not(.lenis-autoToggle).lenis-stopped {
-    overflow: clip;
+    overflow: hidden;
   }
 
   .lenis.lenis-smooth iframe {
@@ -53,28 +60,64 @@
   body {
     background-color: var(--bg-primary);
     color: var(--text-primary);
+    overflow-x: clip;
+    min-width: 320px;
+  }
+
+  /* Minimalist Heavy Luxury Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 10px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 0, 0, 0.6);
   }
 
   /* Typography Refinements */
   h1, h2, h3, h4, h5, h6 {
     @apply font-serif tracking-tight text-stone-900;
+    text-wrap: balance;
   }
 
-  /* Improved Paragraph Readability */
   p {
     @apply leading-relaxed text-stone-600 font-light;
   }
   
-  /* Container Consistency */
+  /* Master Responsive Container (320px -> 1440px max-width centralized) */
   .container-custom {
-    @apply max-w-screen-2xl mx-auto px-6 sm:px-12 lg:px-20;
+    @apply w-full max-w-[1440px] mx-auto px-5 sm:px-6 md:px-10 lg:px-12;
   }
 
-  /* Proteção visual básica contra arrasto indevido de imagens e selos */
   img {
     -webkit-user-drag: none;
     user-select: none;
+    max-width: 100%;
+    height: auto;
   }
+}
+
+@keyframes noise {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  25% { transform: translate3d(-3%, 2%, 0); }
+  50% { transform: translate3d(2%, -3%, 0); }
+  75% { transform: translate3d(-2%, -2%, 0); }
+}
+
+@keyframes volumetricPulseA {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.045; }
+  50% { transform: translate3d(3%, 2%, 0) scale(1.08); opacity: 0.06; }
+}
+
+@keyframes volumetricPulseB {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.05; }
+  50% { transform: translate3d(-3%, -2%, 0) scale(1.06); opacity: 0.035; }
 }
 
 @layer utilities {
@@ -86,19 +129,54 @@
     perspective: 1000px;
   }
 
-  /* Textura de ruído granulada reutilizável (DRY) */
-  .bg-noise-overlay {
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.15'/%3E%3C/svg%3E");
+  .animate-film-grain {
+    animation: noise 2s steps(4) infinite;
   }
 
-  /* Hide scrollbar for Chrome, Safari and Opera only when explicitly requested */
+  .animate-orb-slow {
+    animation: volumetricPulseA 8s ease-in-out infinite;
+  }
+
+  .animate-orb-slower {
+    animation: volumetricPulseB 10s ease-in-out infinite;
+  }
+
+  /* Fluid Typography Scales (Mobile-First Editorial Proportions) */
+  .text-fluid-hero {
+    font-size: clamp(2.65rem, 8vw + 0.4rem, 8.25rem);
+  }
+
+  .text-fluid-subtitle {
+    font-size: clamp(1.2rem, 2.4vw + 0.45rem, 2.5rem);
+  }
+
+  .text-fluid-h2 {
+    font-size: clamp(1.75rem, 3.8vw + 0.65rem, 3.75rem);
+  }
+
+  .text-fluid-h3 {
+    font-size: clamp(1.35rem, 2.4vw + 0.45rem, 2.5rem);
+  }
+
+  .text-fluid-signature {
+    font-size: clamp(2.85rem, 14.5vw, 13.5rem);
+  }
+
+  /* Safe Area Insets for iOS Notch & Home Indicator */
+  .pb-safe {
+    padding-bottom: max(1.25rem, env(safe-area-inset-bottom));
+  }
+
+  .bottom-safe {
+    bottom: max(1rem, calc(env(safe-area-inset-bottom) + 0.75rem));
+  }
+
   .no-scrollbar::-webkit-scrollbar {
     display: none;
   }
 
-  /* Hide scrollbar for IE, Edge and Firefox only when explicitly requested */
   .no-scrollbar {
-    -ms-overflow-style: none;  /* IE and Edge */
-    scrollbar-width: none;  /* Firefox */
+    -ms-overflow-style: none;
+    scrollbar-width: none;
   }
 }

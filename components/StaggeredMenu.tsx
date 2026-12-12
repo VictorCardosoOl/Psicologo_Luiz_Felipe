@@ -1,8 +1,13 @@
-"use client";
+'use client';
 
-import React, { useCallback, useLayoutEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { gsap } from 'gsap';
-import { useModal } from '../src/context/ModalContext';
+import {
+  buildTextCycleSequence,
+  computeStaggerTimings,
+  normalizePreLayerColors,
+} from '../src/utils/staggeredMenu';
 import './StaggeredMenu.css';
 
 export interface StaggeredMenuItem {
@@ -25,6 +30,7 @@ export interface StaggeredMenuProps {
   displayItemNumbering?: boolean;
   className?: string;
   logoUrl?: string;
+  logoNode?: React.ReactNode;
   menuButtonColor?: string;
   openMenuButtonColor?: string;
   accentColor?: string;
@@ -32,83 +38,142 @@ export interface StaggeredMenuProps {
   closeOnClickAway?: boolean;
   onMenuOpen?: () => void;
   onMenuClose?: () => void;
+  onItemSelect?: (item: StaggeredMenuItem) => void;
   isFixed?: boolean;
+  menuLabel?: string;
+  closeLabel?: string;
+  socialsTitle?: string;
+  /** Smart Navbar integration: controls GPU-accelerated auto-hide when drawer is closed. */
+  isHeaderVisible?: boolean;
+  /** Smart Navbar integration: applies elevated frosted surface when scrolled down from top. */
+  isHeaderElevated?: boolean;
 }
 
 export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
   position = 'right',
-  colors = ['#B497CF', '#5227FF'],
+  colors = ['#d6d3d1', '#1c1917'],
   items = [],
   socialItems = [],
   displaySocials = true,
   displayItemNumbering = true,
   className,
   logoUrl,
-  menuButtonColor = '#fff',
-  openMenuButtonColor = '#fff',
+  logoNode,
+  menuButtonColor = '#1c1917',
+  openMenuButtonColor = '#1c1917',
   changeMenuColorOnOpen = true,
-  accentColor = '#5227FF',
+  accentColor = '#57534e',
   isFixed = false,
   closeOnClickAway = true,
   onMenuOpen,
-  onMenuClose
+  onMenuClose,
+  onItemSelect,
+  menuLabel = 'Menu',
+  closeLabel = 'Fechar',
+  socialsTitle = 'Canais Diretos',
+  isHeaderVisible = true,
+  isHeaderElevated = false,
 }: StaggeredMenuProps) => {
-  const { openModal } = useModal();
   const [open, setOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
+  const [textLines, setTextLines] = useState<string[]>([menuLabel]);
+
   const openRef = useRef(false);
-  const panelRef = useRef<HTMLDivElement | null>(null);
+  const portalRootRef = useRef<HTMLDivElement | null>(null);
+  const backdropRef = useRef<HTMLDivElement | null>(null);
+  const panelRef = useRef<HTMLElement | null>(null);
   const preLayersRef = useRef<HTMLDivElement | null>(null);
   const preLayerElsRef = useRef<HTMLElement[]>([]);
   const plusHRef = useRef<HTMLSpanElement | null>(null);
   const plusVRef = useRef<HTMLSpanElement | null>(null);
   const iconRef = useRef<HTMLSpanElement | null>(null);
+  const textInnerRef = useRef<HTMLSpanElement | null>(null);
+  const textWrapRef = useRef<HTMLSpanElement | null>(null);
+  const toggleBtnRef = useRef<HTMLButtonElement | null>(null);
 
   const openTlRef = useRef<gsap.core.Timeline | null>(null);
   const closeTweenRef = useRef<gsap.core.Tween | null>(null);
+  const backdropTweenRef = useRef<gsap.core.Tween | null>(null);
   const spinTweenRef = useRef<gsap.core.Tween | null>(null);
+  const textCycleAnimRef = useRef<gsap.core.Tween | null>(null);
+  const textCycleRafRef = useRef<number | null>(null);
   const colorTweenRef = useRef<gsap.core.Tween | null>(null);
-  const toggleBtnRef = useRef<HTMLButtonElement | null>(null);
-  const busyRef = useRef(false);
-  const itemEntranceTweenRef = useRef<gsap.core.Tween | null>(null);
 
+  const onMenuOpenRef = useRef(onMenuOpen);
+  const onMenuCloseRef = useRef(onMenuClose);
+
+  useEffect(() => {
+    onMenuOpenRef.current = onMenuOpen;
+    onMenuCloseRef.current = onMenuClose;
+  }, [onMenuOpen, onMenuClose]);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  const layerColors = useMemo(() => normalizePreLayerColors(colors), [colors]);
+
+  // Initialize toggle icon & color inside header
   useLayoutEffect(() => {
     const ctx = gsap.context(() => {
-      const panel = panelRef.current;
-      const preContainer = preLayersRef.current;
-      const plusH = plusHRef.current;
-      const plusV = plusVRef.current;
       const icon = iconRef.current;
-      if (!panel || !plusH || !plusV || !icon) return;
+      const textInner = textInnerRef.current;
 
-      const preLayers: HTMLElement[] = preContainer
-        ? (Array.from(preContainer.querySelectorAll('.sm-prelayer')) as HTMLElement[])
-        : [];
-      preLayerElsRef.current = preLayers;
-
-      const offscreen = position === 'left' ? -100 : 100;
-      gsap.set([panel, ...preLayers], { xPercent: offscreen, opacity: 1 });
-      if (preContainer) {
-        gsap.set(preContainer, { xPercent: 0, opacity: 1 });
+      if (icon) gsap.set(icon, { rotate: openRef.current ? 225 : 0, transformOrigin: '50% 50%' });
+      if (textInner && !openRef.current) gsap.set(textInner, { yPercent: 0 });
+      if (toggleBtnRef.current) {
+        const targetColor =
+          changeMenuColorOnOpen && openRef.current ? openMenuButtonColor : menuButtonColor;
+        gsap.set(toggleBtnRef.current, { color: targetColor });
       }
-      gsap.set(plusH, { transformOrigin: '50% 50%', rotate: 0 });
-      gsap.set(plusV, { transformOrigin: '50% 50%', rotate: 90 });
-      gsap.set(icon, { rotate: 0, transformOrigin: '50% 50%' });
-      if (toggleBtnRef.current) gsap.set(toggleBtnRef.current, { color: menuButtonColor });
     });
     return () => ctx.revert();
-  }, [menuButtonColor, position]);
+  }, [changeMenuColorOnOpen, menuButtonColor, openMenuButtonColor]);
+
+  // Initialize portaled drawer & prelayers (never inside display:none)
+  useLayoutEffect(() => {
+    if (!mounted) return;
+    const panel = panelRef.current;
+    const preContainer = preLayersRef.current;
+    const backdrop = backdropRef.current;
+    if (!panel) return;
+
+    const preLayers = preContainer
+      ? (Array.from(preContainer.querySelectorAll('.sm-prelayer')) as HTMLElement[])
+      : [];
+    preLayerElsRef.current = preLayers;
+
+    const offscreen = position === 'left' ? -100 : 100;
+    if (!openRef.current) {
+      gsap.set([panel, ...preLayers], {
+        xPercent: offscreen,
+        opacity: 1,
+        visibility: 'hidden',
+      });
+      if (preContainer) {
+        gsap.set(preContainer, { xPercent: 0, opacity: 1, visibility: 'hidden' });
+      }
+      if (backdrop) {
+        gsap.set(backdrop, { opacity: 0, visibility: 'hidden' });
+      }
+    }
+  }, [mounted, position, layerColors]);
 
   const buildOpenTimeline = useCallback(() => {
     const panel = panelRef.current;
-    const layers = preLayerElsRef.current;
+    const preContainer = preLayersRef.current;
     if (!panel) return null;
+
+    const layers = preContainer
+      ? (Array.from(preContainer.querySelectorAll('.sm-prelayer')) as HTMLElement[])
+      : preLayerElsRef.current;
+    preLayerElsRef.current = layers;
 
     openTlRef.current?.kill();
     if (closeTweenRef.current) {
       closeTweenRef.current.kill();
       closeTweenRef.current = null;
     }
-    itemEntranceTweenRef.current?.kill();
 
     const itemEls = Array.from(panel.querySelectorAll('.sm-panel-itemLabel')) as HTMLElement[];
     const numberEls = Array.from(
@@ -118,8 +183,13 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
     const socialLinks = Array.from(panel.querySelectorAll('.sm-socials-link')) as HTMLElement[];
 
     const offscreen = position === 'left' ? -100 : 100;
-    const layerStates = layers.map(layerElement => ({ el: layerElement, start: offscreen }));
-    const panelStart = offscreen;
+    const timings = computeStaggerTimings(layers.length);
+
+    // Guarantee visibility immediately before animating in
+    if (preContainer) {
+      gsap.set(preContainer, { visibility: 'visible', opacity: 1, xPercent: 0 });
+    }
+    gsap.set([panel, ...layers], { visibility: 'visible', opacity: 1, xPercent: offscreen });
 
     if (itemEls.length) {
       gsap.set(itemEls, { yPercent: 140, rotate: 10 });
@@ -136,22 +206,23 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
 
     const tl = gsap.timeline({ paused: true });
 
-    layerStates.forEach((layerState, layerIndex) => {
-      tl.fromTo(layerState.el, { xPercent: layerState.start }, { xPercent: 0, duration: 0.5, ease: 'power4.out' }, layerIndex * 0.07);
+    layers.forEach((el, i) => {
+      tl.fromTo(
+        el,
+        { xPercent: offscreen },
+        { xPercent: 0, duration: 0.5, ease: 'power4.out' },
+        i * timings.layerStep
+      );
     });
-    const lastTime = layerStates.length ? (layerStates.length - 1) * 0.07 : 0;
-    const panelInsertTime = lastTime + (layerStates.length ? 0.08 : 0);
-    const panelDuration = 0.65;
+
     tl.fromTo(
       panel,
-      { xPercent: panelStart },
-      { xPercent: 0, duration: panelDuration, ease: 'power4.out' },
-      panelInsertTime
+      { xPercent: offscreen },
+      { xPercent: 0, duration: timings.panelDuration, ease: 'power4.out' },
+      timings.panelInsertTime
     );
 
     if (itemEls.length) {
-      const itemsStartRatio = 0.15;
-      const itemsStart = panelInsertTime + panelDuration * itemsStartRatio;
       tl.to(
         itemEls,
         {
@@ -159,10 +230,11 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
           rotate: 0,
           duration: 1,
           ease: 'power4.out',
-          stagger: { each: 0.1, from: 'start' }
+          stagger: { each: 0.1, from: 'start' },
         },
-        itemsStart
+        timings.itemsStart
       );
+
       if (numberEls.length) {
         tl.to(
           numberEls,
@@ -170,24 +242,23 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
             duration: 0.6,
             ease: 'power2.out',
             '--sm-num-opacity': 1,
-            stagger: { each: 0.08, from: 'start' }
+            stagger: { each: 0.08, from: 'start' },
           },
-          itemsStart + 0.1
+          timings.numbersStart
         );
       }
     }
 
     if (socialTitle || socialLinks.length) {
-      const socialsStart = panelInsertTime + panelDuration * 0.4;
       if (socialTitle) {
         tl.to(
           socialTitle,
           {
             opacity: 1,
             duration: 0.5,
-            ease: 'power2.out'
+            ease: 'power2.out',
           },
-          socialsStart
+          timings.socialsStart
         );
       }
       if (socialLinks.length) {
@@ -201,9 +272,9 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
             stagger: { each: 0.08, from: 'start' },
             onComplete: () => {
               gsap.set(socialLinks, { clearProps: 'opacity' });
-            }
+            },
           },
-          socialsStart + 0.04
+          timings.socialsStart + 0.04
         );
       }
     }
@@ -213,37 +284,61 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
   }, [position]);
 
   const playOpen = useCallback(() => {
-    if (busyRef.current) return;
-    busyRef.current = true;
-    const tl = buildOpenTimeline();
-    if (!tl) {
-      busyRef.current = false;
-      return;
+    const backdrop = backdropRef.current;
+    if (backdrop) {
+      backdropTweenRef.current?.kill();
+      gsap.set(backdrop, { visibility: 'visible' });
+      backdropTweenRef.current = gsap.to(backdrop, {
+        opacity: 1,
+        duration: 0.38,
+        ease: 'power2.out',
+      });
     }
-    tl.eventCallback('onComplete', () => {
-      busyRef.current = false;
-    });
-    tl.play(0);
+
+    const tl = buildOpenTimeline();
+    if (tl) {
+      tl.play(0);
+    }
   }, [buildOpenTimeline]);
 
   const playClose = useCallback(() => {
     openTlRef.current?.kill();
     openTlRef.current = null;
-    itemEntranceTweenRef.current?.kill();
 
     const panel = panelRef.current;
-    const layers = preLayerElsRef.current;
+    const preContainer = preLayersRef.current;
+    const backdrop = backdropRef.current;
     if (!panel) return;
 
-    const allElements: HTMLElement[] = [...layers, panel];
+    const layers = preContainer
+      ? (Array.from(preContainer.querySelectorAll('.sm-prelayer')) as HTMLElement[])
+      : preLayerElsRef.current;
+
+    if (backdrop) {
+      backdropTweenRef.current?.kill();
+      backdropTweenRef.current = gsap.to(backdrop, {
+        opacity: 0,
+        duration: 0.28,
+        ease: 'power2.in',
+        onComplete: () => {
+          if (!openRef.current) {
+            gsap.set(backdrop, { visibility: 'hidden' });
+          }
+        },
+      });
+    }
+
+    const all: HTMLElement[] = [...layers, panel];
     closeTweenRef.current?.kill();
     const offscreen = position === 'left' ? -100 : 100;
-    closeTweenRef.current = gsap.to(allElements, {
+
+    closeTweenRef.current = gsap.to(all, {
       xPercent: offscreen,
       duration: 0.32,
       ease: 'power3.in',
       overwrite: 'auto',
       onComplete: () => {
+        if (openRef.current) return;
         const itemEls = Array.from(panel.querySelectorAll('.sm-panel-itemLabel')) as HTMLElement[];
         if (itemEls.length) {
           gsap.set(itemEls, { yPercent: 140, rotate: 10 });
@@ -258,121 +353,219 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
         const socialLinks = Array.from(panel.querySelectorAll('.sm-socials-link')) as HTMLElement[];
         if (socialTitle) gsap.set(socialTitle, { opacity: 0 });
         if (socialLinks.length) gsap.set(socialLinks, { y: 25, opacity: 0 });
-        busyRef.current = false;
-      }
+
+        gsap.set(all, { visibility: 'hidden' });
+        if (preContainer) gsap.set(preContainer, { visibility: 'hidden' });
+      },
     });
   }, [position]);
 
   const animateIcon = useCallback((opening: boolean) => {
     const icon = iconRef.current;
-    const plusV = plusVRef.current;
-    if (!icon || !plusV) return;
+    if (!icon) return;
     spinTweenRef.current?.kill();
     if (opening) {
-      spinTweenRef.current = gsap.to(icon, { rotate: 180, duration: 0.6, ease: 'power4.out', overwrite: 'auto' });
-      gsap.to(plusV, { scaleY: 0, duration: 0.4, ease: 'power3.out', overwrite: 'auto' });
-      return;
+      spinTweenRef.current = gsap.to(icon, {
+        rotate: 225,
+        duration: 0.8,
+        ease: 'power4.out',
+        overwrite: 'auto',
+      });
+    } else {
+      spinTweenRef.current = gsap.to(icon, {
+        rotate: 0,
+        duration: 0.35,
+        ease: 'power3.inOut',
+        overwrite: 'auto',
+      });
     }
-    spinTweenRef.current = gsap.to(icon, { rotate: 0, duration: 0.35, ease: 'power3.inOut', overwrite: 'auto' });
-    gsap.to(plusV, { scaleY: 1, duration: 0.35, ease: 'power3.inOut', overwrite: 'auto' });
   }, []);
 
   const animateColor = useCallback(
     (opening: boolean) => {
-      const button = toggleBtnRef.current;
-      if (!button) return;
+      const btn = toggleBtnRef.current;
+      if (!btn) return;
       colorTweenRef.current?.kill();
-      if (!changeMenuColorOnOpen) {
-        gsap.set(button, { color: menuButtonColor });
-        return;
+      if (changeMenuColorOnOpen) {
+        const targetColor = opening ? openMenuButtonColor : menuButtonColor;
+        colorTweenRef.current = gsap.to(btn, {
+          color: targetColor,
+          delay: 0.18,
+          duration: 0.3,
+          ease: 'power2.out',
+        });
+      } else {
+        gsap.set(btn, { color: menuButtonColor });
       }
-      const targetColor = opening ? openMenuButtonColor : menuButtonColor;
-      colorTweenRef.current = gsap.to(button, {
-        color: targetColor,
-        delay: 0.18,
-        duration: 0.3,
-        ease: 'power2.out'
-      });
     },
     [openMenuButtonColor, menuButtonColor, changeMenuColorOnOpen]
   );
 
-  React.useEffect(() => {
-    const button = toggleBtnRef.current;
-    if (!button) return;
+  const animateText = useCallback(
+    (opening: boolean) => {
+      textCycleAnimRef.current?.kill();
+      if (textCycleRafRef.current !== null) {
+        window.cancelAnimationFrame(textCycleRafRef.current);
+        textCycleRafRef.current = null;
+      }
 
-    const targetColor = changeMenuColorOnOpen && openRef.current
-      ? openMenuButtonColor
-      : menuButtonColor;
-    gsap.set(button, { color: targetColor });
-  }, [changeMenuColorOnOpen, menuButtonColor, openMenuButtonColor]);
+      const { lines, finalShiftPercent, duration } = buildTextCycleSequence(
+        opening,
+        menuLabel,
+        closeLabel,
+        3
+      );
+      setTextLines(lines);
+
+      textCycleRafRef.current = window.requestAnimationFrame(() => {
+        textCycleRafRef.current = null;
+        const inner = textInnerRef.current;
+        if (!inner) return;
+        gsap.set(inner, { yPercent: 0 });
+        textCycleAnimRef.current = gsap.to(inner, {
+          yPercent: -finalShiftPercent,
+          duration,
+          ease: 'power4.out',
+        });
+      });
+    },
+    [menuLabel, closeLabel]
+  );
+
+  const closeMenu = useCallback(
+    (restoreFocus = false) => {
+      if (!openRef.current) return;
+      openRef.current = false;
+      setOpen(false);
+      onMenuCloseRef.current?.();
+      playClose();
+      animateIcon(false);
+      animateColor(false);
+      animateText(false);
+      if (restoreFocus) {
+        toggleBtnRef.current?.focus();
+      }
+    },
+    [playClose, animateIcon, animateColor, animateText]
+  );
 
   const toggleMenu = useCallback(() => {
     const target = !openRef.current;
     openRef.current = target;
     setOpen(target);
     if (target) {
-      onMenuOpen?.();
+      onMenuOpenRef.current?.();
       playOpen();
     } else {
-      onMenuClose?.();
+      onMenuCloseRef.current?.();
       playClose();
     }
     animateIcon(target);
     animateColor(target);
-  }, [playOpen, playClose, animateIcon, animateColor, onMenuOpen, onMenuClose]);
+    animateText(target);
+  }, [playOpen, playClose, animateIcon, animateColor, animateText]);
 
-  const closeMenu = useCallback(() => {
-    if (!openRef.current) return;
-    openRef.current = false;
-    setOpen(false);
-    onMenuClose?.();
-    playClose();
-    animateIcon(false);
-    animateColor(false);
-  }, [playClose, animateIcon, animateColor, onMenuClose]);
+  // Auto-close cleanly when viewport widens to desktop (>= 1024px)
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const mq = window.matchMedia('(min-width: 1024px)');
+    const handleViewportChange = (event: MediaQueryListEvent) => {
+      if (event.matches && openRef.current) {
+        closeMenu(false);
+      }
+    };
+    mq.addEventListener('change', handleViewportChange);
+    return () => mq.removeEventListener('change', handleViewportChange);
+  }, [closeMenu]);
 
-  React.useEffect(() => {
-    if (!closeOnClickAway || !open) return;
+  // Lock background scroll (Lenis + native body), Escape keyboard close, and click-away
+  useEffect(() => {
+    if (!open) return;
 
-    const handleClickOutside = (event: MouseEvent) => {
-      if (
-        panelRef.current &&
-        !panelRef.current.contains(event.target as Node) &&
-        toggleBtnRef.current &&
-        !toggleBtnRef.current.contains(event.target as Node)
-      ) {
-        closeMenu();
+    const prevBodyOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    window.__lenis?.stop();
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        closeMenu(true);
       }
     };
 
+    const handleClickOutside = (event: MouseEvent) => {
+      if (!closeOnClickAway) return;
+      const targetNode = event.target as Node;
+      if (
+        panelRef.current &&
+        !panelRef.current.contains(targetNode) &&
+        toggleBtnRef.current &&
+        !toggleBtnRef.current.contains(targetNode)
+      ) {
+        closeMenu(false);
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
     document.addEventListener('mousedown', handleClickOutside);
     return () => {
+      window.removeEventListener('keydown', handleKeyDown);
       document.removeEventListener('mousedown', handleClickOutside);
+      document.body.style.overflow = prevBodyOverflow;
+      window.__lenis?.start();
     };
-  }, [closeOnClickAway, open, closeMenu]);
+  }, [open, closeOnClickAway, closeMenu]);
 
-  const rawColors = colors && colors.length ? colors.slice(0, 4) : ['#1e1e22', '#35353c'];
-  const middleColorIndex = Math.floor(rawColors.length / 2);
-  const preLayerColors = rawColors.length >= 3
-    ? rawColors.filter((_, colorIndex) => colorIndex !== middleColorIndex)
-    : rawColors;
+  // Cleanup pending rAF on unmount
+  useEffect(() => {
+    return () => {
+      if (textCycleRafRef.current !== null) {
+        window.cancelAnimationFrame(textCycleRafRef.current);
+      }
+      openTlRef.current?.kill();
+      closeTweenRef.current?.kill();
+      backdropTweenRef.current?.kill();
+      spinTweenRef.current?.kill();
+      textCycleAnimRef.current?.kill();
+      colorTweenRef.current?.kill();
+    };
+  }, []);
+
+  const handleItemClick = (
+    item: StaggeredMenuItem,
+    event: React.MouseEvent<HTMLAnchorElement>
+  ) => {
+    closeMenu(false);
+    if (onItemSelect) {
+      event.preventDefault();
+      onItemSelect(item);
+    }
+  };
+
+  const accentStyle = accentColor
+    ? ({ ['--sm-accent' as string]: accentColor } as React.CSSProperties)
+    : undefined;
+
+  // Never hide header while the lateral drawer is open
+  const effectiveHeaderHidden = !open && !isHeaderVisible;
 
   return (
     <div
-      className={(className ? className + ' ' : '') + 'staggered-menu-wrapper' + (isFixed ? ' fixed-wrapper' : '')}
-      style={accentColor ? ({ '--sm-accent': accentColor } as React.CSSProperties) : undefined}
+      className={
+        (className ? className + ' ' : '') +
+        'staggered-menu-wrapper' +
+        (isFixed ? ' fixed-wrapper' : '')
+      }
+      style={accentStyle}
       data-position={position}
-      data-open={open || undefined}
+      data-open={open ? 'true' : undefined}
+      data-header-hidden={effectiveHeaderHidden ? 'true' : undefined}
+      data-header-elevated={isHeaderElevated && !open ? 'true' : undefined}
     >
-      <div ref={preLayersRef} className="sm-prelayers" aria-hidden="true">
-        {preLayerColors.map((layerColor, layerIndex) => (
-          <div key={layerIndex} className="sm-prelayer" style={{ background: layerColor }} />
-        ))}
-      </div>
-      <header className="staggered-menu-header" aria-label="Main navigation header">
+      <header className="staggered-menu-header" aria-label="Cabeçalho de navegação mobile">
         <div className="sm-logo" aria-label="Logo">
-          {logoUrl ? (
+          {logoNode ? (
+            <div onClick={() => closeMenu(false)}>{logoNode}</div>
+          ) : logoUrl ? (
             <img
               src={logoUrl}
               alt="Logo"
@@ -381,17 +574,36 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
               width={110}
               height={24}
             />
-          ) : null}
+          ) : (
+            <a
+              href="#home"
+              aria-label="Psicólogo Luiz Felipe — Ir para o início"
+              onClick={() => closeMenu(false)}
+              className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] -ml-2 px-2 text-stone-900 font-serif text-[1.65rem] font-bold tracking-tighter leading-none"
+            >
+              F
+            </a>
+          )}
         </div>
+
         <button
           ref={toggleBtnRef}
           className="sm-toggle"
-          aria-label={open ? 'Close menu' : 'Open menu'}
+          aria-label={open ? 'Fechar menu de navegação' : 'Abrir menu de navegação'}
           aria-expanded={open}
           aria-controls="staggered-menu-panel"
           onClick={toggleMenu}
           type="button"
         >
+          <span ref={textWrapRef} className="sm-toggle-textWrap" aria-hidden="true">
+            <span ref={textInnerRef} className="sm-toggle-textInner">
+              {textLines.map((l, i) => (
+                <span className="sm-toggle-line" key={`${l}-${i}`}>
+                  {l}
+                </span>
+              ))}
+            </span>
+          </span>
           <span ref={iconRef} className="sm-icon" aria-hidden="true">
             <span ref={plusHRef} className="sm-icon-line" />
             <span ref={plusVRef} className="sm-icon-line sm-icon-line-v" />
@@ -399,64 +611,101 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
         </button>
       </header>
 
-      <aside 
-        id="staggered-menu-panel" 
-        ref={panelRef} 
-        className="staggered-menu-panel" 
-        aria-hidden={!open}
-        onClick={(event) => {
-          const targetElement = event.target as HTMLElement;
-          if (!targetElement.closest('a') && !targetElement.closest('button')) {
-            closeMenu();
-          }
-        }}
-      >
-        <div className="sm-panel-inner">
-          <ul className="sm-panel-list" role="list" data-numbering={displayItemNumbering || undefined}>
-            {items && items.length ? (
-              items.map((menuItem, itemIndex) => (
-                <li className="sm-panel-itemWrap" key={menuItem.label + itemIndex}>
-                  <a 
-                    className="sm-panel-item" 
-                    href={menuItem.link} 
-                    aria-label={menuItem.ariaLabel} 
-                    data-index={itemIndex + 1} 
-                    onClick={(event) => {
-                      closeMenu();
-                      if (menuItem.link === '#') {
-                        event.preventDefault();
-                        openModal();
-                      }
-                    }}
-                  >
-                    <span className="sm-panel-itemLabel">{menuItem.label}</span>
-                  </a>
-                </li>
-              ))
-            ) : (
-              <li className="sm-panel-itemWrap" aria-hidden="true">
-                <span className="sm-panel-item">
-                  <span className="sm-panel-itemLabel">No items</span>
-                </span>
-              </li>
+      {/* Portaled GSAP Staggered Layers + Panel — isolated from display:none ancestors */}
+      {mounted &&
+        createPortal(
+          <div
+            ref={portalRootRef}
+            className="sm-portal-root"
+            style={accentStyle}
+            data-position={position}
+            data-open={open ? 'true' : undefined}
+          >
+            {closeOnClickAway && (
+              <div
+                ref={backdropRef}
+                className="sm-backdrop"
+                aria-hidden="true"
+                onClick={() => closeMenu(false)}
+              />
             )}
-          </ul>
-          {displaySocials && socialItems && socialItems.length > 0 && (
-            <div className="sm-socials" aria-label="Social links">
-              <h3 className="sm-socials-title">Redes Sociais</h3>
-              <ul className="sm-socials-list" role="list">
-                {socialItems.map((socialItem, socialIndex) => (
-                  <li key={socialItem.label + socialIndex} className="sm-socials-item">
-                    <a href={socialItem.link} target="_blank" rel="noopener noreferrer" className="sm-socials-link">
-                      {socialItem.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
+
+            <div ref={preLayersRef} className="sm-prelayers" aria-hidden="true">
+              {layerColors.map((c, i) => (
+                <div key={`${c}-${i}`} className="sm-prelayer" style={{ background: c }} />
+              ))}
             </div>
-          )}
-        </div>
-      </aside>
+
+            <aside
+              id="staggered-menu-panel"
+              ref={panelRef}
+              data-lenis-prevent
+              role="navigation"
+              aria-label="Menu de navegação lateral"
+              className="staggered-menu-panel"
+              aria-hidden={!open}
+            >
+              <div className="sm-panel-inner">
+                <div className="sm-panel-kicker" aria-hidden="true">
+                  <span>Navegação</span>
+                  <span>CRP 06/181948</span>
+                </div>
+
+                <ul
+                  className="sm-panel-list"
+                  role="list"
+                  data-numbering={displayItemNumbering || undefined}
+                >
+                  {items && items.length ? (
+                    items.map((it, idx) => (
+                      <li className="sm-panel-itemWrap" key={it.label + idx}>
+                        <a
+                          className="sm-panel-item"
+                          href={it.link}
+                          data-no-curtain
+                          tabIndex={open ? 0 : -1}
+                          aria-label={it.ariaLabel}
+                          data-index={idx + 1}
+                          onClick={(e) => handleItemClick(it, e)}
+                        >
+                          <span className="sm-panel-itemLabel">{it.label}</span>
+                        </a>
+                      </li>
+                    ))
+                  ) : (
+                    <li className="sm-panel-itemWrap" aria-hidden="true">
+                      <span className="sm-panel-item">
+                        <span className="sm-panel-itemLabel">Sem itens</span>
+                      </span>
+                    </li>
+                  )}
+                </ul>
+
+                {displaySocials && socialItems && socialItems.length > 0 && (
+                  <div className="sm-socials" aria-label="Canais diretos e redes sociais">
+                    <h3 className="sm-socials-title">{socialsTitle}</h3>
+                    <ul className="sm-socials-list" role="list">
+                      {socialItems.map((s, i) => (
+                        <li key={s.label + i} className="sm-socials-item">
+                          <a
+                            href={s.link}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            tabIndex={open ? 0 : -1}
+                            className="sm-socials-link"
+                          >
+                            {s.label}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </div>
+            </aside>
+          </div>,
+          document.body
+        )}
     </div>
   );
 };

@@ -4,7 +4,7 @@
  * @brand BRASIL █ ARTE
  */
 
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import DevConsoleSignature from "../components/DevConsoleSignature";
@@ -14,6 +14,14 @@ const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
 const playfair = Playfair_Display({ subsets: ['latin'], variable: '--font-playfair' });
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://psicologoluizfelipe.com.br";
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  maximumScale: 5,
+  viewportFit: 'cover',
+  themeColor: '#ffffff',
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
