@@ -165,10 +165,10 @@ const Preloader: React.FC = () => {
     <div
       ref={rootRef}
       aria-hidden="true"
-      className="fixed inset-0 z-[9999] bg-stone-950 text-stone-100 flex flex-col justify-between px-6 sm:px-12 py-8 sm:py-10 select-none pointer-events-auto"
+      className="fixed inset-0 z-[9999] bg-stone-950 text-stone-100 flex flex-col justify-between px-6 sm:px-12 xl:px-16 2xl:px-20 3xl:px-24 4xl:px-32 py-8 sm:py-10 2xl:py-14 select-none pointer-events-auto"
     >
       {/* Top 1px Rule & Monospace Label */}
-      <div className="w-full max-w-[1440px] mx-auto">
+      <div className="w-full max-w-[2560px] mx-auto">
         <div ref={topRuleRef} className="w-full h-px bg-stone-800 mb-4" />
         <p
           ref={labelRef}
@@ -191,7 +191,7 @@ const Preloader: React.FC = () => {
       </div>
 
       {/* Bottom Progress Bar (1px) + 000 -> 100 Tabular Counter */}
-      <div className="w-full max-w-[1440px] mx-auto">
+      <div className="w-full max-w-[2560px] mx-auto">
         <div className="flex items-center justify-between mb-3 font-mono text-xs tracking-[0.2em] text-stone-400">
           <span>CARREGANDO EXPERIÊNCIA</span>
           <span ref={counterRef} className="tabular-nums text-white">

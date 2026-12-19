@@ -5,7 +5,6 @@ import { Plus } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { faqs } from '../src/constants/data';
-import ArchiveLine from './ui/ArchiveLine';
 import Reveal from './ui/Reveal';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -97,12 +96,10 @@ const FAQ: React.FC = () => {
       ref={containerRef}
       id="faq"
       aria-labelledby="faq-heading"
-      className="pt-8 pb-14 sm:pb-24 bg-transparent relative z-10"
+      className="py-10 sm:py-12 md:py-14 2xl:py-16 3xl:py-20 bg-transparent relative z-10"
     >
-      <ArchiveLine index="05" label="DÚVIDAS COMUNS" />
-
-      <div className="container-custom mt-4 sm:mt-8">
-        <header className="mb-7 sm:mb-12">
+      <div className="container-custom">
+        <header className="mb-6 sm:mb-9 2xl:mb-12">
           <Reveal variant="clip">
             <h2
               id="faq-heading"
@@ -114,7 +111,7 @@ const FAQ: React.FC = () => {
         </header>
 
         {/* FAQs Editorial Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 lg:gap-x-16 gap-y-0 sm:gap-y-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 lg:gap-x-16 2xl:gap-x-20 3xl:gap-x-24 gap-y-0 sm:gap-y-4">
           {faqs.map((item, idx) => (
             <Reveal key={idx} variant="translate" delay={(idx % 2) * 80}>
               <article className="border-t border-stone-200 py-2.5 sm:pt-4 sm:pb-2 h-fit">
@@ -174,7 +171,7 @@ const FAQ: React.FC = () => {
                     }}
                     className="pt-1.5 pb-4 px-0 sm:pl-5 sm:pr-4"
                   >
-                    <p className="text-stone-600 leading-[1.68] text-[0.9375rem] sm:text-base m-0">
+                    <p className="text-stone-600 leading-[1.68] text-[0.9375rem] sm:text-base m-0 max-w-prose">
                       {item.a}
                     </p>
                   </div>

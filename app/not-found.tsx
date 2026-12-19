@@ -22,7 +22,7 @@ export default function NotFound() {
         <Navbar />
 
         <SmoothScrollLayout>
-          <main className="container-custom flex-1 flex flex-col items-center justify-center py-28 sm:py-32 md:py-40 text-center relative overflow-hidden">
+          <main className="container-custom flex-1 flex flex-col items-center justify-center py-28 sm:py-32 md:py-40 2xl:py-48 3xl:py-56 text-center relative overflow-hidden">
             {/* Fundo com detalhes suaves e acolhedores no tema */}
             <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[280px] sm:w-[550px] h-[280px] sm:h-[550px] bg-stone-100 rounded-full blur-3xl -z-10 pointer-events-none opacity-60" />
 

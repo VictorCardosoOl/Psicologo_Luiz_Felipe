@@ -2,7 +2,6 @@
 
 import React from 'react';
 import { Compass, Layers, Sparkles } from 'lucide-react';
-import ArchiveLine from './ui/ArchiveLine';
 import Reveal from './ui/Reveal';
 import Tilt from './ui/Tilt';
 
@@ -35,13 +34,11 @@ const Methodology: React.FC = () => {
     <section
       id="methodology"
       aria-labelledby="methodology-heading"
-      className="pt-12 sm:pt-16 md:pt-24 pb-12 md:pb-20 bg-transparent relative overflow-hidden"
+      className="py-10 sm:py-12 md:py-14 2xl:py-16 3xl:py-20 bg-transparent relative overflow-hidden"
     >
-      <ArchiveLine index="02" label="ABORDAGEM (TCC)" />
-
-      <div className="container-custom relative mt-4 sm:mt-8">
+      <div className="container-custom relative">
         {/* Intro Section: Psychotherapy & Mental Health - Editorial Style */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 sm:gap-14 lg:gap-24 mb-14 sm:mb-24 lg:mb-32 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 lg:gap-20 2xl:gap-24 3xl:gap-28 mb-10 sm:mb-14 lg:mb-16 2xl:mb-20 items-start">
           {/* Left: How it works */}
           <article className="space-y-5 sm:space-y-8">
             <Reveal variant="clip">
@@ -54,7 +51,7 @@ const Methodology: React.FC = () => {
               </h2>
             </Reveal>
 
-            <div className="text-stone-700 text-[0.9375rem] sm:text-lg md:text-xl leading-[1.7] font-light space-y-4 sm:space-y-6">
+            <div className="text-stone-700 text-[0.9375rem] sm:text-lg md:text-xl leading-[1.7] font-light space-y-4 sm:space-y-6 max-w-prose">
               <Reveal variant="translate" delay={80}>
                 <p>
                   A psicoterapia é, antes de tudo, um encontro humano. Um espaço seguro e
@@ -89,7 +86,7 @@ const Methodology: React.FC = () => {
                 <span className="italic">saúde mental?</span>
               </h2>
             </Reveal>
-            <div className="text-stone-600 leading-[1.7] space-y-4 sm:space-y-6 font-light text-[0.9375rem] sm:text-lg md:text-xl">
+            <div className="text-stone-600 leading-[1.7] space-y-4 sm:space-y-6 font-light text-[0.9375rem] sm:text-lg md:text-xl max-w-prose">
               <Reveal variant="translate" delay={140}>
                 <p>
                   A mente não é separada do corpo. O estresse, a ansiedade e a tristeza afetam nossa
@@ -108,7 +105,7 @@ const Methodology: React.FC = () => {
         </div>
 
         {/* TCC Pillars Section with 3D Specular Tilt Cards */}
-        <div className="w-full relative z-10 mt-12 sm:mt-20 lg:mt-24">
+        <div className="w-full relative z-10 mt-10 sm:mt-14 lg:mt-16">
           <Reveal
             variant="chars"
             as="p"
@@ -117,7 +114,7 @@ const Methodology: React.FC = () => {
           >
             Três Pilares da Mudança
           </Reveal>
-          <Reveal variant="translate" className="mb-8 sm:mb-14 lg:mb-20 w-full">
+          <Reveal variant="translate" className="mb-7 sm:mb-10 lg:mb-12 2xl:mb-14 w-full max-w-5xl">
             <h3 className="text-[1.4rem] sm:text-3xl md:text-5xl lg:text-[3.1rem] font-serif font-light text-stone-900 leading-[1.24] tracking-tight pb-1">
               A TCC é uma abordagem prática e colaborativa. Trabalhamos juntos em{' '}
               <span className="font-medium italic">três pilares essenciais</span> para transformar
@@ -125,7 +122,7 @@ const Methodology: React.FC = () => {
             </h3>
           </Reveal>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-8 lg:gap-10 items-stretch">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-8 lg:gap-10 2xl:gap-12 3xl:gap-14 items-stretch">
             {PILLARS.map((item, idx) => {
               const IconComponent = item.icon;
               return (

@@ -6,6 +6,33 @@ export default {
   ],
   theme: {
     extend: {
+      screens: {
+        '2xl': '1536px',
+        '3xl': '1920px',
+        '4xl': '2560px',
+      },
+      container: {
+        center: true,
+        padding: {
+          DEFAULT: '1.25rem',
+          sm: '1.5rem',
+          md: '2.5rem',
+          lg: '3rem',
+          xl: '4rem',
+          '2xl': '5rem',
+          '3xl': '6rem',
+          '4xl': '8rem',
+        },
+        screens: {
+          sm: '640px',
+          md: '768px',
+          lg: '1024px',
+          xl: '1280px',
+          '2xl': '1536px',
+          '3xl': '1920px',
+          '4xl': '2560px',
+        },
+      },
       fontFamily: {
         sans: ['var(--font-base)'],
         serif: ['var(--font-editorial)'],

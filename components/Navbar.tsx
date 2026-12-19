@@ -72,7 +72,7 @@ const Navbar: React.FC = () => {
       {/* Desktop Smart Auto-Hiding Header (lg+) — GPU-accelerated transform & opacity */}
       <header
         data-navbar-state={isVisible ? (isElevated ? 'visible-elevated' : 'visible-top') : 'hidden'}
-        className={`hidden lg:block fixed top-0 left-0 right-0 w-full z-[9980] py-3 transform-gpu will-change-transform transition-[transform,opacity] duration-[420ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+        className={`hidden lg:block fixed top-0 left-0 right-0 w-full z-[9980] py-3 2xl:py-4 3xl:py-5 transform-gpu will-change-transform transition-[transform,opacity] duration-[420ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
           isVisible
             ? 'translate-y-0 opacity-100 pointer-events-auto'
             : '-translate-y-full opacity-0 pointer-events-none'
@@ -103,7 +103,7 @@ const Navbar: React.FC = () => {
           <nav
             role="navigation"
             aria-label="Navegação principal"
-            className={`flex items-center gap-6 xl:gap-8 transition-[background-color,border-color,box-shadow,padding] duration-500 ${
+            className={`flex items-center gap-6 xl:gap-8 2xl:gap-10 3xl:gap-12 transition-[background-color,border-color,box-shadow,padding] duration-500 ${
               isElevated
                 ? 'bg-transparent border-transparent px-0 shadow-none'
                 : 'bg-white/85 backdrop-blur-xl border border-stone-200/70 px-6 rounded-full shadow-[0_4px_20px_rgba(28,25,23,0.05)]'

@@ -21,7 +21,6 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { scenarios } from '../src/constants/data';
 import { useModal } from '../src/context/ModalContext';
 import { useLenis } from '../src/context/ScrollContext';
-import ArchiveLine from './ui/ArchiveLine';
 import Reveal from './ui/Reveal';
 import Magnetic from './ui/Magnetic';
 import ContentModal, { ContentModalData } from './ui/ContentModal';
@@ -221,13 +220,11 @@ const CommonDisorders: React.FC = () => {
       ref={containerRef}
       id="sinais"
       aria-labelledby="sinais-heading"
-      className="py-12 sm:py-16 md:py-24 bg-transparent"
+      className="py-10 sm:py-12 md:py-14 2xl:py-16 3xl:py-20 bg-transparent"
     >
-      <ArchiveLine index="01" label="SINAIS & SINTOMAS" />
-
-      <div className="container-custom mt-4 sm:mt-8">
+      <div className="container-custom">
         {/* Section Header */}
-        <header className="mb-10 sm:mb-14 grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-8 items-end">
+        <header className="mb-7 sm:mb-10 grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-8 items-end">
           <div className="md:col-span-8">
             <Reveal variant="clip">
               <h2
@@ -343,7 +340,7 @@ const CommonDisorders: React.FC = () => {
                         <h3 className="text-fluid-h3 font-serif text-stone-900 mb-3 sm:mb-4 leading-tight">
                           {scenario.disorderName}
                         </h3>
-                        <p className="text-[0.9375rem] sm:text-lg text-stone-600 leading-[1.68] font-light">
+                        <p className="text-[0.9375rem] sm:text-lg text-stone-600 leading-[1.68] font-light max-w-3xl">
                           {scenario.description}
                         </p>
                       </div>
@@ -369,7 +366,7 @@ const CommonDisorders: React.FC = () => {
                           <BrainCircuit size={16} className="text-stone-700 shrink-0" aria-hidden="true" />
                           Abordagem da Terapia
                         </h4>
-                        <p className="text-stone-600 text-[0.9375rem] sm:text-base leading-[1.68]">
+                        <p className="text-stone-600 text-[0.9375rem] sm:text-base leading-[1.68] max-w-3xl">
                           {scenario.tccApproach}
                         </p>
                       </div>

@@ -18,7 +18,6 @@ import {
 } from 'lucide-react';
 import { servicesList } from '../src/constants/data';
 import { useModal } from '../src/context/ModalContext';
-import ArchiveLine from './ui/ArchiveLine';
 import Reveal from './ui/Reveal';
 import Magnetic from './ui/Magnetic';
 import ContentModal, { ContentModalData } from './ui/ContentModal';
@@ -106,17 +105,15 @@ const Services: React.FC = () => {
       ref={sectionRef}
       id="services"
       aria-labelledby="services-heading"
-      className="py-12 sm:py-16 md:py-24 bg-transparent text-stone-900 relative z-0"
+      className="py-10 sm:py-12 md:py-14 2xl:py-16 3xl:py-20 bg-transparent text-stone-900 relative z-0"
     >
-      <ArchiveLine index="04" label="SERVIÇOS CLÍNICOS" />
-
-      <div className="container-custom mt-4 sm:mt-8">
+      <div className="container-custom">
         {/* Section Header */}
-        <header className="flex flex-col items-start md:items-center text-left md:text-center mb-8 sm:mb-14 md:mb-16 gap-3">
+        <header className="flex flex-col items-start md:items-center text-left md:text-center mb-7 sm:mb-10 2xl:mb-12 gap-3">
           <Reveal variant="clip">
             <h2
               id="services-heading"
-              className="text-fluid-h2 font-serif font-medium text-stone-900 leading-[1.1] max-w-2xl"
+              className="text-fluid-h2 font-serif font-medium text-stone-900 leading-[1.1] max-w-2xl 2xl:max-w-3xl"
             >
               Abordagem terapêutica do Psicólogo Luiz Felipe
             </h2>
@@ -132,7 +129,7 @@ const Services: React.FC = () => {
               delay={index * 100}
               className="flex"
             >
-              <article className="group flex flex-col items-start md:items-center text-left md:text-center py-8 px-0 sm:p-8 lg:p-10 hover:bg-stone-50/70 transition-colors duration-500 min-w-0 w-full">
+              <article className="group flex flex-col items-start md:items-center text-left md:text-center py-8 px-0 sm:p-8 lg:p-10 2xl:p-12 3xl:p-16 hover:bg-stone-50/70 transition-colors duration-500 min-w-0 w-full">
                 {/* Accessible Interactive Media Trigger with 1.05 GSAP Slow Zoom & Multi-Layer Scrub Parallax */}
                 <button
                   type="button"
@@ -144,7 +141,7 @@ const Services: React.FC = () => {
                     handleImageHover(e.currentTarget.querySelector('.service-zoom-target'), false)
                   }
                   aria-label={`Abrir protocolo clínico de ${service.title}`}
-                  className="w-full max-w-[360px] mx-auto sm:mx-0 md:mx-auto md:max-w-[17rem] aspect-square mb-6 md:mb-7 overflow-hidden relative rounded-2xl cursor-pointer border border-stone-200/80 bg-stone-100 block text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-stone-900"
+                  className="w-full max-w-[360px] mx-auto sm:mx-0 md:mx-auto md:max-w-[17rem] 2xl:max-w-[20rem] 3xl:max-w-[22rem] aspect-square mb-6 md:mb-7 2xl:mb-9 overflow-hidden relative rounded-2xl cursor-pointer border border-stone-200/80 bg-stone-100 block text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-stone-900"
                 >
                   <div className="service-parallax-layer absolute inset-x-0 top-0 h-full md:-top-[11%] md:h-[122%] will-change-transform">
                     <div className="service-zoom-target relative w-full h-full will-change-transform">

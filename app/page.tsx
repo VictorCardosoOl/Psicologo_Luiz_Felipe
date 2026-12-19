@@ -38,9 +38,7 @@ export default function Home() {
               <Hero />
               <Suspense
                 fallback={
-                  <div className="container-custom py-24" aria-hidden="true">
-                    <div className="h-px w-full bg-stone-200 animate-pulse" />
-                  </div>
+                  <div className="container-custom py-10 2xl:py-12" aria-hidden="true" />
                 }
               >
                 <CommonDisorders />

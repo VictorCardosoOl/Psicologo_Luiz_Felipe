@@ -23,7 +23,7 @@ export const ArchiveLine: React.FC<ArchiveLineProps> = ({ index, label, classNam
     <div
       ref={containerRef}
       aria-hidden="true"
-      className={`container-custom py-4 sm:py-6 flex items-center gap-4 sm:gap-6 select-none ${className}`}
+      className={`container-custom py-4 sm:py-6 2xl:py-8 3xl:py-10 flex items-center gap-4 sm:gap-6 select-none ${className}`}
     >
       <span className="font-mono text-[11px] sm:text-xs font-semibold tracking-[0.22em] text-stone-500 tabular-nums shrink-0">
         {index}

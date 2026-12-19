@@ -1,173 +1,47 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useRef } from 'react';
 import Image from 'next/image';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { AnimatePresence, motion, PanInfo } from 'motion/react';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
-import TextReveal from './TextReveal';
-import ArchiveLine from './ui/ArchiveLine';
-import Reveal from './ui/Reveal';
-import { computeSwipePower, SPRING_SWIPE_X } from '../src/utils/motionTokens';
 
 gsap.registerPlugin(ScrollTrigger);
 
-interface ClinicalChapter {
-  id: string;
-  number: string;
-  title: string;
-  watermark: string;
-  image: string;
-  imagePosition: string;
-  caption: string;
-  bullets?: string[];
-  paragraph?: string;
-}
-
-const CHAPTERS: ClinicalChapter[] = [
+const PROFILE_LEDGER = [
   {
-    id: 'quem-sou',
-    number: '01',
-    title: 'QUEM SOU',
-    watermark: '01 • IDENTIDADE CLÍNICA',
-    image: '/images/about.webp',
-    imagePosition: 'object-[50%_12%]',
-    caption: 'Luiz Felipe Braziliano De Oliveira • CRP 06/181948',
-    bullets: [
-      'Psicólogo Clínico graduado e inscrito no CRP 06/181948',
-      'Atendimento Virtual de Alta Precisão (Brasil & Exterior)',
-      'Escuta ética, acolhedora e estruturada em metas claras',
+    heading: 'Registro & Base',
+    items: [
+      'Psicólogo Clínico',
+      'CRP 06/181948',
+      'São Paulo — SP',
+      'Código de Ética CFP',
     ],
   },
   {
-    id: 'foco-clinico',
-    number: '02',
-    title: 'FOCO CLÍNICO',
-    watermark: '02 • ESPECIALIDADES',
-    image: '/images/anxiety.webp',
-    imagePosition: 'object-center',
-    caption: 'Protocolos baseados em evidências para demandas contemporâneas',
-    bullets: [
-      'Transtornos de Ansiedade (TAG, Pânico e Ansiedade Social)',
-      'Quadros Depressivos e Desmotivação Persistente',
-      'Procrastinação Severa e Desregulação Executiva',
-      'Dependência Emocional e Construção de Limites',
-      'Burnout e Exaustão Profissional Crônica',
+    heading: 'Prática Clínica',
+    items: [
+      'Escuta Ética & Sigilosa',
+      'Sessões de 50 Minutos',
+      'Objetivos Estruturados',
+      'Autonomia & Alta Gradual',
     ],
   },
   {
-    id: 'a-abordagem',
-    number: '03',
-    title: 'A ABORDAGEM',
-    watermark: '03 • CIÊNCIA TCC',
-    image: '/images/burnout.webp',
-    imagePosition: 'object-center',
-    caption: 'Terapia Cognitivo-Comportamental orientada à autonomia',
-    paragraph:
-      'Terapia Cognitivo-Comportamental (TCC). Uma abordagem validada cientificamente, totalmente focada na resolução de problemas do presente e no desenvolvimento prático de habilidades emocionais para que você se torne seu próprio terapeuta.',
+    heading: 'Modalidade',
+    items: [
+      'Atendimento Online',
+      'Brasil & Exterior',
+      'Língua Portuguesa',
+      'Seg a Sex · 08h às 20h',
+    ],
   },
 ];
 
 const About: React.FC = () => {
   const containerRef = useRef<HTMLElement>(null);
-  const splitWrapperRef = useRef<HTMLDivElement>(null);
-  const leftPinRef = useRef<HTMLDivElement>(null);
-  const watermarkRef = useRef<HTMLSpanElement>(null);
-  const chapterRefs = useRef<(HTMLElement | null)[]>([]);
+  const portraitRef = useRef<HTMLDivElement>(null);
 
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [direction, setDirection] = useState(1);
-  const activeIdxRef = useRef(0);
-
-  const selectChapter = (nextIdx: number) => {
-    const normalized = (nextIdx + CHAPTERS.length) % CHAPTERS.length;
-    const prevIdx = activeIdxRef.current;
-    setDirection(normalized >= prevIdx ? 1 : -1);
-    activeIdxRef.current = normalized;
-    setActiveIndex(normalized);
-
-    if (typeof window !== 'undefined' && window.innerWidth >= 1024 && prevIdx !== normalized) {
-      const prevEl = chapterRefs.current[prevIdx];
-      const nextEl = chapterRefs.current[normalized];
-      if (prevEl) {
-        gsap.to(prevEl, { opacity: 0.22, duration: 0.4, ease: 'power2.out' });
-      }
-      if (nextEl) {
-        gsap.fromTo(
-          nextEl,
-          { opacity: 0.22, x: -6 },
-          { opacity: 1, x: 0, duration: 0.5, ease: 'power3.out' }
-        );
-      }
-    }
-  };
-
-  // Synchronized Scroll-Spy via IntersectionObserver (dimming choreography reserved for lg split-screen)
-  useEffect(() => {
-    const elements = chapterRefs.current.filter(Boolean) as HTMLElement[];
-    if (elements.length === 0) return;
-
-    const isDesktopInitial = typeof window !== 'undefined' && window.innerWidth >= 1024;
-    if (isDesktopInitial) {
-      elements.forEach((el, idx) => {
-        gsap.set(el, { opacity: idx === 0 ? 1 : 0.22 });
-      });
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const isDesktopSplit = typeof window !== 'undefined' && window.innerWidth >= 1024;
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const idx = Number(entry.target.getAttribute('data-chapter-index') || 0);
-            if (idx !== activeIdxRef.current) {
-              if (isDesktopSplit) {
-                const prevEl = chapterRefs.current[activeIdxRef.current];
-                const nextEl = chapterRefs.current[idx];
-
-                if (prevEl) {
-                  gsap.to(prevEl, {
-                    opacity: 0.22,
-                    duration: 0.4,
-                    ease: 'power2.out',
-                  });
-                }
-
-                if (nextEl) {
-                  gsap.fromTo(
-                    nextEl,
-                    { opacity: 0.22, x: -6 },
-                    { opacity: 1, x: 0, duration: 0.5, ease: 'power3.out' }
-                  );
-                }
-              }
-
-              if (watermarkRef.current) {
-                gsap.fromTo(
-                  watermarkRef.current,
-                  { opacity: 0, y: 12, filter: 'blur(4px)' },
-                  { opacity: 0.7, y: 0, filter: 'blur(0px)', duration: 0.55, ease: 'power3.out' }
-                );
-              }
-
-              selectChapter(idx);
-            }
-          }
-        });
-      },
-      {
-        rootMargin: '-49% 0px -49% 0px',
-        threshold: 0,
-      }
-    );
-
-    elements.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
-  }, []);
-
-  // Desktop Split-Screen GSAP Pinning (lg+) + Multi-Layer Portrait Parallax (md+)
   useGSAP(
     () => {
       const prefersReducedMotion =
@@ -175,41 +49,46 @@ const About: React.FC = () => {
         window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (prefersReducedMotion) return;
 
-      const mm = gsap.matchMedia();
-
-      mm.add('(min-width: 1024px)', () => {
-        if (splitWrapperRef.current && leftPinRef.current) {
-          ScrollTrigger.create({
-            trigger: splitWrapperRef.current,
-            start: 'top 92px',
-            end: () => {
-              const wrapperH = splitWrapperRef.current?.offsetHeight || 0;
-              const leftH = leftPinRef.current?.offsetHeight || 0;
-              return `+=${Math.max(0, wrapperH - leftH)}`;
-            },
-            pin: leftPinRef.current,
-            pinSpacing: false,
-            anticipatePin: 1,
-            invalidateOnRefresh: true,
-          });
-        }
-      });
-
-      mm.add('(min-width: 768px)', () => {
+      const items = containerRef.current?.querySelectorAll('.about-reveal-item');
+      if (items && items.length > 0) {
         gsap.fromTo(
-          '.about-parallax-media',
-          { yPercent: -4 },
+          items,
+          { opacity: 0, y: 18 },
           {
-            yPercent: 4,
-            ease: 'none',
+            opacity: 1,
+            y: 0,
+            duration: 0.75,
+            stagger: 0.06,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity',
             scrollTrigger: {
-              trigger: splitWrapperRef.current,
-              start: 'top bottom',
-              end: 'bottom top',
-              scrub: 1.2,
+              trigger: containerRef.current,
+              start: 'top 88%',
+              once: true,
             },
           }
         );
+      }
+
+      const mm = gsap.matchMedia();
+
+      mm.add('(min-width: 1024px)', () => {
+        if (portraitRef.current) {
+          gsap.fromTo(
+            portraitRef.current,
+            { yPercent: -3 },
+            {
+              yPercent: 3,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: containerRef.current,
+                start: 'top bottom',
+                end: 'bottom top',
+                scrub: 1.2,
+              },
+            }
+          );
+        }
       });
 
       return () => mm.revert();
@@ -217,226 +96,124 @@ const About: React.FC = () => {
     { scope: containerRef }
   );
 
-  const handleDragEnd = (_: MouseEvent | TouchEvent | PointerEvent, info: PanInfo) => {
-    const swipe = computeSwipePower(info.offset.x, info.velocity.x);
-    if (swipe < -3500 || info.offset.x < -60) {
-      selectChapter(activeIndex + 1);
-    } else if (swipe > 3500 || info.offset.x > 60) {
-      selectChapter(activeIndex - 1);
-    }
-  };
-
-  const activeChapter = CHAPTERS[activeIndex];
-
   return (
     <section
       ref={containerRef}
       id="about"
-      aria-label="Sobre o Psicólogo Luiz Felipe"
-      className="pt-10 md:pt-16 pb-12 md:pb-24 bg-transparent relative z-10"
+      aria-labelledby="about-heading"
+      className="py-8 sm:py-10 md:py-12 2xl:py-16 3xl:py-20 bg-transparent relative z-10 overflow-hidden"
     >
-      <ArchiveLine index="03" label="SOBRE O PSICÓLOGO" />
-
-      <div className="container-custom mt-4 sm:mt-8">
-        <div
-          ref={splitWrapperRef}
-          className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 lg:gap-16 items-start"
-        >
-          {/* Left GSAP-Pinned Editorial Column + Interactive Swipe/Blur Portrait Gallery */}
-          <div
-            ref={leftPinRef}
-            className="lg:col-span-6 flex flex-col justify-between gap-6 sm:gap-8 min-w-0"
-          >
-            <div>
-              <TextReveal
-                elementType="h2"
-                className="text-fluid-h2 font-serif font-medium text-stone-900 leading-[1.12] sm:leading-[1.08] tracking-tight mb-4 sm:mb-6"
+      <div className="w-full max-w-[2560px] mx-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
+          {/* LEFT COLUMN: Single Dedicated Editorial Portrait of Luiz Felipe */}
+          <div className="lg:col-span-6 px-5 sm:px-6 md:px-10 lg:px-0 mb-6 lg:mb-0 flex items-stretch">
+            <div className="relative w-full aspect-[4/4.35] sm:aspect-[4/3.6] lg:aspect-auto lg:min-h-[580px] 2xl:min-h-[680px] 3xl:min-h-[760px] overflow-hidden rounded-[1.5rem] sm:rounded-[1.75rem] lg:rounded-none bg-stone-200 border border-stone-200/70 lg:border-0 lg:border-r lg:border-stone-200/80">
+              <figure
+                ref={portraitRef}
+                className="relative w-full h-full lg:h-[108%] lg:-top-[4%] m-0 will-change-transform"
               >
-                Conheça o Psicólogo Luiz Felipe e construa autonomia para transformar os padrões que
-                limitam sua vida.
-              </TextReveal>
-
-              <p className="text-stone-600 text-[0.95rem] sm:text-lg lg:text-xl font-light leading-[1.65] max-w-lg font-serif italic">
-                O consultório é orientado pelo desenvolvimento prático. Trabalho focado para que
-                você compreenda sua própria mente, desde os primeiros passos até se tornar o seu
-                próprio terapeuta.
-              </p>
-            </div>
-
-            {/* Interactive Directional Gallery with Swipe, Blur & Clean Chapter Thumbnails */}
-            <div className="w-full max-w-[440px] mx-auto lg:mx-0">
-              <div className="group relative aspect-[4/4.6] sm:aspect-[4/5] w-full rounded-[1.5rem] sm:rounded-3xl overflow-hidden bg-stone-200 border border-stone-200/80 shadow-[0_20px_50px_-15px_rgba(28,25,23,0.12)]">
-                <AnimatePresence initial={false} custom={direction} mode="popLayout">
-                  <motion.div
-                    key={activeChapter.id}
-                    custom={direction}
-                    initial={{
-                      x: direction > 0 ? 50 : -50,
-                      scale: 1.05,
-                      opacity: 0,
-                      filter: 'blur(4px)',
-                    }}
-                    animate={{
-                      x: 0,
-                      scale: 1,
-                      opacity: 1,
-                      filter: 'blur(0px)',
-                      transition: {
-                        x: SPRING_SWIPE_X,
-                        opacity: { duration: 0.35 },
-                        scale: { duration: 0.45 },
-                        filter: { duration: 0.4 },
-                      },
-                    }}
-                    exit={{
-                      x: direction > 0 ? -50 : 50,
-                      scale: 0.95,
-                      opacity: 0,
-                      filter: 'blur(4px)',
-                      transition: { duration: 0.3 },
-                    }}
-                    drag="x"
-                    dragConstraints={{ left: 0, right: 0 }}
-                    dragElastic={0.25}
-                    onDragEnd={handleDragEnd}
-                    className="about-parallax-media absolute inset-0 w-full h-full md:h-[110%] md:-top-[5%] cursor-grab active:cursor-grabbing will-change-transform"
-                  >
-                    <Image
-                      src={activeChapter.image}
-                      alt={activeChapter.caption}
-                      fill
-                      sizes="(max-width: 768px) 440px, 440px"
-                      className={`object-cover ${activeChapter.imagePosition} transition-transform duration-700 ease-out group-hover:scale-105`}
-                    />
-                    <div
-                      className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent"
-                      aria-hidden="true"
-                    />
-                  </motion.div>
-                </AnimatePresence>
-
-                {/* Watermark / Active Title over Image */}
-                <div className="absolute bottom-4 sm:bottom-5 left-4 sm:left-5 right-4 sm:right-5 z-20 pointer-events-none text-white">
-                  <span
-                    ref={watermarkRef}
-                    className="font-mono text-[10px] uppercase tracking-[0.24em] text-white/80 block mb-1"
-                  >
-                    {activeChapter.watermark}
-                  </span>
-                  <p className="font-serif text-sm sm:text-base text-white/95 leading-snug">
-                    {activeChapter.caption}
-                  </p>
-                </div>
-
-                {/* Lateral Navigation Arrows (subtly visible on mobile touch, hover-reveal on desktop) */}
-                <button
-                  type="button"
-                  onClick={() => selectChapter(activeIndex - 1)}
-                  aria-label="Capítulo anterior"
-                  className="
-                    absolute left-2.5 sm:left-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-11 sm:h-11 min-w-[44px] min-h-[44px]
-                    rounded-full bg-white/85 backdrop-blur-md text-stone-900 flex items-center justify-center
-                    opacity-90 lg:opacity-0 lg:group-hover:opacity-100 focus:opacity-100 hover:scale-105 active:scale-95
-                    transition-all duration-300 shadow-md
-                  "
-                >
-                  <ChevronLeft size={17} />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => selectChapter(activeIndex + 1)}
-                  aria-label="Próximo capítulo"
-                  className="
-                    absolute right-2.5 sm:right-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-11 sm:h-11 min-w-[44px] min-h-[44px]
-                    rounded-full bg-white/85 backdrop-blur-md text-stone-900 flex items-center justify-center
-                    opacity-90 lg:opacity-0 lg:group-hover:opacity-100 focus:opacity-100 hover:scale-105 active:scale-95
-                    transition-all duration-300 shadow-md
-                  "
-                >
-                  <ChevronRight size={17} />
-                </button>
-              </div>
-
-              {/* Clean Chapter Thumbnails with Stacked Mobile Typography (zero awkward wrapping) */}
-              <div className="mt-3.5 grid grid-cols-3 gap-2.5 sm:gap-3" role="tablist" aria-label="Dimensões do consultório">
-                {CHAPTERS.map((chap, idx) => {
-                  const isActive = activeIndex === idx;
-                  return (
-                    <button
-                      key={chap.id}
-                      type="button"
-                      role="tab"
-                      aria-selected={isActive}
-                      aria-label={`Ver ${chap.title}`}
-                      onClick={() => selectChapter(idx)}
-                      className={`group/thumb relative h-16 sm:h-14 rounded-xl overflow-hidden border transition-all duration-300 ${
-                        isActive
-                          ? 'grayscale-0 opacity-100 scale-[1.02] ring-2 ring-stone-900 border-stone-900'
-                          : 'grayscale opacity-50 hover:grayscale-0 hover:opacity-90 border-stone-300'
-                      }`}
-                    >
-                      <Image
-                        src={chap.image}
-                        alt={chap.title}
-                        fill
-                        sizes="140px"
-                        className={`object-cover ${chap.imagePosition}`}
-                      />
-                      <span className="absolute inset-0 bg-black/45 px-1.5 flex flex-col items-center justify-center text-center leading-tight">
-                        <span className="font-mono text-[9px] tracking-[0.2em] text-white/75">
-                          {chap.number}
-                        </span>
-                        <span className="font-mono text-[9px] sm:text-[10px] font-bold tracking-[0.12em] text-white truncate max-w-full mt-0.5">
-                          {chap.title}
-                        </span>
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
+                <Image
+                  src="/images/about.webp"
+                  alt="Psicólogo Luiz Felipe Braziliano De Oliveira em seu consultório"
+                  fill
+                  sizes="(max-width: 1023px) 100vw, 50vw"
+                  className="object-cover object-[50%_18%]"
+                />
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-gradient-to-t from-stone-950/15 via-transparent to-transparent pointer-events-none"
+                />
+              </figure>
             </div>
           </div>
 
-          {/* Right Scroll-Spy Editorial Column */}
-          <div className="lg:col-span-6 flex flex-col divide-y divide-stone-200 border-t lg:border-t-0 border-stone-200">
-            {CHAPTERS.map((chapter, idx) => (
-              <article
-                key={chapter.id}
-                ref={(el) => {
-                  chapterRefs.current[idx] = el;
-                }}
-                data-chapter-index={idx}
-                onMouseEnter={() => selectChapter(idx)}
-                className="py-7 sm:py-12 lg:py-16 lg:min-h-[60vh] lg:justify-center first:pt-6 lg:first:pt-4 transition-opacity duration-500 flex flex-col gap-3.5 sm:gap-4"
-              >
-                <div className="flex items-center justify-between">
-                  <span className="font-mono text-[11px] sm:text-xs font-bold tracking-[0.24em] text-stone-400">
-                    CAPÍTULO {chapter.number}
+          {/* RIGHT COLUMN: Editorial Monograph Dossier */}
+          <div className="lg:col-span-6 px-5 sm:px-6 md:px-10 lg:pl-12 lg:pr-12 xl:pl-16 xl:pr-16 2xl:pl-20 2xl:pr-20 3xl:pl-24 3xl:pr-24 4xl:pl-28 4xl:pr-32 py-2 sm:py-4 lg:py-6 2xl:py-8 flex flex-col justify-between min-w-0">
+            <div className="max-w-lg 2xl:max-w-xl w-full">
+              {/* Top Kicker & Title */}
+              <div className="about-reveal-item border-t border-stone-200 pt-3.5 sm:pt-4 pb-4 sm:pb-5">
+                <span className="block font-mono text-[9.5px] sm:text-[10px] uppercase tracking-[0.22em] text-stone-400 mb-1.5">
+                  Psicólogo Clínico
+                </span>
+                <h2
+                  id="about-heading"
+                  className="font-serif text-[1.75rem] sm:text-[2rem] lg:text-[2.2rem] 2xl:text-[2.55rem] font-medium text-stone-900 leading-[1.08] tracking-tight"
+                >
+                  Luiz Felipe
+                  <span className="block font-normal text-stone-700">
+                    Braziliano De Oliveira
                   </span>
-                  <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-stone-400">
-                    CRP 06/181948
-                  </span>
-                </div>
+                </h2>
+                <p className="mt-2 text-[11.5px] sm:text-xs font-serif italic text-stone-500">
+                  Consultório de Psicologia Clínica · São Paulo, Brasil
+                </p>
+              </div>
 
-                <h3 className="text-xl sm:text-3xl font-serif font-medium text-stone-900 pb-2.5 sm:pb-3 border-b border-stone-200/80">
-                  {chapter.title}
-                </h3>
+              {/* Editorial Registration Block */}
+              <div className="about-reveal-item border-t border-stone-200 py-3.5 sm:py-4">
+                <p className="font-serif text-xl sm:text-2xl lg:text-[1.65rem] 2xl:text-[1.95rem] font-normal text-stone-900 leading-[1.12] tracking-tight tabular-nums m-0">
+                  CRP 06/
+                  <span className="block">181948</span>
+                </p>
+              </div>
 
-                {chapter.bullets && (
-                  <ul className="text-stone-700 font-light space-y-2.5 sm:space-y-3 mt-1 list-disc list-inside marker:text-stone-400 text-[0.9375rem] sm:text-lg leading-[1.6]">
-                    {chapter.bullets.map((bullet, bIdx) => (
-                      <li key={bIdx}>{bullet}</li>
-                    ))}
-                  </ul>
-                )}
+              {/* Biographical Text strictly about Luiz Felipe */}
+              <div className="about-reveal-item border-t border-stone-200 py-3.5 sm:py-4 space-y-2.5 text-[13px] sm:text-[13.5px] 2xl:text-[14.5px] text-stone-600 leading-[1.65] font-light max-w-prose">
+                <p className="m-0">
+                  Graduado em Psicologia e registrado junto ao Conselho Regional de Psicologia de
+                  São Paulo (6ª Região), Luiz Felipe conduz um consultório clínico dedicado à
+                  escuta ética, reservada e livre de julgamentos.
+                </p>
+                <p className="m-0">
+                  Sua prática é orientada pelo vínculo humano e pelo desenvolvimento gradual da
+                  autonomia emocional, atendendo pacientes brasileiros no país e no exterior em
+                  ambiente virtual seguro e acolhedor.
+                </p>
+              </div>
 
-                {chapter.paragraph && (
-                  <p className="text-stone-700 font-light mt-1 leading-[1.68] text-[0.9375rem] sm:text-lg">
-                    {chapter.paragraph}
+              {/* Structured Details Rows */}
+              <div className="about-reveal-item border-t border-stone-200 py-3.5 sm:py-4 space-y-2 text-[11.5px] sm:text-xs text-stone-700 leading-relaxed">
+                <div>
+                  <p className="font-medium text-stone-900 m-0">
+                    Atendimento Clínico Online · Segunda a Sexta, 08h às 20h
                   </p>
-                )}
-              </article>
-            ))}
+                  <p className="text-stone-500 m-0">
+                    Sessões individuais de 50 minutos via videochamada criptografada
+                  </p>
+                </div>
+                <div className="pt-0.5">
+                  <p className="font-medium text-stone-900 m-0">
+                    São Paulo — SP · Atendimento Nacional e Internacional
+                  </p>
+                  <p className="text-stone-500 m-0">
+                    Sigilo absoluto resguardado pelo Código de Ética Profissional
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Bottom 3-Column Editorial Index Ledger (matches reference layout) */}
+            <div className="about-reveal-item max-w-lg 2xl:max-w-xl w-full mt-1">
+              <div className="border-t border-stone-200 pt-3.5 sm:pt-4">
+                <span className="block font-mono text-[9px] uppercase tracking-[0.22em] text-stone-400 mb-2.5">
+                  Ficha Clínica
+                </span>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-x-5 gap-y-3.5">
+                  {PROFILE_LEDGER.map((col) => (
+                    <div key={col.heading}>
+                      <h3 className="font-mono text-[9.5px] uppercase tracking-[0.16em] text-stone-500 font-semibold mb-1">
+                        {col.heading}
+                      </h3>
+                      <ul className="space-y-0.5 text-[11px] text-stone-700 font-light leading-snug">
+                        {col.items.map((item) => (
+                          <li key={item}>{item}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
