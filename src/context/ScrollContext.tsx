@@ -22,7 +22,6 @@ const ScrollContext = createContext<ScrollContextValue>({ lenis: null });
 
 export const ScrollProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [lenis, setLenis] = useState<Lenis | null>(null);
-  const rafIdRef = useRef<number | null>(null);
 
   useEffect(() => {
     const prefersReducedMotion =
@@ -30,13 +29,13 @@ export const ScrollProvider: React.FC<{ children: React.ReactNode }> = ({ childr
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     const lenisInstance = new Lenis({
-      duration: prefersReducedMotion ? 0.1 : 1.5,
+      duration: prefersReducedMotion ? 0.1 : 1.35,
       easing: lenisExponentialOut,
       orientation: 'vertical',
       gestureOrientation: 'vertical',
       smoothWheel: !prefersReducedMotion,
-      wheelMultiplier: 0.9,
-      touchMultiplier: 1.5,
+      wheelMultiplier: 1.05,
+      touchMultiplier: 1.6,
     });
 
     window.__lenis = lenisInstance;
@@ -65,12 +64,12 @@ export const ScrollProvider: React.FC<{ children: React.ReactNode }> = ({ childr
       },
     });
 
-    const raf = (time: number) => {
-      lenisInstance.raf(time);
-      rafIdRef.current = window.requestAnimationFrame(raf);
+    const updateLenis = (time: number) => {
+      lenisInstance.raf(time * 1000);
     };
 
-    rafIdRef.current = window.requestAnimationFrame(raf);
+    gsap.ticker.add(updateLenis);
+    gsap.ticker.lagSmoothing(0);
 
     const refreshTimer = window.setTimeout(() => {
       lenisInstance.resize();
@@ -101,9 +100,7 @@ export const ScrollProvider: React.FC<{ children: React.ReactNode }> = ({ childr
         window.clearTimeout(resizeDebounce);
       }
       resizeObserver?.disconnect();
-      if (rafIdRef.current !== null) {
-        window.cancelAnimationFrame(rafIdRef.current);
-      }
+      gsap.ticker.remove(updateLenis);
       lenisInstance.off('scroll', onLenisScroll);
       lenisInstance.destroy();
       if (window.__lenis === lenisInstance) {

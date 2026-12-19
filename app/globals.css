@@ -180,3 +180,11 @@
     scrollbar-width: none;
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-film-grain,
+  .animate-orb-slow,
+  .animate-orb-slower {
+    animation: none !important;
+  }
+}

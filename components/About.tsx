@@ -76,9 +76,10 @@ const About: React.FC = () => {
         if (portraitRef.current) {
           gsap.fromTo(
             portraitRef.current,
-            { yPercent: -3 },
+            { yPercent: -3, scale: 1.05 },
             {
               yPercent: 3,
+              scale: 1,
               ease: 'none',
               scrollTrigger: {
                 trigger: containerRef.current,

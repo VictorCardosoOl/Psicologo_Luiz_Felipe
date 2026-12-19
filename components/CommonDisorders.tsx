@@ -66,6 +66,10 @@ const CommonDisorders: React.FC = () => {
     const summaryTag = summaryTagRefs.current[id];
     if (!panel) return;
 
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
     btn?.setAttribute('aria-expanded', 'false');
 
     gsap.killTweensOf([panel, icon, summaryTag]);
@@ -76,19 +80,19 @@ const CommonDisorders: React.FC = () => {
         backgroundColor: 'transparent',
         color: '#57534e',
         borderColor: '#d6d3d1',
-        duration: 0.35,
+        duration: prefersReducedMotion ? 0.01 : 0.35,
         ease: 'power2.out',
       });
     }
 
     if (summaryTag) {
-      gsap.to(summaryTag, { opacity: 1, duration: 0.25, ease: 'power2.out' });
+      gsap.to(summaryTag, { opacity: 1, duration: prefersReducedMotion ? 0.01 : 0.25, ease: 'power2.out' });
     }
 
     gsap.to(panel, {
       height: 0,
       opacity: 0,
-      duration: 0.45,
+      duration: prefersReducedMotion ? 0.01 : 0.45,
       ease: 'power3.in',
       onComplete: () => {
         panel.style.display = 'none';
@@ -105,6 +109,10 @@ const CommonDisorders: React.FC = () => {
     const summaryTag = summaryTagRefs.current[id];
     if (!panel || !inner) return;
 
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
     btn?.setAttribute('aria-expanded', 'true');
     panel.style.display = 'block';
     const autoH = inner.offsetHeight;
@@ -118,13 +126,13 @@ const CommonDisorders: React.FC = () => {
         backgroundColor: '#1c1917',
         color: '#ffffff',
         borderColor: '#1c1917',
-        duration: 0.35,
+        duration: prefersReducedMotion ? 0.01 : 0.35,
         ease: 'power2.out',
       });
     }
 
     if (summaryTag) {
-      gsap.to(summaryTag, { opacity: 0, duration: 0.2, ease: 'power2.out' });
+      gsap.to(summaryTag, { opacity: 0, duration: prefersReducedMotion ? 0.01 : 0.2, ease: 'power2.out' });
     }
 
     gsap.fromTo(
@@ -133,7 +141,7 @@ const CommonDisorders: React.FC = () => {
       {
         height: autoH,
         opacity: 1,
-        duration: 0.5,
+        duration: prefersReducedMotion ? 0.01 : 0.5,
         ease: 'power3.out',
         onComplete: () => {
           panel.style.height = 'auto';
@@ -145,14 +153,14 @@ const CommonDisorders: React.FC = () => {
     if (badges.length > 0) {
       gsap.fromTo(
         badges,
-        { opacity: 0, y: 10, scale: 0.92 },
+        { opacity: 0, y: prefersReducedMotion ? 0 : 10, scale: prefersReducedMotion ? 1 : 0.92 },
         {
           opacity: 1,
           y: 0,
           scale: 1,
-          duration: 0.4,
-          stagger: 0.04,
-          delay: 0.2,
+          duration: prefersReducedMotion ? 0.01 : 0.4,
+          stagger: prefersReducedMotion ? 0 : 0.04,
+          delay: prefersReducedMotion ? 0 : 0.2,
           ease: 'power3.out',
         }
       );

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useCallback, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { MessageCircle } from 'lucide-react';
 import { navLinks, WHATSAPP_LINK_AVAILABILITY, INSTAGRAM_LINK } from '../src/constants/data';
 import { useModal } from '../src/context/ModalContext';
@@ -14,6 +14,7 @@ const Navbar: React.FC = () => {
   const { openModal } = useModal();
   const { navigateWithCurtain } = usePageTransition();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [activeHash, setActiveHash] = useState<string>('#home');
 
   // Smart Auto-Hiding scroll controller (8px delta threshold, rAF + passive listener, locked when mobile menu is open)
   const { isVisible, isElevated } = useSmartScroll({
@@ -23,6 +24,35 @@ const Navbar: React.FC = () => {
     isLocked: isMobileMenuOpen,
     enableMouseProximity: true,
   });
+
+  // Track active section while scrolling for smooth editorial orientation
+  useEffect(() => {
+    if (typeof window === 'undefined' || typeof IntersectionObserver === 'undefined') return;
+    const sectionIds = ['home', 'sinais', 'methodology', 'about', 'services', 'faq', 'contact'];
+    const observed = sectionIds
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null);
+
+    if (observed.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible[0]?.target?.id) {
+          setActiveHash(`#${visible[0].target.id}`);
+        }
+      },
+      {
+        rootMargin: '-28% 0px -48% 0px',
+        threshold: [0.1, 0.25, 0.5],
+      }
+    );
+
+    observed.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
 
   const mobileMenuItems: StaggeredMenuItem[] = useMemo(
     () => [
@@ -72,7 +102,7 @@ const Navbar: React.FC = () => {
       {/* Desktop Smart Auto-Hiding Header (lg+) — GPU-accelerated transform & opacity */}
       <header
         data-navbar-state={isVisible ? (isElevated ? 'visible-elevated' : 'visible-top') : 'hidden'}
-        className={`hidden lg:block fixed top-0 left-0 right-0 w-full z-[9980] py-3 2xl:py-4 3xl:py-5 transform-gpu will-change-transform transition-[transform,opacity] duration-[420ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+        className={`hidden lg:block fixed top-0 left-0 right-0 w-full z-[9980] py-3 2xl:py-4 3xl:py-5 transform-gpu will-change-transform transition-[transform,opacity] duration-[400ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
           isVisible
             ? 'translate-y-0 opacity-100 pointer-events-auto'
             : '-translate-y-full opacity-0 pointer-events-none'
@@ -109,16 +139,28 @@ const Navbar: React.FC = () => {
                 : 'bg-white/85 backdrop-blur-xl border border-stone-200/70 px-6 rounded-full shadow-[0_4px_20px_rgba(28,25,23,0.05)]'
             }`}
           >
-            {navLinks.slice(1, 5).map((link) => (
-              <FlipLink
-                key={link.label}
-                href={link.href}
-                ariaLabel={link.label}
-                className="whitespace-nowrap shrink-0 text-[11px] font-bold uppercase tracking-[0.2em] text-stone-700 hover:text-stone-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-900 rounded"
-              >
-                {link.label}
-              </FlipLink>
-            ))}
+            {navLinks.slice(1, 5).map((link) => {
+              const isActive = activeHash === link.href;
+              return (
+                <div key={link.label} className="relative flex items-center">
+                  <FlipLink
+                    href={link.href}
+                    ariaLabel={link.label}
+                    className={`whitespace-nowrap shrink-0 text-[11px] font-bold uppercase tracking-[0.2em] transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-900 rounded ${
+                      isActive ? 'text-stone-950' : 'text-stone-600 hover:text-stone-950'
+                    }`}
+                  >
+                    {link.label}
+                  </FlipLink>
+                  <span
+                    aria-hidden="true"
+                    className={`pointer-events-none absolute left-0 right-0 bottom-1.5 h-[1.5px] bg-stone-950 origin-left transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                      isActive ? 'scale-x-100' : 'scale-x-0'
+                    }`}
+                  />
+                </div>
+              );
+            })}
           </nav>
 
           <div className="flex items-center shrink-0">

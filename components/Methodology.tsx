@@ -1,9 +1,14 @@
 "use client";
 
-import React from 'react';
+import React, { useRef } from 'react';
+import gsap from 'gsap';
+import { useGSAP } from '@gsap/react';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Compass, Layers, Sparkles } from 'lucide-react';
 import Reveal from './ui/Reveal';
 import Tilt from './ui/Tilt';
+
+gsap.registerPlugin(ScrollTrigger);
 
 const PILLARS = [
   {
@@ -30,8 +35,65 @@ const PILLARS = [
 ];
 
 const Methodology: React.FC = () => {
+  const sectionRef = useRef<HTMLElement>(null);
+  const rightColRef = useRef<HTMLElement>(null);
+
+  useGSAP(
+    () => {
+      const prefersReducedMotion =
+        typeof window !== 'undefined' &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (prefersReducedMotion) return;
+
+      const mm = gsap.matchMedia();
+
+      mm.add('(min-width: 1024px)', () => {
+        if (rightColRef.current) {
+          gsap.fromTo(
+            rightColRef.current,
+            { yPercent: 5 },
+            {
+              yPercent: -5,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: sectionRef.current,
+                start: 'top bottom',
+                end: 'bottom top',
+                scrub: 1.2,
+              },
+            }
+          );
+        }
+
+        const pillarCards = gsap.utils.toArray<HTMLElement>('.methodology-pillar-parallax');
+        pillarCards.forEach((card, idx) => {
+          const offset = idx === 1 ? 18 : idx === 2 ? 10 : 0;
+          if (offset === 0) return;
+          gsap.fromTo(
+            card,
+            { y: offset },
+            {
+              y: -offset * 0.5,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: card,
+                start: 'top 92%',
+                end: 'bottom 20%',
+                scrub: 1.1,
+              },
+            }
+          );
+        });
+      });
+
+      return () => mm.revert();
+    },
+    { scope: sectionRef }
+  );
+
   return (
     <section
+      ref={sectionRef}
       id="methodology"
       aria-labelledby="methodology-heading"
       className="py-10 sm:py-12 md:py-14 2xl:py-16 3xl:py-20 bg-transparent relative overflow-hidden"
@@ -78,8 +140,11 @@ const Methodology: React.FC = () => {
             </div>
           </article>
 
-          {/* Right: Importance */}
-          <article className="space-y-5 sm:space-y-8 pt-8 lg:pt-0 border-t border-stone-200/80 lg:border-t-0 lg:mt-24">
+          {/* Right: Importance (with subtle differential desktop scroll parallax) */}
+          <article
+            ref={rightColRef}
+            className="space-y-5 sm:space-y-8 pt-8 lg:pt-0 border-t border-stone-200/80 lg:border-t-0 lg:mt-24 will-change-transform"
+          >
             <Reveal variant="clip" delay={80}>
               <h2 className="text-fluid-h2 font-serif font-light text-stone-900 mb-3 sm:mb-8 leading-[1.12] pb-1">
                 Por que cuidar da <br />
@@ -127,10 +192,11 @@ const Methodology: React.FC = () => {
               const IconComponent = item.icon;
               return (
                 <Reveal key={item.number} variant="translate" delay={idx * 100} className="h-full">
-                  <Tilt
-                    maxDegrees={8}
-                    className="h-full rounded-2xl sm:rounded-3xl border border-stone-200/90 bg-stone-50/75 hover:bg-white p-6 sm:p-9 flex flex-col justify-between overflow-hidden"
-                  >
+                  <div className="methodology-pillar-parallax h-full will-change-transform">
+                    <Tilt
+                      maxDegrees={8}
+                      className="h-full rounded-2xl sm:rounded-3xl border border-stone-200/90 bg-stone-50/75 hover:bg-white p-6 sm:p-9 flex flex-col justify-between overflow-hidden"
+                    >
                     <div>
                       <div className="flex items-center justify-between mb-5 sm:mb-6">
                         <span className="font-mono text-[11px] sm:text-xs font-bold tracking-[0.22em] text-stone-400">
@@ -159,7 +225,8 @@ const Methodology: React.FC = () => {
                         </span>
                       </div>
                     </footer>
-                  </Tilt>
+                    </Tilt>
+                  </div>
                 </Reveal>
               );
             })}

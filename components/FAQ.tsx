@@ -27,15 +27,27 @@ const FAQ: React.FC = () => {
     const btn = buttonRefs.current[idx];
     if (!panel) return;
 
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
     btn?.setAttribute('aria-expanded', 'false');
     title?.classList.remove('sm:translate-x-4');
-    icon?.classList.remove('bg-stone-900', 'text-white', 'border-stone-900', 'rotate-45');
+    icon?.classList.remove('bg-stone-900', 'text-white', 'border-stone-900');
 
-    gsap.killTweensOf(panel);
+    gsap.killTweensOf([panel, icon]);
+    if (icon) {
+      gsap.to(icon, {
+        rotate: 0,
+        duration: prefersReducedMotion ? 0.01 : 0.35,
+        ease: 'power2.out',
+      });
+    }
+
     gsap.to(panel, {
       height: 0,
       opacity: 0,
-      duration: 0.45,
+      duration: prefersReducedMotion ? 0.01 : 0.45,
       ease: 'power3.in',
       onComplete: () => {
         panel.style.display = 'none';
@@ -52,21 +64,33 @@ const FAQ: React.FC = () => {
     const btn = buttonRefs.current[idx];
     if (!panel || !inner) return;
 
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
     btn?.setAttribute('aria-expanded', 'true');
     title?.classList.add('sm:translate-x-4');
-    icon?.classList.add('bg-stone-900', 'text-white', 'border-stone-900', 'rotate-45');
+    icon?.classList.add('bg-stone-900', 'text-white', 'border-stone-900');
 
     panel.style.display = 'block';
     const autoH = inner.offsetHeight;
 
-    gsap.killTweensOf(panel);
+    gsap.killTweensOf([panel, icon]);
+    if (icon) {
+      gsap.to(icon, {
+        rotate: 45,
+        duration: prefersReducedMotion ? 0.01 : 0.35,
+        ease: 'power2.out',
+      });
+    }
+
     gsap.fromTo(
       panel,
       { height: 0, opacity: 0 },
       {
         height: autoH,
         opacity: 1,
-        duration: 0.5,
+        duration: prefersReducedMotion ? 0.01 : 0.5,
         ease: 'power3.out',
         onComplete: () => {
           panel.style.height = 'auto';

@@ -41,12 +41,17 @@ export const PageTransitionProvider: React.FC<{ children: React.ReactNode }> = (
   }, []);
 
   const performScroll = useCallback(
-    (targetHash: string) => {
+    (targetHash: string, immediate = false) => {
+      const prefersReducedMotion =
+        typeof window !== 'undefined' &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const shouldJump = immediate || prefersReducedMotion;
+
       if (targetHash === '#home' || targetHash === '#top') {
         if (lenis) {
-          lenis.scrollTo(0, { immediate: true, force: true });
+          lenis.scrollTo(0, shouldJump ? { immediate: true, force: true } : { duration: 1.35, easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)) });
         } else {
-          window.scrollTo({ top: 0, behavior: 'auto' });
+          window.scrollTo({ top: 0, behavior: shouldJump ? 'auto' : 'smooth' });
         }
         return;
       }
@@ -55,9 +60,18 @@ export const PageTransitionProvider: React.FC<{ children: React.ReactNode }> = (
       if (!targetEl) return;
 
       if (lenis) {
-        lenis.scrollTo(targetEl, { offset: -32, immediate: true, force: true });
+        lenis.scrollTo(
+          targetEl,
+          shouldJump
+            ? { offset: -64, immediate: true, force: true }
+            : {
+                offset: -64,
+                duration: 1.35,
+                easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+              }
+        );
       } else {
-        targetEl.scrollIntoView({ behavior: 'auto' });
+        targetEl.scrollIntoView({ behavior: shouldJump ? 'auto' : 'smooth' });
       }
     },
     [lenis]
@@ -71,8 +85,9 @@ export const PageTransitionProvider: React.FC<{ children: React.ReactNode }> = (
         typeof window !== 'undefined' &&
         window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      if (prefersReducedMotion) {
-        performScroll(targetHash);
+      // For same-page section anchors, glide seamlessly with Lenis unless customLabel explicitly requests a curtain
+      if (!customLabel || prefersReducedMotion) {
+        performScroll(targetHash, prefersReducedMotion);
         return;
       }
 
@@ -84,13 +99,13 @@ export const PageTransitionProvider: React.FC<{ children: React.ReactNode }> = (
       setActiveCurtain({ id: Date.now(), label });
 
       const midTimer = window.setTimeout(() => {
-        performScroll(targetHash);
+        performScroll(targetHash, true);
         setActiveCurtain(null);
-      }, 500);
+      }, 560);
 
       const doneTimer = window.setTimeout(() => {
         busyRef.current = false;
-      }, 1250);
+      }, 1350);
 
       timersRef.current.push(midTimer, doneTimer);
     },
@@ -109,7 +124,10 @@ export const PageTransitionProvider: React.FC<{ children: React.ReactNode }> = (
       if (!href || href === '#') return;
 
       event.preventDefault();
-      navigateWithCurtain(href, anchor.getAttribute('data-transition-label') || undefined);
+      const explicitCurtainLabel = anchor.hasAttribute('data-curtain')
+        ? anchor.getAttribute('data-transition-label') || SECTION_LABELS[href] || 'LUIZ FELIPE'
+        : undefined;
+      navigateWithCurtain(href, explicitCurtainLabel);
     };
 
     document.addEventListener('click', handleDocumentAnchorClick);
@@ -134,12 +152,12 @@ export const PageTransitionProvider: React.FC<{ children: React.ReactNode }> = (
             animate={{
               scaleY: 1,
               transformOrigin: 'bottom',
-              transition: { duration: 0.72, ease: EASE_EDITORIAL },
+              transition: { duration: 0.8, ease: EASE_EDITORIAL },
             }}
             exit={{
               scaleY: 0,
               transformOrigin: 'top',
-              transition: { duration: 0.65, ease: EASE_EDITORIAL },
+              transition: { duration: 0.72, ease: EASE_EDITORIAL },
             }}
             className="fixed inset-0 z-[9995] bg-stone-950 pointer-events-none flex items-center justify-center overflow-hidden"
           >

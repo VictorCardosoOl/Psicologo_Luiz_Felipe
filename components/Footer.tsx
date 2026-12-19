@@ -231,16 +231,15 @@ const Footer: React.FC = () => {
           </div>
         </div>
 
-        {/* Band 3: Monumental Wordmark with Minimalist Ring Emblem */}
+        {/* Band 3: Monumental Wordmark */}
         <div
           className="w-full overflow-hidden pointer-events-none select-none py-2 sm:py-3"
           aria-hidden="true"
         >
           <div
             ref={signatureRef}
-            className="flex items-center gap-[0.14em] font-serif font-medium text-stone-950 leading-[0.88] tracking-[-0.04em] text-[clamp(2.4rem,11.6vw,15.5rem)] will-change-transform whitespace-nowrap"
+            className="font-serif font-medium text-stone-950 leading-[0.9] tracking-[-0.04em] text-[clamp(3.15rem,14.5vw,18rem)] will-change-transform whitespace-nowrap"
           >
-            <span className="inline-block w-[0.72em] h-[0.72em] rounded-full border-[0.21em] border-stone-950 shrink-0 translate-y-[0.02em]" />
             <span>Luiz Felipe</span>
           </div>
         </div>

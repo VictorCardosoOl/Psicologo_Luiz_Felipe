@@ -52,9 +52,10 @@ const Services: React.FC = () => {
           const profile = COLUMN_PARALLAX_PROFILES[idx % COLUMN_PARALLAX_PROFILES.length];
           gsap.fromTo(
             el,
-            { yPercent: profile.fromY },
+            { yPercent: profile.fromY, scale: 1.06 },
             {
               yPercent: profile.toY,
+              scale: 1,
               ease: 'none',
               scrollTrigger: {
                 trigger: el.closest('article') || sectionRef.current,
@@ -74,6 +75,12 @@ const Services: React.FC = () => {
 
   const handleImageHover = (target: HTMLElement | null, entering: boolean) => {
     if (!target) return;
+    if (
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      return;
+    }
     gsap.to(target, {
       scale: entering ? 1.05 : 1,
       duration: 0.7,

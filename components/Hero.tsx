@@ -34,9 +34,10 @@ const Hero: React.FC = () => {
         if (textRef.current) {
           gsap.fromTo(
             textRef.current,
-            { yPercent: 0 },
+            { yPercent: 0, opacity: 1 },
             {
               yPercent: -12,
+              opacity: 0.45,
               ease: 'none',
               scrollTrigger: {
                 trigger: containerRef.current,
@@ -51,15 +52,16 @@ const Hero: React.FC = () => {
         if (imageRef.current) {
           gsap.fromTo(
             imageRef.current,
-            { yPercent: 0 },
+            { yPercent: 0, scale: 1 },
             {
               yPercent: 8,
+              scale: 1.05,
               ease: 'none',
               scrollTrigger: {
                 trigger: containerRef.current,
                 start: 'top top',
                 end: 'bottom top',
-                scrub: 1.5,
+                scrub: 1.4,
               },
             }
           );
