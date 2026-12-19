@@ -77,9 +77,8 @@ const CommonDisorders: React.FC = () => {
     if (icon) {
       gsap.to(icon, {
         rotate: 0,
-        backgroundColor: 'transparent',
+        backgroundColor: '#f5f5f4',
         color: '#57534e',
-        borderColor: '#d6d3d1',
         duration: prefersReducedMotion ? 0.01 : 0.35,
         ease: 'power2.out',
       });
@@ -125,7 +124,6 @@ const CommonDisorders: React.FC = () => {
         rotate: 45,
         backgroundColor: '#1c1917',
         color: '#ffffff',
-        borderColor: '#1c1917',
         duration: prefersReducedMotion ? 0.01 : 0.35,
         ease: 'power2.out',
       });
@@ -254,7 +252,7 @@ const CommonDisorders: React.FC = () => {
         </header>
 
         {/* Zero Re-render GSAP Real-Height Editorial Accordion List */}
-        <div className="border-t border-stone-300">
+        <div className="space-y-1.5">
           {visibleScenarios.map((scenario, index) => {
             const itemNumber = (index + 1).toString().padStart(2, '0');
             const tags = CLINICAL_TAGS_BY_ID[scenario.id] || DEFAULT_TAGS;
@@ -262,7 +260,7 @@ const CommonDisorders: React.FC = () => {
             return (
               <article
                 key={scenario.id}
-                className="border-b border-stone-300 transition-colors duration-300"
+                className="transition-colors duration-300"
               >
                 {/* Interactive Editorial Row Trigger */}
                 <button
@@ -273,7 +271,7 @@ const CommonDisorders: React.FC = () => {
                   onClick={() => handleToggle(scenario.id)}
                   aria-expanded={false}
                   aria-controls={`disorder-content-${scenario.id}`}
-                  className="group w-full min-h-[64px] py-5 sm:py-6 px-0 sm:px-4 flex items-start md:items-center justify-between gap-4 sm:gap-6 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-stone-900 rounded-lg transition-all duration-300 sm:hover:bg-stone-100/70"
+                  className="group w-full min-h-[64px] py-4 sm:py-5 px-0 sm:px-3 flex items-start md:items-center justify-between gap-4 sm:gap-6 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-stone-900 rounded-xl transition-all duration-300 sm:hover:bg-stone-100/75"
                 >
                   <div className="flex flex-col md:flex-row md:items-center gap-2 sm:gap-4 md:gap-10 flex-1 min-w-0">
                     {/* Col 1: Number & Editorial Rule (+ quiet clinical label on mobile) */}
@@ -317,7 +315,7 @@ const CommonDisorders: React.FC = () => {
                       iconRefs.current[scenario.id] = el;
                     }}
                     aria-hidden="true"
-                    className="relative w-11 h-11 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full border border-stone-300 text-stone-600 group-hover:border-stone-900 group-hover:bg-stone-900 group-hover:text-white transition-colors duration-300 ml-1 sm:ml-4 shrink-0 mt-0.5 md:mt-0"
+                    className="relative w-11 h-11 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full bg-stone-100 text-stone-600 group-hover:bg-stone-900 group-hover:text-white transition-colors duration-300 ml-1 sm:ml-4 shrink-0 mt-0.5 md:mt-0"
                   >
                     <Plus size={17} strokeWidth={1.65} />
                   </div>
@@ -337,7 +335,7 @@ const CommonDisorders: React.FC = () => {
                     ref={(el) => {
                       innerRefs.current[scenario.id] = el;
                     }}
-                    className="pb-8 sm:pb-14 pt-2 sm:pt-3 px-0 sm:px-4 md:pl-[calc(96px+2.5rem)] grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12"
+                    className="pb-8 sm:pb-12 pt-2 sm:pt-3 px-0 sm:px-3 md:pl-[calc(96px+2.5rem)] grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12"
                   >
                     {/* Left Textual Content & Unboxed Editorial Focus Points */}
                     <div className="lg:col-span-7 space-y-5 sm:space-y-6 pr-0 sm:pr-4 min-w-0">
@@ -354,7 +352,7 @@ const CommonDisorders: React.FC = () => {
                       </div>
 
                       {/* Refined Unboxed Clinical Metadata Strip (Zero-Pill Discipline) */}
-                      <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 py-3 border-y border-stone-200/80">
+                      <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 py-2">
                         {tags.map((tag, tIdx) => (
                           <React.Fragment key={tIdx}>
                             <span className="accordion-cascade-badge font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.14em] text-stone-600">
@@ -369,7 +367,7 @@ const CommonDisorders: React.FC = () => {
                         ))}
                       </div>
 
-                      <div className="bg-stone-50/90 p-5 sm:p-7 rounded-2xl border border-stone-200/75">
+                      <div className="bg-stone-50/90 p-5 sm:p-7 rounded-2xl">
                         <h4 className="font-medium text-stone-900 mb-2 text-xs sm:text-sm uppercase tracking-[0.16em] font-mono flex items-center gap-2">
                           <BrainCircuit size={16} className="text-stone-700 shrink-0" aria-hidden="true" />
                           Abordagem da Terapia
@@ -410,7 +408,7 @@ const CommonDisorders: React.FC = () => {
                             })
                           }
                           aria-label={`Ler protocolo clínico completo sobre ${scenario.disorderName}`}
-                          className="group/read w-full sm:w-auto inline-flex items-center justify-between sm:justify-center min-h-[48px] sm:min-h-[44px] gap-2 px-5 py-3 sm:py-2 rounded-full border border-stone-300 hover:border-stone-900 text-stone-800 text-xs font-bold uppercase tracking-[0.16em] transition-all duration-300 hover:-translate-y-0.5 active:scale-[0.98]"
+                          className="group/read w-full sm:w-auto inline-flex items-center justify-between sm:justify-center min-h-[48px] sm:min-h-[44px] gap-2 px-5 py-3 sm:py-2 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-900 text-xs font-bold uppercase tracking-[0.16em] transition-all duration-300 hover:-translate-y-0.5 active:scale-[0.98]"
                         >
                           <span className="inline-flex items-center gap-2">
                             <BookOpen size={14} aria-hidden="true" />
@@ -425,10 +423,10 @@ const CommonDisorders: React.FC = () => {
                       </div>
                     </div>
 
-                    {/* Right Visual Card (Desktop editorial complement; hidden on compact mobile for cleaner rhythm) */}
+                    {/* Right Visual Card */}
                     <div className="hidden lg:block lg:col-span-5 h-full min-h-[280px]" aria-hidden="true">
                       <div
-                        className={`h-full w-full rounded-2xl md:rounded-tl-[4rem] relative overflow-hidden group/card ${scenario.bgClass} border border-stone-200/60`}
+                        className={`h-full w-full rounded-2xl md:rounded-tl-[4rem] relative overflow-hidden group/card ${scenario.bgClass}`}
                       >
                         <div className="absolute inset-0 bg-gradient-to-br from-white/50 to-transparent z-10" />
                         <div className="absolute inset-0 flex flex-col items-center justify-center z-20">
@@ -448,13 +446,13 @@ const CommonDisorders: React.FC = () => {
         </div>
 
         {/* Show More / Show Less with Magnetic Feedback */}
-        <div className="mt-10 sm:mt-12 flex justify-center">
+        <div className="mt-8 sm:mt-10 flex justify-center">
           <Magnetic strength={0.2}>
             {visibleCount < scenarios.length ? (
               <button
                 type="button"
                 onClick={showMore}
-                className="group inline-flex items-center justify-center min-h-[48px] gap-2.5 px-8 py-3.5 bg-white border border-stone-300 hover:border-stone-900 rounded-full text-xs font-bold uppercase tracking-[0.2em] text-stone-800 hover:bg-stone-950 hover:text-white transition-all duration-300 hover:-translate-y-0.5 active:scale-95 shadow-sm"
+                className="group inline-flex items-center justify-center min-h-[48px] gap-2.5 px-8 py-3.5 bg-stone-100 hover:bg-stone-950 rounded-full text-xs font-bold uppercase tracking-[0.2em] text-stone-900 hover:text-white transition-all duration-300 hover:-translate-y-0.5 active:scale-95"
               >
                 <span>Exibir Mais Sintomas</span>
                 <ArrowDown
@@ -467,7 +465,7 @@ const CommonDisorders: React.FC = () => {
               <button
                 type="button"
                 onClick={showLess}
-                className="group inline-flex items-center justify-center min-h-[48px] gap-2.5 px-8 py-3.5 bg-stone-100 border border-stone-300 hover:border-stone-900 rounded-full text-xs font-bold uppercase tracking-[0.2em] text-stone-700 hover:text-stone-950 transition-all duration-300 hover:-translate-y-0.5 active:scale-95"
+                className="group inline-flex items-center justify-center min-h-[48px] gap-2.5 px-8 py-3.5 bg-stone-100 hover:bg-stone-200 rounded-full text-xs font-bold uppercase tracking-[0.2em] text-stone-800 hover:text-stone-950 transition-all duration-300 hover:-translate-y-0.5 active:scale-95"
               >
                 <span>Mostrar Menos</span>
                 <ArrowDown

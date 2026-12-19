@@ -26,8 +26,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: calc(0.55rem + env(safe-area-inset-top, 0px)) clamp(1.1rem, 3.2vw, 2rem) 0.55rem
-    clamp(1.1rem, 3.2vw, 2rem);
+  padding: calc(0.55rem + env(safe-area-inset-top, 0px)) clamp(0.75rem, 2.5vw, 1.25rem) 0.55rem
+    clamp(0.75rem, 2.5vw, 1.25rem);
   min-height: 60px;
   background: transparent;
   border-bottom: 1px solid transparent;

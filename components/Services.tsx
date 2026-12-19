@@ -116,7 +116,7 @@ const Services: React.FC = () => {
     >
       <div className="container-custom">
         {/* Section Header */}
-        <header className="flex flex-col items-start md:items-center text-left md:text-center mb-7 sm:mb-10 2xl:mb-12 gap-3">
+        <header className="flex flex-col items-start mb-7 sm:mb-10 2xl:mb-12 gap-3">
           <Reveal variant="clip">
             <h2
               id="services-heading"
@@ -127,8 +127,8 @@ const Services: React.FC = () => {
           </Reveal>
         </header>
 
-        {/* 3 Columns Editorial Grid with Differential Multi-Layer Parallax */}
-        <div className="border-y border-stone-300 grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-stone-200 md:divide-stone-300">
+        {/* 3 Columns Editorial Grid with Differential Multi-Layer Parallax & Uniform Edges */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10 2xl:gap-12">
           {servicesList.map((service, index) => (
             <Reveal
               key={service.id || index}
@@ -136,7 +136,7 @@ const Services: React.FC = () => {
               delay={index * 100}
               className="flex"
             >
-              <article className="group flex flex-col items-start md:items-center text-left md:text-center py-8 px-0 sm:p-8 lg:p-10 2xl:p-12 3xl:p-16 hover:bg-stone-50/70 transition-colors duration-500 min-w-0 w-full">
+              <article className="group flex flex-col items-start text-left py-2 transition-colors duration-500 min-w-0 w-full">
                 {/* Accessible Interactive Media Trigger with 1.05 GSAP Slow Zoom & Multi-Layer Scrub Parallax */}
                 <button
                   type="button"
@@ -148,7 +148,7 @@ const Services: React.FC = () => {
                     handleImageHover(e.currentTarget.querySelector('.service-zoom-target'), false)
                   }
                   aria-label={`Abrir protocolo clínico de ${service.title}`}
-                  className="w-full max-w-[360px] mx-auto sm:mx-0 md:mx-auto md:max-w-[17rem] 2xl:max-w-[20rem] 3xl:max-w-[22rem] aspect-square mb-6 md:mb-7 2xl:mb-9 overflow-hidden relative rounded-2xl cursor-pointer border border-stone-200/80 bg-stone-100 block text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-stone-900"
+                  className="w-full aspect-square mb-5 md:mb-6 overflow-hidden relative rounded-2xl cursor-pointer bg-stone-100 block text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-stone-900"
                 >
                   <div className="service-parallax-layer absolute inset-x-0 top-0 h-full md:-top-[11%] md:h-[122%] will-change-transform">
                     <div className="service-zoom-target relative w-full h-full will-change-transform">
@@ -157,7 +157,7 @@ const Services: React.FC = () => {
                           src={service.imageUrl}
                           alt={`${service.title} — Acompanhamento em Terapia Cognitivo-Comportamental com Psicólogo Luiz Felipe`}
                           fill
-                          sizes="(max-width: 768px) 360px, 17rem"
+                          sizes="(max-width: 768px) 100vw, 33vw"
                           className="object-cover object-center"
                         />
                       ) : (
@@ -204,20 +204,20 @@ const Services: React.FC = () => {
                   </div>
                 </button>
 
-                <p className="font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.22em] text-stone-400 mb-1.5 sm:mb-2.5">
+                <p className="font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.22em] text-stone-400 mb-1.5 sm:mb-2">
                   0{index + 1} · Acolhimento Clínico
                 </p>
-                <h3 className="text-[1.6rem] md:text-3xl font-serif font-medium mb-3 sm:mb-4 text-stone-900 leading-tight">
+                <h3 className="text-[1.6rem] md:text-3xl font-serif font-medium mb-3 sm:mb-3.5 text-stone-900 leading-tight">
                   {service.title}
                 </h3>
 
                 {service.symptoms && (
-                  <p className="text-[0.9375rem] md:text-base italic text-stone-600 mb-3.5 sm:mb-4 leading-relaxed max-w-sm">
+                  <p className="text-[0.9375rem] md:text-base italic text-stone-600 mb-3 sm:mb-3.5 leading-relaxed max-w-prose">
                     &ldquo;{service.symptoms}&rdquo;
                   </p>
                 )}
 
-                <p className="text-[0.9375rem] md:text-base font-light text-stone-600 mb-6 sm:mb-7 leading-[1.65] max-w-sm flex-1">
+                <p className="text-[0.9375rem] md:text-base font-light text-stone-600 mb-6 sm:mb-7 leading-[1.65] max-w-prose flex-1">
                   {service.tccRole || service.description}
                 </p>
 
@@ -227,7 +227,7 @@ const Services: React.FC = () => {
                       type="button"
                       onClick={openModal}
                       aria-label={`Agendar sessão para ${service.title}`}
-                      className="group/btn w-full md:w-auto inline-flex items-center justify-between md:justify-center min-h-[48px] md:min-h-[44px] gap-2.5 px-5 py-3 md:py-2.5 rounded-full border border-stone-900 bg-transparent hover:bg-stone-900 text-stone-900 hover:text-white text-xs font-bold uppercase tracking-[0.15em] transition-all duration-300 hover:-translate-y-0.5 active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-stone-900"
+                      className="group/btn w-full md:w-auto inline-flex items-center justify-between md:justify-center min-h-[48px] md:min-h-[44px] gap-2.5 px-5 py-3 md:py-2.5 rounded-full bg-stone-100 hover:bg-stone-950 text-stone-900 hover:text-white text-xs font-bold uppercase tracking-[0.15em] transition-all duration-300 hover:-translate-y-0.5 active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-stone-900"
                     >
                       <span>{service.actionText || 'Saiba Mais'}</span>
                       <ArrowRight

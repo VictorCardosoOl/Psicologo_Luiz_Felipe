@@ -104,11 +104,11 @@ const About: React.FC = () => {
       aria-labelledby="about-heading"
       className="py-8 sm:py-10 md:py-12 2xl:py-16 3xl:py-20 bg-transparent relative z-10 overflow-hidden"
     >
-      <div className="w-full max-w-[2560px] mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
+      <div className="container-custom">
+        <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch gap-8 lg:gap-12 xl:gap-16">
           {/* LEFT COLUMN: Single Dedicated Editorial Portrait of Luiz Felipe */}
-          <div className="lg:col-span-6 px-5 sm:px-6 md:px-10 lg:px-0 mb-6 lg:mb-0 flex items-stretch">
-            <div className="relative w-full aspect-[4/4.35] sm:aspect-[4/3.6] lg:aspect-auto lg:min-h-[580px] 2xl:min-h-[680px] 3xl:min-h-[760px] overflow-hidden rounded-[1.5rem] sm:rounded-[1.75rem] lg:rounded-none bg-stone-200 border border-stone-200/70 lg:border-0 lg:border-r lg:border-stone-200/80">
+          <div className="lg:col-span-6 flex items-stretch">
+            <div className="relative w-full aspect-[4/4.35] sm:aspect-[4/3.6] lg:aspect-auto lg:min-h-[560px] 2xl:min-h-[660px] 3xl:min-h-[740px] overflow-hidden rounded-2xl lg:rounded-3xl bg-stone-200">
               <figure
                 ref={portraitRef}
                 className="relative w-full h-full lg:h-[108%] lg:-top-[4%] m-0 will-change-transform"
@@ -129,10 +129,10 @@ const About: React.FC = () => {
           </div>
 
           {/* RIGHT COLUMN: Editorial Monograph Dossier */}
-          <div className="lg:col-span-6 px-5 sm:px-6 md:px-10 lg:pl-12 lg:pr-12 xl:pl-16 xl:pr-16 2xl:pl-20 2xl:pr-20 3xl:pl-24 3xl:pr-24 4xl:pl-28 4xl:pr-32 py-2 sm:py-4 lg:py-6 2xl:py-8 flex flex-col justify-between min-w-0">
-            <div className="max-w-lg 2xl:max-w-xl w-full">
+          <div className="lg:col-span-6 py-2 sm:py-4 lg:py-6 2xl:py-8 flex flex-col justify-between min-w-0">
+            <div className="max-w-lg 2xl:max-w-xl w-full space-y-6 sm:space-y-7">
               {/* Top Kicker & Title */}
-              <div className="about-reveal-item border-t border-stone-200 pt-3.5 sm:pt-4 pb-4 sm:pb-5">
+              <div className="about-reveal-item">
                 <span className="block font-mono text-[9.5px] sm:text-[10px] uppercase tracking-[0.22em] text-stone-400 mb-1.5">
                   Psicólogo Clínico
                 </span>
@@ -151,7 +151,7 @@ const About: React.FC = () => {
               </div>
 
               {/* Editorial Registration Block */}
-              <div className="about-reveal-item border-t border-stone-200 py-3.5 sm:py-4">
+              <div className="about-reveal-item">
                 <p className="font-serif text-xl sm:text-2xl lg:text-[1.65rem] 2xl:text-[1.95rem] font-normal text-stone-900 leading-[1.12] tracking-tight tabular-nums m-0">
                   CRP 06/
                   <span className="block">181948</span>
@@ -159,7 +159,7 @@ const About: React.FC = () => {
               </div>
 
               {/* Biographical Text strictly about Luiz Felipe */}
-              <div className="about-reveal-item border-t border-stone-200 py-3.5 sm:py-4 space-y-2.5 text-[13px] sm:text-[13.5px] 2xl:text-[14.5px] text-stone-600 leading-[1.65] font-light max-w-prose">
+              <div className="about-reveal-item space-y-2.5 text-[13px] sm:text-[13.5px] 2xl:text-[14.5px] text-stone-600 leading-[1.65] font-light max-w-prose">
                 <p className="m-0">
                   Graduado em Psicologia e registrado junto ao Conselho Regional de Psicologia de
                   São Paulo (6ª Região), Luiz Felipe conduz um consultório clínico dedicado à
@@ -173,7 +173,7 @@ const About: React.FC = () => {
               </div>
 
               {/* Structured Details Rows */}
-              <div className="about-reveal-item border-t border-stone-200 py-3.5 sm:py-4 space-y-2 text-[11.5px] sm:text-xs text-stone-700 leading-relaxed">
+              <div className="about-reveal-item space-y-2.5 text-[11.5px] sm:text-xs text-stone-700 leading-relaxed">
                 <div>
                   <p className="font-medium text-stone-900 m-0">
                     Atendimento Clínico Online · Segunda a Sexta, 08h às 20h
@@ -182,7 +182,7 @@ const About: React.FC = () => {
                     Sessões individuais de 50 minutos via videochamada criptografada
                   </p>
                 </div>
-                <div className="pt-0.5">
+                <div>
                   <p className="font-medium text-stone-900 m-0">
                     São Paulo — SP · Atendimento Nacional e Internacional
                   </p>
@@ -193,26 +193,24 @@ const About: React.FC = () => {
               </div>
             </div>
 
-            {/* Bottom 3-Column Editorial Index Ledger (matches reference layout) */}
-            <div className="about-reveal-item max-w-lg 2xl:max-w-xl w-full mt-1">
-              <div className="border-t border-stone-200 pt-3.5 sm:pt-4">
-                <span className="block font-mono text-[9px] uppercase tracking-[0.22em] text-stone-400 mb-2.5">
-                  Ficha Clínica
-                </span>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-x-5 gap-y-3.5">
-                  {PROFILE_LEDGER.map((col) => (
-                    <div key={col.heading}>
-                      <h3 className="font-mono text-[9.5px] uppercase tracking-[0.16em] text-stone-500 font-semibold mb-1">
-                        {col.heading}
-                      </h3>
-                      <ul className="space-y-0.5 text-[11px] text-stone-700 font-light leading-snug">
-                        {col.items.map((item) => (
-                          <li key={item}>{item}</li>
-                        ))}
-                      </ul>
-                    </div>
-                  ))}
-                </div>
+            {/* Bottom 3-Column Editorial Index Ledger */}
+            <div className="about-reveal-item max-w-lg 2xl:max-w-xl w-full mt-7">
+              <span className="block font-mono text-[9px] uppercase tracking-[0.22em] text-stone-400 mb-2.5">
+                Ficha Clínica
+              </span>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-x-5 gap-y-3.5">
+                {PROFILE_LEDGER.map((col) => (
+                  <div key={col.heading}>
+                    <h3 className="font-mono text-[9.5px] uppercase tracking-[0.16em] text-stone-500 font-semibold mb-1">
+                      {col.heading}
+                    </h3>
+                    <ul className="space-y-0.5 text-[11px] text-stone-700 font-light leading-snug">
+                      {col.items.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
               </div>
             </div>
           </div>

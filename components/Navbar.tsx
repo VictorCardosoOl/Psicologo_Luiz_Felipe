@@ -110,10 +110,10 @@ const Navbar: React.FC = () => {
       >
         <div
           aria-hidden="true"
-          className={`absolute inset-0 -z-10 pointer-events-none transition-[background-color,border-color,box-shadow,backdrop-filter] duration-500 ${
+          className={`absolute inset-0 -z-10 pointer-events-none transition-[background-color,box-shadow,backdrop-filter] duration-500 ${
             isElevated
-              ? 'bg-white/94 backdrop-blur-2xl border-b border-stone-200/80 shadow-[0_8px_30px_rgba(28,25,23,0.06)]'
-              : 'bg-transparent border-b border-transparent shadow-none'
+              ? 'bg-white/94 backdrop-blur-2xl shadow-[0_8px_30px_rgba(28,25,23,0.06)]'
+              : 'bg-transparent shadow-none'
           }`}
         />
 
@@ -133,10 +133,10 @@ const Navbar: React.FC = () => {
           <nav
             role="navigation"
             aria-label="Navegação principal"
-            className={`flex items-center gap-6 xl:gap-8 2xl:gap-10 3xl:gap-12 transition-[background-color,border-color,box-shadow,padding] duration-500 ${
+            className={`flex items-center gap-6 xl:gap-8 2xl:gap-10 3xl:gap-12 transition-[background-color,box-shadow,padding] duration-500 ${
               isElevated
-                ? 'bg-transparent border-transparent px-0 shadow-none'
-                : 'bg-white/85 backdrop-blur-xl border border-stone-200/70 px-6 rounded-full shadow-[0_4px_20px_rgba(28,25,23,0.05)]'
+                ? 'bg-transparent px-0 shadow-none'
+                : 'bg-white/85 backdrop-blur-xl px-6 rounded-full shadow-[0_4px_20px_rgba(28,25,23,0.05)]'
             }`}
           >
             {navLinks.slice(1, 5).map((link) => {
@@ -169,7 +169,7 @@ const Navbar: React.FC = () => {
                 type="button"
                 onClick={openModal}
                 aria-label="Agendar sessão de psicoterapia"
-                className="group inline-flex items-center justify-center min-h-[44px] whitespace-nowrap shrink-0 gap-2.5 bg-stone-950/95 backdrop-blur-xl hover:bg-white text-white hover:text-stone-950 border border-stone-950 active:scale-95 px-6 py-2.5 rounded-full text-[11px] font-bold uppercase tracking-[0.2em] shadow-[0_8px_30px_rgba(28,25,23,0.12)] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:shadow-[0_10px_30px_rgba(28,25,23,0.18)] hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-900 focus-visible:ring-offset-2"
+                className="group inline-flex items-center justify-center min-h-[44px] whitespace-nowrap shrink-0 gap-2.5 bg-stone-950/95 backdrop-blur-xl hover:bg-stone-800 text-white active:scale-95 px-6 py-2.5 rounded-full text-[11px] font-bold uppercase tracking-[0.2em] shadow-[0_8px_30px_rgba(28,25,23,0.12)] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:shadow-[0_10px_30px_rgba(28,25,23,0.18)] hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-900 focus-visible:ring-offset-2"
               >
                 <MessageCircle
                   size={15}

@@ -80,10 +80,10 @@ const Hero: React.FC = () => {
       aria-labelledby="hero-heading"
       className="relative w-full min-h-[100dvh] lg:h-[100dvh] bg-transparent overflow-hidden"
     >
-      <div className="w-full max-w-[2560px] mx-auto min-h-[100dvh] lg:h-full flex flex-col md:flex-row pt-[64px] sm:pt-[70px] md:pt-[64px] lg:pt-0">
+      <div className="container-custom min-h-[100dvh] lg:h-full flex flex-col md:flex-row items-stretch gap-6 md:gap-8 lg:gap-12 pt-[72px] sm:pt-[76px] lg:pt-20 pb-8 lg:pb-10">
         {/* LEFT COLUMN: Editorial Typography */}
-        <div className="w-full md:w-[54%] lg:w-[50%] flex-1 md:h-auto lg:h-full flex flex-col justify-between px-5 sm:px-6 md:px-8 lg:px-12 xl:px-16 2xl:px-20 3xl:px-24 4xl:px-32 relative z-20 order-2 md:order-1 pt-5 sm:pt-7 md:pt-7 lg:pt-24 2xl:pt-28 3xl:pt-32 pb-9 sm:pb-11 md:pb-8 lg:pb-12 2xl:pb-16 3xl:pb-20 bg-transparent min-w-0">
-          <header ref={textRef} className="flex flex-col items-start w-full mt-0 lg:mt-4">
+        <div className="w-full md:w-[52%] lg:w-[50%] flex-1 md:h-auto lg:h-full flex flex-col justify-between relative z-20 order-2 md:order-1 pt-2 sm:pt-4 lg:pt-6 pb-2 sm:pb-4 lg:pb-6 bg-transparent min-w-0">
+          <header ref={textRef} className="flex flex-col items-start w-full mt-0 lg:mt-2">
             <Reveal variant="clip" className="mb-2.5 sm:mb-3.5 lg:mb-5 w-full">
               <h1
                 id="hero-heading"
@@ -127,11 +127,11 @@ const Hero: React.FC = () => {
             </Reveal>
           </header>
 
-          {/* Bottom Block: Clinical Description with subtle editorial divider on mobile */}
+          {/* Bottom Block: Clinical Description */}
           <Reveal
             variant="translate"
             delay={220}
-            className="text-[0.9375rem] md:text-[0.9375rem] lg:text-base 2xl:text-lg text-stone-600 lg:text-stone-800 max-w-prose leading-[1.6] lg:leading-[1.65] font-light lg:font-medium mt-6 sm:mt-8 md:mt-6 lg:mt-0 pt-4 md:pt-4 lg:pt-0 border-t border-stone-200/80 lg:border-t-0 tracking-tight"
+            className="text-[0.9375rem] md:text-[0.9375rem] lg:text-base 2xl:text-lg text-stone-600 lg:text-stone-800 max-w-prose leading-[1.6] lg:leading-[1.65] font-light lg:font-medium mt-6 sm:mt-8 md:mt-6 lg:mt-0 tracking-tight"
           >
             <p>
               Com foco na Terapia Cognitivo-Comportamental (TCC), Luiz Felipe Braziliano De Oliveira
@@ -141,9 +141,9 @@ const Hero: React.FC = () => {
           </Reveal>
         </div>
 
-        {/* RIGHT COLUMN: Proportioned Portrait Frame on Mobile (<md), Editorial Split Card on Tablet (md), Full-Bleed on Desktop (lg+) */}
-        <div className="w-full md:w-[46%] lg:w-[50%] px-5 sm:px-6 md:px-0 md:pr-8 lg:pr-0 pt-2 md:py-5 lg:py-0 order-1 md:order-2 shrink-0 md:flex md:items-stretch">
-          <div className="group w-full max-w-[420px] mx-auto md:max-w-none md:mx-0 aspect-[4/4.35] min-h-[290px] max-h-[46dvh] md:aspect-auto md:h-full md:min-h-[420px] md:max-h-none lg:min-h-0 relative bg-stone-200 overflow-hidden rounded-[1.5rem] sm:rounded-[1.75rem] lg:rounded-none shadow-[0_14px_36px_-14px_rgba(28,25,23,0.16)] lg:shadow-none">
+        {/* RIGHT COLUMN: Uniform Container-Aligned Portrait Frame */}
+        <div className="w-full md:w-[48%] lg:w-[50%] order-1 md:order-2 shrink-0 md:flex md:items-stretch">
+          <div className="group w-full max-w-[420px] mx-auto md:max-w-none md:mx-0 aspect-[4/4.35] min-h-[290px] max-h-[46dvh] md:aspect-auto md:h-full md:min-h-[420px] md:max-h-none lg:min-h-0 relative bg-stone-200 overflow-hidden rounded-2xl lg:rounded-3xl">
             <Reveal variant="blur" className="w-full h-full">
               <figure
                 ref={imageRef}
@@ -153,7 +153,7 @@ const Hero: React.FC = () => {
                   src="/images/Hero.webp"
                   alt="Psicólogo Luiz Felipe Braziliano De Oliveira (CRP 06/181948) — Terapia Cognitivo-Comportamental"
                   fill
-                  sizes="(max-width: 767px) 420px, (max-width: 1023px) 46vw, 50vw"
+                  sizes="(max-width: 767px) 420px, (max-width: 1023px) 48vw, 50vw"
                   className="object-cover object-[50%_14%] md:object-[50%_12%] lg:object-[50%_10%] transition-transform duration-700 ease-out group-hover:scale-105 will-change-transform"
                   priority
                 />

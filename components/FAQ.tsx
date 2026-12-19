@@ -33,7 +33,7 @@ const FAQ: React.FC = () => {
 
     btn?.setAttribute('aria-expanded', 'false');
     title?.classList.remove('sm:translate-x-4');
-    icon?.classList.remove('bg-stone-900', 'text-white', 'border-stone-900');
+    icon?.classList.remove('bg-stone-900', 'text-white');
 
     gsap.killTweensOf([panel, icon]);
     if (icon) {
@@ -70,7 +70,7 @@ const FAQ: React.FC = () => {
 
     btn?.setAttribute('aria-expanded', 'true');
     title?.classList.add('sm:translate-x-4');
-    icon?.classList.add('bg-stone-900', 'text-white', 'border-stone-900');
+    icon?.classList.add('bg-stone-900', 'text-white');
 
     panel.style.display = 'block';
     const autoH = inner.offsetHeight;
@@ -135,10 +135,10 @@ const FAQ: React.FC = () => {
         </header>
 
         {/* FAQs Editorial Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 lg:gap-x-16 2xl:gap-x-20 3xl:gap-x-24 gap-y-0 sm:gap-y-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 lg:gap-x-14 2xl:gap-x-16 gap-y-1 sm:gap-y-3">
           {faqs.map((item, idx) => (
             <Reveal key={idx} variant="translate" delay={(idx % 2) * 80}>
-              <article className="border-t border-stone-200 py-2.5 sm:pt-4 sm:pb-2 h-fit">
+              <article className="py-1.5 sm:py-2 h-fit">
                 <h3 className="m-0">
                   <button
                     ref={(el) => {
@@ -148,7 +148,7 @@ const FAQ: React.FC = () => {
                     onClick={() => toggleFaq(idx)}
                     aria-expanded={false}
                     aria-controls={`faq-answer-${idx}`}
-                    className="group w-full min-h-[54px] py-2 px-0 sm:px-2 flex justify-between items-center text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-stone-900 rounded-xl sm:hover:bg-stone-100/70 transition-colors duration-300 gap-4"
+                    className="group w-full min-h-[54px] py-2.5 px-0 sm:px-3 flex justify-between items-center text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-stone-900 rounded-xl sm:hover:bg-stone-100/75 transition-colors duration-300 gap-4"
                   >
                     <span
                       ref={(el) => {
@@ -171,7 +171,7 @@ const FAQ: React.FC = () => {
                           iconRefs.current[idx] = el;
                         }}
                         aria-hidden="true"
-                        className="w-11 h-11 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full border border-stone-300 text-stone-600 group-hover:border-stone-900 group-hover:bg-stone-900 group-hover:text-white transition-all duration-300"
+                        className="w-11 h-11 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full bg-stone-100 text-stone-600 group-hover:bg-stone-900 group-hover:text-white transition-all duration-300"
                       >
                         <Plus size={17} strokeWidth={1.65} />
                       </span>

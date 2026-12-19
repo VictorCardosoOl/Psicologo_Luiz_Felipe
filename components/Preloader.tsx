@@ -165,7 +165,7 @@ const Preloader: React.FC = () => {
     <div
       ref={rootRef}
       aria-hidden="true"
-      className="fixed inset-0 z-[9999] bg-stone-950 text-stone-100 flex flex-col justify-between px-6 sm:px-12 xl:px-16 2xl:px-20 3xl:px-24 4xl:px-32 py-8 sm:py-10 2xl:py-14 select-none pointer-events-auto"
+      className="fixed inset-0 z-[9999] bg-stone-950 text-stone-100 flex flex-col justify-between px-3 sm:px-4 md:px-5 lg:px-6 xl:px-7 2xl:px-8 3xl:px-10 py-8 sm:py-10 2xl:py-14 select-none pointer-events-auto"
     >
       {/* Top 1px Rule & Monospace Label */}
       <div className="w-full max-w-[2560px] mx-auto">

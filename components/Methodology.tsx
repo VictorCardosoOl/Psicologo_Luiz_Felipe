@@ -130,7 +130,7 @@ const Methodology: React.FC = () => {
                 </p>
               </Reveal>
               <Reveal variant="translate" delay={200}>
-                <blockquote className="pt-5 sm:pt-6 mt-5 sm:mt-6 border-t border-stone-200 m-0">
+                <blockquote className="pt-4 sm:pt-5 mt-4 sm:mt-5 m-0">
                   <p className="text-stone-700 font-serif italic text-lg sm:text-xl md:text-2xl leading-[1.4]">
                     &ldquo;O objetivo não é apenas aliviar o sofrimento, mas construir autonomia
                     para que você se torne seu próprio terapeuta.&rdquo;
@@ -143,7 +143,7 @@ const Methodology: React.FC = () => {
           {/* Right: Importance (with subtle differential desktop scroll parallax) */}
           <article
             ref={rightColRef}
-            className="space-y-5 sm:space-y-8 pt-8 lg:pt-0 border-t border-stone-200/80 lg:border-t-0 lg:mt-24 will-change-transform"
+            className="space-y-5 sm:space-y-8 pt-6 lg:pt-0 lg:mt-24 will-change-transform"
           >
             <Reveal variant="clip" delay={80}>
               <h2 className="text-fluid-h2 font-serif font-light text-stone-900 mb-3 sm:mb-8 leading-[1.12] pb-1">
@@ -195,7 +195,7 @@ const Methodology: React.FC = () => {
                   <div className="methodology-pillar-parallax h-full will-change-transform">
                     <Tilt
                       maxDegrees={8}
-                      className="h-full rounded-2xl sm:rounded-3xl border border-stone-200/90 bg-stone-50/75 hover:bg-white p-6 sm:p-9 flex flex-col justify-between overflow-hidden"
+                      className="h-full rounded-2xl sm:rounded-3xl bg-stone-50/90 hover:bg-stone-100/75 p-6 sm:p-9 flex flex-col justify-between overflow-hidden"
                     >
                     <div>
                       <div className="flex items-center justify-between mb-5 sm:mb-6">
@@ -204,7 +204,7 @@ const Methodology: React.FC = () => {
                         </span>
                         <span
                           aria-hidden="true"
-                          className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white border border-stone-200 flex items-center justify-center text-stone-800 transition-transform duration-500 group-hover:scale-110 shadow-sm"
+                          className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white flex items-center justify-center text-stone-800 transition-transform duration-500 group-hover:scale-110 shadow-sm"
                         >
                           <IconComponent size={17} strokeWidth={1.6} />
                         </span>
@@ -215,7 +215,7 @@ const Methodology: React.FC = () => {
                       </p>
                     </div>
 
-                    <footer className="pt-4 sm:pt-5 border-t border-stone-200/80 flex items-center justify-between">
+                    <footer className="pt-4 sm:pt-5 flex items-center justify-between">
                       <div>
                         <p className="text-stone-900 font-serif italic text-base md:text-lg font-medium">
                           {item.signature}
